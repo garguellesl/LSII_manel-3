@@ -286,6 +286,13 @@ function VideoMetaRow({ video }: { video: VideoDetail }) {
         {categoryLabel(video.category)}
       </li>
     );
+  // Legacy UNCLASSIFIED videos show no audience label (RF-12).
+  if (video.audience === 'CHILDREN' || video.audience === 'NOT_CHILDREN')
+    items.push(
+      <li key="audience" className="video-meta-item video-meta-audience">
+        {video.audience === 'CHILDREN' ? t('upload.audienceChildren') : t('upload.audienceNotChildren')}
+      </li>
+    );
   if (items.length === 0) return null;
   return (
     <ul className="video-meta-row" aria-label={t('player.videoDetails')}>
