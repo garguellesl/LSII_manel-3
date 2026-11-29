@@ -26,6 +26,7 @@ test('registered user uploads without thumbnail, finds the video and actually pl
   await page.getByLabel('Título', { exact: true }).fill(title);
   await page.getByLabel('Descripción', { exact: true }).fill('Real upload from the isolated E2E suite.');
   await page.getByLabel('Categoría', { exact: true }).selectOption('Education');
+  await page.getByLabel('Público', { exact: true }).selectOption('NOT_CHILDREN');
   await page.getByLabel('Archivo de vídeo', { exact: true }).setInputFiles({
     name: 'sample.mp4', mimeType: 'video/mp4', buffer: readFileSync(new URL('../../videos/25.mp4', import.meta.url)),
   });
@@ -54,6 +55,7 @@ test('upload form remains usable on narrow screens and preserves inputs after a 
   await page.goto('/upload');
   await page.getByLabel('Título', { exact: true }).fill('Retained upload title');
   await page.getByLabel('Categoría', { exact: true }).selectOption('Other');
+  await page.getByLabel('Público', { exact: true }).selectOption('NOT_CHILDREN');
   await page.getByLabel('Archivo de vídeo', { exact: true }).setInputFiles({
     name: 'sample.mp4', mimeType: 'video/mp4', buffer: readFileSync(new URL('../../videos/25.mp4', import.meta.url)),
   });
@@ -78,6 +80,7 @@ test('file picker focus checks preserve the upload draft, selected files and suc
   await page.getByLabel('Título', { exact: true }).fill(title);
   await page.getByLabel('Descripción', { exact: true }).fill('Keep this description after choosing a file.');
   await page.getByLabel('Categoría', { exact: true }).selectOption('Education');
+  await page.getByLabel('Público', { exact: true }).selectOption('NOT_CHILDREN');
   await page.getByText('Seleccionar etiquetas', { exact: true }).click();
   await page.getByLabel('Buscar etiqueta', { exact: true }).fill('picker-check');
   await page.getByLabel('picker-check', { exact: true }).check();
