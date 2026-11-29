@@ -45,9 +45,9 @@ public class Video {
     @Column(nullable = false, length = 16)
     private String source = "LEGACY";
 
-    // Classification is assigned by the audience workflow; search only reads it.
-    @Column(nullable = false, length = 16, insertable = false, updatable = false)
-    private String audience;
+    // Creator-declared audience: CHILDREN / NOT_CHILDREN for new or edited videos; legacy rows stay UNCLASSIFIED.
+    @Column(nullable = false, length = 16)
+    private String audience = "UNCLASSIFIED";
 
     @Column(name = "duration_seconds", nullable = false)
     private double durationSeconds;
@@ -103,6 +103,15 @@ public class Video {
         this.category = category;
         this.source = "UPLOAD";
     }
+
+    // Values a creator may declare (RF-12). UNCLASSIFIED is only the legacy default and cannot be chosen.
+    public static final java.util.List<String> CREATOR_AUDIENCES = java.util.List.of("CHILDREN", "NOT_CHILDREN");
+
+    public void setAudience(String audience) {
+        this.audience = audience;
+    }
+
+    public String getAudience() { return audience; }
 
     public String getCategory() { return category; }
 

@@ -43,7 +43,7 @@ class VideoUploadIntegrationTest extends PostgreSqlIntegrationTest {
 
     MockMultipartFile metadata(String title, String tags) {
         return new MockMultipartFile("metadata", "", "application/json",
-                ("{\"title\":\"" + title + "\",\"description\":\"description\",\"category\":\"Education\",\"tags\":" + tags + ",\"ownerUserId\":999}").getBytes());
+                ("{\"title\":\"" + title + "\",\"description\":\"description\",\"category\":\"Education\",\"audience\":\"NOT_CHILDREN\",\"tags\":" + tags + ",\"ownerUserId\":999}").getBytes());
     }
 
     @Test void registeredSessionPublishesAndServesVideoWithoutThumbnailAndPreservesOwnerAndMetadata() throws Exception {
@@ -56,7 +56,7 @@ class VideoUploadIntegrationTest extends PostgreSqlIntegrationTest {
         MockHttpSession session = (MockHttpSession) registration.getRequest().getSession(false);
         var response = mvc.perform(multipart("/api/videos").file(metadata(" Uploaded ", "[]")).file(UploadFixtures.video()).session(session).with(csrf()))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.title").value("Uploaded"))
-                .andExpect(jsonPath("$.category").value("Education")).andExpect(jsonPath("$.source").value("UPLOAD"))
+                .andExpect(jsonPath("$.category").value("Education")).andExpect(jsonPath("$.audience").value("NOT_CHILDREN")).andExpect(jsonPath("$.source").value("UPLOAD"))
                 .andExpect(jsonPath("$.thumbnailUrl").isEmpty()).andReturn();
         var video = mapper.readTree(response.getResponse().getContentAsString());
         long id = video.path("id").asLong();

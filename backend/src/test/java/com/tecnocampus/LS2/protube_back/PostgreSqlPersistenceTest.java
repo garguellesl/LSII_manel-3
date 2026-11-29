@@ -43,7 +43,7 @@ class PostgreSqlPersistenceTest {
                         "upload-restart", "Upload", "Test", "password123"));
                 owner = user.id();
                 var upload = application.getBean(com.tecnocampus.LS2.protube_back.services.VideoUploadService.class).upload(
-                        new com.tecnocampus.LS2.protube_back.model.UploadVideoRequest("Restart upload", "Description", "Technology", List.of()),
+                        new com.tecnocampus.LS2.protube_back.model.UploadVideoRequest("Restart upload", "Description", "Technology", List.of(), "NOT_CHILDREN"),
                         com.tecnocampus.LS2.protube_back.support.UploadFixtures.video(),
                         com.tecnocampus.LS2.protube_back.support.UploadFixtures.image("jpg"), owner);
                 videoId = upload.id();
