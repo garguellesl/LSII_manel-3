@@ -84,18 +84,24 @@ function AppRoutes() {
 
   return (
     <div className={isCatalog ? 'App App--home' : 'App'}>
-      <header className="App-header">
-        <div className="header-toolbar">
-          {isCatalog && <AccountMenu compact />}
-          <div className="header-brand-controls">
-            <Link to="/" aria-label={t('catalogue.goToHome')} className="header-brand">
-              <img src="/protube-logo-removebg-preview.png" className="App-logo" alt="Protube" />
-            </Link>
-            <AppearanceControls />
-            <LanguageSelector />
+      <a href="#main-content" className="skip-link">
+        {t('catalogue.skipToContent')}
+      </a>
+      {/* The banner landmark holds only the toolbar; page content lives below it in a plain wrapper. */}
+      <div className="App-header" id="main-content" tabIndex={-1}>
+        <header className="app-banner">
+          <div className="header-toolbar">
+            {isCatalog && <AccountMenu compact />}
+            <div className="header-brand-controls">
+              <Link to="/" aria-label={t('catalogue.goToHome')} className="header-brand">
+                <img src="/protube-logo-removebg-preview.png" className="App-logo" alt="Protube" />
+              </Link>
+              <AppearanceControls />
+              <LanguageSelector />
+            </div>
+            {!isCatalog && <AccountMenu />}
           </div>
-          {!isCatalog && <AccountMenu />}
-        </div>
+        </header>
         {showSearchBar && (
           <div className="catalog-search">
             <SearchBar value={searchQuery} onChange={handleSearch} />
@@ -187,7 +193,7 @@ function AppRoutes() {
           <Route path="/upload" element={<UploadVideoPage />} />
           <Route path="*" element={<p role="alert">{t('catalogue.pageNotFound')}</p>} />
         </Routes>
-      </header>
+      </div>
     </div>
   );
 }

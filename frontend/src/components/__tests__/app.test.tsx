@@ -298,6 +298,19 @@ describe('App Component', () => {
     (authClient.currentUser as jest.Mock).mockResolvedValue(null);
   });
 
+  it('offers a skip link to a content region after a single banner landmark', async () => {
+    mockedAxios.get.mockReturnValue(new Promise(() => {}));
+    renderApp();
+
+    const skip = screen.getByRole('link', { name: 'Saltar al contenido' });
+    expect(skip).toHaveAttribute('href', '#main-content');
+    const target = document.getElementById('main-content');
+    expect(target).toHaveAttribute('tabindex', '-1');
+    expect(screen.getAllByRole('banner')).toHaveLength(1);
+    expect(within(screen.getByRole('banner')).queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(target).toContainElement(screen.getByRole('searchbox'));
+  });
+
   it('renders loading state initially', async () => {
     mockedAxios.get.mockReturnValue(new Promise(() => {}));
     renderApp();
