@@ -9,7 +9,7 @@ import { AuthError } from '../utils/authClient';
 import { videoClient } from '../utils/videoClient';
 import { ConfirmDialog } from './ConfirmDialog';
 
-type Metadata = { title: string; description: string; tags: string };
+type Metadata = { title: string; description: string; tags: string; audience: string };
 
 const parseTags = (text: string) =>
   text
@@ -47,6 +47,7 @@ export function EditVideoMetadataPage() {
         title: video.value.title,
         description: video.value.description,
         tags: video.value.tags.join(', '),
+        audience: video.value.audience ?? 'UNCLASSIFIED',
       }}
     />
   );
@@ -56,7 +57,7 @@ function MetadataForm({ mode, videoId, initial }: { mode: 'create' | 'edit'; vid
   useLocale();
   const navigate = useNavigate();
   const [mediaPath, setMediaPath] = useState('');
-  const [values, setValues] = useState<Metadata>(initial ?? { title: '', description: '', tags: '' });
+  const [values, setValues] = useState<Metadata>(initial ?? { title: '', description: '', tags: '', audience: '' });
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
@@ -105,6 +106,9 @@ function MetadataForm({ mode, videoId, initial }: { mode: 'create' | 'edit'; vid
               title: values.title.trim(),
               description: values.description,
               tags,
+              // Unselected (legacy UNCLASSIFIED) keeps the stored value on the server.
+              audience:
+                values.audience === 'CHILDREN' || values.audience === 'NOT_CHILDREN' ? values.audience : undefined,
             });
       navigate(`/videos/${saved.id}`);
     } catch (failure) {
@@ -173,6 +177,24 @@ function MetadataForm({ mode, videoId, initial }: { mode: 'create' | 'edit'; vid
           />
           {fieldErrors.description && <span role="alert">{localizeMessage(fieldErrors.description)}</span>}
         </div>
+        {mode === 'edit' && (
+          <div className="auth-field">
+            <label htmlFor="metadata-audience">{t('upload.audience')}</label>
+            <select
+              id="metadata-audience"
+              value={values.audience}
+              onChange={(event) => setValues({ ...values, audience: event.target.value })}
+            >
+              {values.audience !== 'CHILDREN' && values.audience !== 'NOT_CHILDREN' && (
+                <option value="UNCLASSIFIED" disabled>
+                  {t('upload.selectAnAudience')}
+                </option>
+              )}
+              <option value="CHILDREN">{t('upload.audienceChildren')}</option>
+              <option value="NOT_CHILDREN">{t('upload.audienceNotChildren')}</option>
+            </select>
+          </div>
+        )}
         <div className="auth-field">
           <details className="upload-tags-dropdown">
             <summary>{t('upload.chooseFromExistingTags')}</summary>

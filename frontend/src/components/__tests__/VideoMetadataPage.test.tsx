@@ -113,6 +113,26 @@ describe('Video metadata pages', () => {
     expect(await screen.findByText('Video detail')).toBeInTheDocument();
   });
 
+  it('sends the owner-selected audience when editing a classified or legacy video', async () => {
+    mockedUseVideo.mockReturnValue({ loading: 'success', value: detail, message: '' });
+    mockedClient.updateMetadata.mockResolvedValue(detail);
+    renderAt('/videos/7/edit');
+    fireEvent.change(screen.getByLabelText('Público'), { target: { value: 'CHILDREN' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar' }));
+    await waitFor(() =>
+      expect(mockedClient.updateMetadata).toHaveBeenCalledWith(7, expect.objectContaining({ audience: 'CHILDREN' }))
+    );
+  });
+
+  it('leaves the stored audience unchanged when a legacy video has none selected', async () => {
+    mockedUseVideo.mockReturnValue({ loading: 'success', value: detail, message: '' });
+    mockedClient.updateMetadata.mockResolvedValue(detail);
+    renderAt('/videos/7/edit');
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar' }));
+    await waitFor(() => expect(mockedClient.updateMetadata).toHaveBeenCalledTimes(1));
+    expect(mockedClient.updateMetadata.mock.calls[0][1].audience).toBeUndefined();
+  });
+
   it('offers existing tags in a searchable dropdown that stays in sync with the text field', async () => {
     mockedUseVideo.mockReturnValue({ loading: 'success', value: detail, message: '' });
     mockedClient.updateMetadata.mockResolvedValue(detail);

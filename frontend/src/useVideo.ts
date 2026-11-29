@@ -13,6 +13,8 @@ export type VideoDetail = {
   duration: number;
   thumbnailUrl: string | null;
   category?: string | null;
+  // CHILDREN, NOT_CHILDREN or the legacy UNCLASSIFIED (RF-12).
+  audience?: string;
   source?: string;
   videoUrl: string;
   tags: string[];
