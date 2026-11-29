@@ -118,21 +118,21 @@ function AppRoutes() {
         {isSearchPage && (
           <div className="catalog-criteria">
             <label>
-              Sort by
+              {t('catalogue.sortBy')}
               <select value={sort} onChange={(event) => changeCriteria({ sort: event.target.value as SearchSort })}>
-                <option value="relevance">Relevance</option>
-                <option value="likes">Most liked</option>
-                <option value="views">Most viewed</option>
+                <option value="relevance">{t('catalogue.sortRelevance')}</option>
+                <option value="likes">{t('catalogue.sortMostLiked')}</option>
+                <option value="views">{t('catalogue.sortMostViewed')}</option>
               </select>
             </label>
             <label>
-              Audience
+              {t('catalogue.audienceFilter')}
               <select
                 value={audience}
                 onChange={(event) => changeCriteria({ audience: event.target.value as Audience })}
               >
-                <option value="ALL">All audiences</option>
-                <option value="CHILDREN">For children</option>
+                <option value="ALL">{t('catalogue.audienceAll')}</option>
+                <option value="CHILDREN">{t('catalogue.audienceChildren')}</option>
               </select>
             </label>
           </div>
@@ -143,7 +143,7 @@ function AppRoutes() {
           {flash && (
             <>
               {flash.message}
-              <button type="button" onClick={() => setFlash(null)} aria-label="Dismiss message">
+              <button type="button" onClick={() => setFlash(null)} aria-label={t('catalogue.dismissMessage')}>
                 ×
               </button>
             </>
