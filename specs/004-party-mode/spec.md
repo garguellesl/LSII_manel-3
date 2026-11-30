@@ -19,7 +19,18 @@ La aprobación actual define esta fase y sustituye las propuestas futuras de 002
 
 RF verificados en tasks.md, build, Jest con cobertura y lint del frontend, más inspección visual en navegador.
 
+## Ampliación aprobada el 2026-11-30
+
+Los identificadores RF-6 a RF-9 de esta ampliación son locales a ella; los requisitos de fase 2 se identifican por separado.
+
+- RF-6. Fondo con movimientos aleatorios de 1,5 a 3 segundos, respetando movimiento reducido.
+- RF-7. Fiesta ofrece ruso, euskera, gallego, andaluz, catalán, portugués, argentino e inglés, con idioma aleatorio al entrar y traducción de todas las pantallas. Al salir, idioma normal catalán. Modo normal ofrece es/ca/en.
+- RF-8. Primera fila de destacados traducida según idioma y catálogo recomendado debajo. Colecciones de 2-3 vídeos aportados por el usuario, ocultas mientras estén vacías. Buscar afecta al catálogo recomendado.
+- RF-9. Incorporar el MP4 aportado de Rajoy y los alcaldes y los vecinos como primer destacado gallego mediante el flujo autenticado de subida. Autor indicado por el usuario: admin. El usuario permite dejar esta subida pendiente si no es posible acceder a su sesión. La petición actual autoriza incorporar el medio y su registro a la base del proyecto.
+
 ## Fase 2 - Rick Roll (2026-11-30)
+
+Los requisitos RF-6 a RF-10 de esta fase son locales a ella; la ampliación anterior conserva sus propios identificadores.
 
 Petición: «implementalo», tras describir el interludio pendiente. El usuario confirma que el vídeo ya existe en la base de datos. Esta ampliación sustituye la exclusión de interludios para esta fase; RF-1 a RF-5 conservan su alcance.
 

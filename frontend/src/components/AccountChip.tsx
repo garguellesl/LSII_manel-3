@@ -1,3 +1,4 @@
+import { partyText, partyMessage } from '../i18n/locale';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { t, useLocale } from '../i18n/locale';
@@ -41,14 +42,18 @@ export function AccountChip() {
       <span
         className="account-chip account-chip--guest account-chip--loading"
         role="status"
-        aria-label="Comprobando sesión"
+        aria-label={partyText('party.checkingSession', 'Comprobando sesión')}
       />
     );
   }
 
   if (auth.status !== 'authenticated' || !auth.user) {
     return (
-      <Link className="account-chip account-chip--guest" to="/login" aria-label="Iniciar sesión">
+      <Link
+        className="account-chip account-chip--guest"
+        to="/login"
+        aria-label={partyText('party.signIn', 'Iniciar sesión')}
+      >
         <UserAvatar name="?" src={null} />
       </Link>
     );
@@ -72,7 +77,9 @@ export function AccountChip() {
         ref={trigger}
         type="button"
         className="account-chip-button"
-        aria-label={`Cuenta de ${user.displayName || user.accountName}`}
+        aria-label={partyText('party.account', `Cuenta de ${user.displayName || user.accountName}`, {
+          name: user.displayName || user.accountName,
+        })}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
@@ -80,13 +87,17 @@ export function AccountChip() {
         <UserAvatar name={user.accountName} src={user.avatarUrl} />
       </button>
       {open && (
-        <section id={panelId} className="account-chip-panel" aria-label="Información de tu cuenta">
+        <section
+          id={panelId}
+          className="account-chip-panel"
+          aria-label={partyText('party.accountInformation', 'Información de tu cuenta')}
+        >
           <dl className="account-chip-details">
-            <dt>Nombre</dt>
+            <dt>{partyText('party.name', 'Nombre')}</dt>
             <dd>{user.displayName || user.accountName}</dd>
-            <dt>Usuario</dt>
+            <dt>{partyText('party.username', 'Usuario')}</dt>
             <dd>@{user.accountName}</dd>
-            <dt>Correo</dt>
+            <dt>{partyText('party.email', 'Correo')}</dt>
             <dd>{user.email}</dd>
           </dl>
           <div className="account-chip-actions">
@@ -103,7 +114,7 @@ export function AccountChip() {
               {t('catalogue.signOut')}
             </button>
           </div>
-          {error && <p role="alert">{error}</p>}
+          {error && <p role="alert">{partyMessage(error)}</p>}
         </section>
       )}
     </div>

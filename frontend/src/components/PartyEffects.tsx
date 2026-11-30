@@ -36,7 +36,7 @@ export function PartyEffects() {
             transform: `translate(${Math.random() * 90 - 20}vw, ${Math.random() * 90 - 20}vh) scale(${0.8 + Math.random() * 0.5})`,
           },
         ],
-        { duration: 12000 + Math.random() * 8000, easing: 'ease-in-out', fill: 'forwards' }
+        { duration: 1500 + Math.random() * 1500, easing: 'ease-in-out', fill: 'forwards' }
       );
       animations.push(animation);
       animation.onfinish = () => {

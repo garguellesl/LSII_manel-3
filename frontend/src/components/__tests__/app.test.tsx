@@ -1,3 +1,4 @@
+import { setLocale, setPartyLocaleMode, t } from '../../i18n/locale';
 import { act, render, screen, waitFor, fireEvent, within } from '@testing-library/react';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -71,7 +72,7 @@ describe('App Component', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Modo fiesta' }));
     expect(screen.getByLabelText('Current URL')).toHaveTextContent('/?tag=rock&sort=likes');
     expect(document.documentElement).toHaveAttribute('data-party', 'true');
-    const search = screen.getByRole('searchbox', { name: /Buscar vídeos/ });
+    const search = screen.getByRole('searchbox');
     expect(search).toHaveClass('search-input--party');
     expect(search).toHaveValue('');
     fireEvent.change(search, { target: { value: 'hola mundo' } });
@@ -83,9 +84,9 @@ describe('App Component', () => {
         })
       )
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Modo normal' }));
-    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).not.toHaveClass('search-input--party');
-    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).toHaveValue('');
+    fireEvent.click(screen.getByRole('button', { name: t('catalogue.normalMode') }));
+    expect(screen.getByRole('searchbox')).not.toHaveClass('search-input--party');
+    expect(screen.getByRole('searchbox')).toHaveValue('');
     expect(document.documentElement).not.toHaveAttribute('data-party');
     expect(document.documentElement).toHaveAttribute('data-theme', theme);
     expect(localStorage.getItem('protube.theme')).toBe(theme);
@@ -100,7 +101,7 @@ describe('App Component', () => {
     renderApp();
     await screen.findByText('No hay vídeos disponibles.');
     fireEvent.click(screen.getByRole('button', { name: 'Modo fiesta' }));
-    const input = screen.getByRole('searchbox', { name: /Buscar vídeos/ });
+    const input = screen.getByRole('searchbox');
     for (const value of ['h', 'ho', 'hol', 'hola']) {
       fireEvent.change(input, { target: { value } });
       expect(input).toHaveValue(value);
@@ -114,7 +115,7 @@ describe('App Component', () => {
       )
     );
     expect(screen.getByLabelText('Current URL')).toHaveTextContent(/^\/$/);
-    fireEvent.click(screen.getByRole('button', { name: 'Borrar búsqueda' }));
+    fireEvent.click(screen.getByRole('button', { name: t('catalogue.clearSearch') }));
     expect(input).toHaveValue('');
   });
 
@@ -124,7 +125,7 @@ describe('App Component', () => {
     await screen.findByRole('link', { name: 'Registrarse' });
     fireEvent.click(screen.getByRole('button', { name: 'Modo fiesta' }));
     expect(screen.getByLabelText('Current URL')).toHaveTextContent(/^\/$/);
-    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).toHaveClass('search-input--party');
+    expect(screen.getByRole('searchbox')).toHaveClass('search-input--party');
     unmount();
     expect(document.documentElement).not.toHaveAttribute('data-party');
     expect(document.querySelector('.party-lava')).toBeNull();
@@ -164,7 +165,7 @@ describe('App Component', () => {
     await screen.findByText(sampleVideos[2].title);
     expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveValue('likes');
     expect(screen.getByRole('combobox', { name: 'Audience' })).toHaveValue('CHILDREN');
-    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).toHaveValue('music');
+    expect(screen.getByRole('searchbox')).toHaveValue('music');
     expect(mockedAxios.get).toHaveBeenLastCalledWith(
       'other/videos',
       expect.objectContaining({
@@ -325,7 +326,7 @@ describe('App Component', () => {
         expect.objectContaining({ params: { q: 'music', page: 0, size: 24 } })
       )
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Borrar búsqueda' }));
+    fireEvent.click(screen.getByRole('button', { name: t('catalogue.clearSearch') }));
     await waitFor(() =>
       expect(mockedAxios.get).toHaveBeenLastCalledWith(
         'other/videos',
@@ -363,6 +364,8 @@ describe('App Component', () => {
   });
 
   beforeEach(() => {
+    setPartyLocaleMode(false);
+    setLocale('es');
     jest.clearAllMocks();
     (authClient.currentUser as jest.Mock).mockResolvedValue(null);
   });
@@ -597,7 +600,7 @@ describe('App Component', () => {
     mockedAxios.get.mockResolvedValueOnce({
       data: { content: [sampleVideos[0]], page: 0, size: 24, hasNext: true, totalElements: 25 },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Borrar búsqueda' }));
+    fireEvent.click(screen.getByRole('button', { name: t('catalogue.clearSearch') }));
     expect(await screen.findByRole('button', { name: 'Siguiente' })).toBeEnabled();
   });
 
