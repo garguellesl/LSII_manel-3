@@ -108,13 +108,27 @@ export async function registerUser(api: APIRequestContext, user: NewUser): Promi
 /** Upload a real sample into the isolated writable store; tags use the existing owner editor API. */
 export async function createOwnVideo(
   api: APIRequestContext,
-  options: { title: string; description: string; tags?: string[]; category?: string; thumbnail?: boolean }
+  options: {
+    title: string;
+    description: string;
+    tags?: string[];
+    category?: string;
+    audience?: 'CHILDREN' | 'NOT_CHILDREN';
+    thumbnail?: boolean;
+  }
 ): Promise<VideoDetail> {
   const multipart: Record<string, { name: string; mimeType: string; buffer: Buffer }> = {
     metadata: {
       name: 'metadata.json', mimeType: 'application/json',
       buffer: Buffer.from(
-        JSON.stringify({ title: options.title, description: options.description, category: options.category ?? 'Other', tags: [] }),
+        JSON.stringify({
+          title: options.title,
+          description: options.description,
+          category: options.category ?? 'Other',
+          // The backend rejects uploads without a creator-declared audience (RF-12).
+          audience: options.audience ?? 'NOT_CHILDREN',
+          tags: [],
+        }),
       ),
     },
     video: { name: 'sample.mp4', mimeType: 'video/mp4', buffer: readFileSync(new URL('../../videos/25.mp4', import.meta.url)) },
