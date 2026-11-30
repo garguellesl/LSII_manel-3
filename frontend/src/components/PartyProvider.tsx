@@ -5,8 +5,8 @@ import { PartyContext } from '../partyContext';
 import { partyVideoClient } from '../utils/partyVideoClient';
 import type { PartyVideo } from '../utils/partyVideoClient';
 
-type Session = { enabled: boolean; generation: number; completed: number; video: PartyVideo | null };
-const empty = (generation: number, enabled = false): Session => ({ enabled, generation, completed: 0, video: null });
+type Session = { enabled: boolean; generation: number; started: number; video: PartyVideo | null };
+const empty = (generation: number, enabled = false): Session => ({ enabled, generation, started: 0, video: null });
 
 export function PartyProvider({ children }: { children: ReactNode }) {
   const auth = useAuth();
@@ -36,11 +36,11 @@ export function PartyProvider({ children }: { children: ReactNode }) {
   }, [enabled, generation]);
 
   const toggle = useCallback(() => setSession((current) => empty(current.generation + 1, !current.enabled)), []);
-  const complete = useCallback(
+  const start = useCallback(
     () =>
       setSession((current) =>
-        current.enabled && current.generation === generation && current.completed < 2
-          ? { ...current, completed: current.completed + 1 }
+        current.enabled && current.generation === generation && current.started < 2
+          ? { ...current, started: current.started + 1 }
           : current
       ),
     [generation]
@@ -48,10 +48,10 @@ export function PartyProvider({ children }: { children: ReactNode }) {
   const consume = useCallback(
     () =>
       setSession((current) =>
-        current.generation === generation && current.completed > 0 ? { ...current, completed: 0 } : current
+        current.generation === generation && current.started > 0 ? { ...current, started: 0 } : current
       ),
     [generation]
   );
 
-  return <PartyContext.Provider value={{ ...session, toggle, complete, consume }}>{children}</PartyContext.Provider>;
+  return <PartyContext.Provider value={{ ...session, toggle, start, consume }}>{children}</PartyContext.Provider>;
 }

@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
 import { useLocale } from '../i18n/locale';
 import { useParty } from '../partyContext';
 import type { PartyVideo } from '../utils/partyVideoClient';
@@ -8,34 +7,22 @@ import { toMediaUrl } from '../utils/media';
 import { partyMessages } from '../utils/partyMessages';
 import './partyInterlude.css';
 
-export function PartyVideoGate({ videoId, children }: { videoId: string | undefined; children: ReactNode }) {
+export function PartyVideoGate({ children }: { children: ReactNode }) {
   const party = useParty();
-  const location = useLocation();
-  const resource = party.enabled && party.completed === 2 && String(party.video?.id) !== videoId ? party.video : null;
-  return (
-    <Opening key={`${party.generation}:${location.key}`} resource={resource}>
-      {children}
-    </Opening>
-  );
-}
-
-function Opening({ resource, children }: { resource: PartyVideo | null; children: ReactNode }) {
-  // Decide only on opening: the second completion never interrupts the current video.
-  const [interlude, setInterlude] = useState(resource);
-  const wasInterlude = useRef(resource !== null);
+  const interlude = party.enabled && party.started === 2 ? party.video : null;
+  const wasInterlude = useRef(false);
   const content = useRef<HTMLDivElement>(null);
-  const { consume } = useParty();
-  const finish = useCallback(() => setInterlude(null), []);
-  useEffect(() => {
-    if (interlude) consume();
-  }, [consume, interlude]);
   useEffect(() => {
     if (wasInterlude.current && !interlude) content.current?.focus();
+    wasInterlude.current = interlude !== null;
   }, [interlude]);
   return (
-    <div ref={content} tabIndex={-1}>
-      {interlude ? <Interlude video={interlude} onFinish={finish} /> : children}
-    </div>
+    <>
+      <div ref={content} tabIndex={-1} hidden={!!interlude} inert={!!interlude}>
+        {children}
+      </div>
+      {interlude && <Interlude video={interlude} onFinish={party.consume} />}
+    </>
   );
 }
 

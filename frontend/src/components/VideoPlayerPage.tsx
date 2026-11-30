@@ -17,7 +17,7 @@ import axios from 'axios';
 import { mutate } from '../apiClient';
 import { getEnv } from '../utils/Env';
 import { PartyVideoGate } from './PartyVideoGate';
-import { usePartyCompletion } from '../partyContext';
+import { useParty, usePartyStart } from '../partyContext';
 
 export function VideoPlayerPage() {
   useLocale();
@@ -26,7 +26,7 @@ export function VideoPlayerPage() {
   const auth = useAuth();
 
   return (
-    <PartyVideoGate videoId={id}>
+    <PartyVideoGate>
       <main className="video-player-page">
         <Link to="/" className="back-link" aria-label={t('player.backToVideos')} title={t('player.backToVideos')}>
           <span aria-hidden="true">←</span>
@@ -69,7 +69,9 @@ function PlayerSkeleton() {
 
 function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable: boolean }) {
   useLocale();
-  const completePartyVideo = usePartyCompletion(value);
+  const startPartyVideo = usePartyStart();
+  const party = useParty();
+  const interrupted = party.enabled && party.started === 2 && party.video !== null;
   const [tags, setTags] = useState(value.tags);
   const auth = useAuth();
   const [reaction, setReaction] = useState<'LIKE' | 'DISLIKE' | null>(null);
@@ -81,6 +83,19 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [mediaFailed, setMediaFailed] = useState(false);
   const media = useRef<HTMLVideoElement>(null);
+  const resumeAfterInterlude = useRef(false);
+  useLayoutEffect(() => {
+    const element = media.current;
+    if (!element) return;
+    if (interrupted) {
+      resumeAfterInterlude.current = !element.paused;
+      element.pause();
+    } else if (resumeAfterInterlude.current) {
+      resumeAfterInterlude.current = false;
+      // Native controls remain available if the browser rejects resuming playback.
+      void element.play().catch(() => {});
+    }
+  }, [interrupted]);
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
   // One id per opening of this page (the player is keyed by video). The first time playback
@@ -154,13 +169,16 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
           playsInline
           /* Keeps the video in this page: no floating picture-in-picture window that cannot be brought back. */
           disablePictureInPicture
-          autoPlay
+          autoPlay={!interrupted}
           poster={toMediaUrl(value.thumbnailUrl)}
           src={toMediaUrl(value.videoUrl)}
           aria-label={value.title}
           onError={() => setMediaFailed(true)}
           onPlaying={reportPlay}
-          onEnded={completePartyVideo}
+          onPlay={() => {
+            if (interrupted) media.current?.pause();
+            else startPartyVideo();
+          }}
         >
           {' '}
           {t('player.yourBrowserDoesNotSupportVideoPlayback')}{' '}
