@@ -21,7 +21,35 @@ RF verificados en tasks.md, build, Jest con cobertura y lint del frontend, más 
 
 ## Ampliación aprobada el 2026-11-30
 
+Los identificadores RF-6 a RF-9 de esta ampliación son locales a ella; los requisitos de fase 2 se identifican por separado.
+
 - RF-6. Fondo con movimientos aleatorios de 1,5 a 3 segundos, respetando movimiento reducido.
 - RF-7. Fiesta ofrece ruso, euskera, gallego, andaluz, catalán, portugués, argentino e inglés, con idioma aleatorio al entrar y traducción de todas las pantallas. Al salir, idioma normal catalán. Modo normal ofrece es/ca/en.
 - RF-8. Primera fila de destacados traducida según idioma y catálogo recomendado debajo. Colecciones de 2-3 vídeos aportados por el usuario, ocultas mientras estén vacías. Buscar afecta al catálogo recomendado.
 - RF-9. Incorporar el MP4 aportado de Rajoy y los alcaldes y los vecinos como primer destacado gallego mediante el flujo autenticado de subida. Autor indicado por el usuario: admin. El usuario permite dejar esta subida pendiente si no es posible acceder a su sesión. La petición actual autoriza incorporar el medio y su registro a la base del proyecto.
+
+## Fase 2 - Rick Roll (2026-11-30)
+
+Los requisitos RF-6 a RF-10 de esta fase son locales a ella; la ampliación anterior conserva sus propios identificadores.
+
+Petición: «implementalo», tras describir el interludio pendiente. El usuario confirma que el vídeo ya existe en la base de datos. Esta ampliación sustituye la exclusión de interludios para esta fase; RF-1 a RF-5 conservan su alcance.
+
+- RF-6. Mientras fiesta esté activa, el primer ended de cada apertura normal contará una finalización. Visitar, pausar, buscar una posición, reintentar o repetir ended en esa apertura no añadirá cuentas. El recurso Rick Roll se excluye incluso cuando se abre desde el catálogo.
+- RF-7. Después de dos finalizaciones válidas, al abrir el siguiente vídeo normal el sistema deberá mostrar exactamente un interludio antes de montar su reproductor. La URL elegida se conserva. Acabar o saltar la broma continúa allí y comienza el siguiente par. Navegar fuera durante la broma la consume sin bloquear navegación. Nunca se interrumpe un vídeo ya montado.
+- RF-8. El interludio deberá ofrecer controles nativos, reproducción explícita si autoplay falla y un botón Saltar broma siempre disponible. Un error del medio continúa al vídeo solicitado sin reintentos de broma. La broma no genera escrituras de reproducciones, historial ni reacciones.
+- RF-9. Desactivar fiesta, recargar o cambiar de identidad/cerrar sesión deberá cancelar la broma y reiniciar el contador. Una comprobación transitoria de sesión no cambia la identidad por sí sola. La apariencia normal se restaura como en RF-5.
+- RF-10. El sistema deberá resolver el recurso existente a través de la búsqueda pública por su título exacto verificado. Si está ausente, es ambiguo, la consulta falla o no contiene una ruta multimedia válida, la reproducción normal continúa. No se descargan ni añaden medios, dependencias, endpoints ni migraciones.
+
+Recurso seleccionado: Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster). Consulta de solo lectura en la base compartida: id 16, media_path 23.mp4. JSON y MP4 locales coinciden; Chromium reproduce 2560x1440, duración real 29,466 s frente a 28 s del metadato importado. Se reutiliza el recurso existente indicado por el usuario, sin distribución adicional ni nuevas afirmaciones de licencia.
+
+Finalización de fase 2: pruebas de la secuencia y sus cancelaciones/errores, build, Jest con cobertura, lint y comprobación Chromium con el medio real y API simulada. No implica publicación, merge, despliegue ni E2E completo con backend.
+
+## Revisión - Rick Roll por inicio (2026-11-30)
+
+Petición del usuario: simplificar a un Rick Roll cada dos vídeos reproducidos/iniciados, sin esperar al final; reconstrucción solicitada tras perder la rama local. Esta revisión sustituye RF-6/7 y la inserción diferida de fase 2; la evidencia anterior es histórica.
+
+- RF-6. Mientras fiesta esté activa, el primer evento play de cada apertura contará un vídeo iniciado, tanto por autoplay como por controles. No se requiere ended, duración mínima ni título específico; también cuenta el Rick Roll abierto como vídeo del catálogo. Pausar/reanudar la misma apertura no cuenta otro vídeo.
+- RF-7. Cuando se inicie el segundo vídeo, el sistema deberá mostrar el interludio inmediatamente en esa misma página, pausando el vídeo elegido y conservando su posición. Saltar, terminar o un error del interludio deberá reanudarlo y comenzar el siguiente par sin volver a contar ese vídeo. Si el recurso llega tarde, el interludio pendiente aparecerá al resolverse, sin exigir otra navegación.
+- RF-8/9/10 conservan salto, controles, reproducción explícita, ausencia de escrituras del interludio, reinicios de modo/identidad y validación del recurso. Navegar fuera pausa/desmonta el interludio; la pareja pendiente sigue disponible al abrir un reproductor hasta saltarla/terminarla.
+
+Supuesto: «cada dos vídeos» cuenta una vez por apertura; sucesivos clics de pausa/reanudación no son nuevos vídeos. No se modifica backend, recurso multimedia ni configuración.

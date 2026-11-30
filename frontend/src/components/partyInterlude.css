@@ -1,0 +1,36 @@
+.party-interlude {
+  width: min(100%, 960px);
+  margin: 1rem auto;
+  padding: 1rem;
+  color: var(--pt-text);
+  background: var(--pt-surface);
+  border: 1px solid var(--pt-border);
+  border-radius: 1rem;
+}
+
+.party-interlude video {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  background: #000;
+}
+
+.party-interlude-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.party-interlude button {
+  padding: 0.6rem 1rem;
+  color: var(--pt-on-accent);
+  background: var(--pt-accent);
+  border: 1px solid var(--pt-accent);
+  border-radius: 0.5rem;
+}
+
+.party-interlude button:focus-visible {
+  outline: 3px solid var(--pt-focus);
+  outline-offset: 3px;
+}

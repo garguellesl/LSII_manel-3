@@ -5,6 +5,8 @@ import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import './App.css';
 import './party.css';
 import { PartyEffects } from './components/PartyEffects';
+import { PartyProvider } from './components/PartyProvider';
+import { useParty } from './partyContext';
 import { LanguageSelector } from './components/LanguageSelector';
 import { SearchBar } from './components/SearchBar';
 import { TagSearch } from './components/TagSearch';
@@ -36,7 +38,9 @@ function App() {
   useLocale();
   return (
     <AuthProvider>
-      <AppRoutes />
+      <PartyProvider>
+        <AppRoutes />
+      </PartyProvider>
     </AuthProvider>
   );
 }
@@ -44,7 +48,7 @@ function App() {
 function AppRoutes() {
   useLocale();
   const location = useLocation();
-  const [partyMode, setPartyMode] = useState(false);
+  const { enabled: partyMode, toggle: toggleParty } = useParty();
   const [partyQuery, setPartyQuery] = useState('');
   useEffect(() => () => setPartyLocaleMode(false), []);
   const isSearchPage = location.pathname === '/';
@@ -108,7 +112,7 @@ function AppRoutes() {
               partyMode={partyMode}
               onToggleParty={() => {
                 setPartyLocaleMode(!partyMode);
-                setPartyMode(!partyMode);
+                toggleParty();
                 setPartyQuery('');
                 changeCriteria({ query: '' });
               }}
