@@ -18,3 +18,17 @@ La aprobación actual define esta fase y sustituye las propuestas futuras de 002
 ## Finalización
 
 RF verificados en tasks.md, build, Jest con cobertura y lint del frontend, más inspección visual en navegador.
+
+## Fase 2 - Rick Roll (2026-11-30)
+
+Petición: «implementalo», tras describir el interludio pendiente. El usuario confirma que el vídeo ya existe en la base de datos. Esta ampliación sustituye la exclusión de interludios para esta fase; RF-1 a RF-5 conservan su alcance.
+
+- RF-6. Mientras fiesta esté activa, el primer ended de cada apertura normal contará una finalización. Visitar, pausar, buscar una posición, reintentar o repetir ended en esa apertura no añadirá cuentas. El recurso Rick Roll se excluye incluso cuando se abre desde el catálogo.
+- RF-7. Después de dos finalizaciones válidas, al abrir el siguiente vídeo normal el sistema deberá mostrar exactamente un interludio antes de montar su reproductor. La URL elegida se conserva. Acabar o saltar la broma continúa allí y comienza el siguiente par. Navegar fuera durante la broma la consume sin bloquear navegación. Nunca se interrumpe un vídeo ya montado.
+- RF-8. El interludio deberá ofrecer controles nativos, reproducción explícita si autoplay falla y un botón Saltar broma siempre disponible. Un error del medio continúa al vídeo solicitado sin reintentos de broma. La broma no genera escrituras de reproducciones, historial ni reacciones.
+- RF-9. Desactivar fiesta, recargar o cambiar de identidad/cerrar sesión deberá cancelar la broma y reiniciar el contador. Una comprobación transitoria de sesión no cambia la identidad por sí sola. La apariencia normal se restaura como en RF-5.
+- RF-10. El sistema deberá resolver el recurso existente a través de la búsqueda pública por su título exacto verificado. Si está ausente, es ambiguo, la consulta falla o no contiene una ruta multimedia válida, la reproducción normal continúa. No se descargan ni añaden medios, dependencias, endpoints ni migraciones.
+
+Recurso seleccionado: Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster). Consulta de solo lectura en la base compartida: id 16, media_path 23.mp4. JSON y MP4 locales coinciden; Chromium reproduce 2560x1440, duración real 29,466 s frente a 28 s del metadato importado. Se reutiliza el recurso existente indicado por el usuario, sin distribución adicional ni nuevas afirmaciones de licencia.
+
+Finalización de fase 2: pruebas de la secuencia y sus cancelaciones/errores, build, Jest con cobertura, lint y comprobación Chromium con el medio real y API simulada. No implica publicación, merge, despliegue ni E2E completo con backend.

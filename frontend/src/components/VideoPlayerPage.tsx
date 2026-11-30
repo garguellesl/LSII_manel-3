@@ -16,6 +16,8 @@ import { newPlayId, videoClient } from '../utils/videoClient';
 import axios from 'axios';
 import { mutate } from '../apiClient';
 import { getEnv } from '../utils/Env';
+import { PartyVideoGate } from './PartyVideoGate';
+import { usePartyCompletion } from '../partyContext';
 
 export function VideoPlayerPage() {
   useLocale();
@@ -24,30 +26,32 @@ export function VideoPlayerPage() {
   const auth = useAuth();
 
   return (
-    <main className="video-player-page">
-      <Link to="/" className="back-link" aria-label={t('player.backToVideos')} title={t('player.backToVideos')}>
-        <span aria-hidden="true">←</span>
-      </Link>
-      {loading === 'loading' && <PlayerSkeleton />}
-      {loading === 'notFound' && (
-        <p className="video-player-status" role="alert">
-          {' '}
-          {t('player.videoNotFound')}{' '}
-        </p>
-      )}
-      {loading === 'error' && (
-        <div className="video-player-status" role="alert">
-          <h3>{t('catalogue.error')}</h3> <p>{localizeMessage(message)}</p>
-        </div>
-      )}
-      {loading === 'success' && value && (
-        <VideoPlayer
-          key={value.id}
-          video={value}
-          editable={auth.status === 'authenticated' && auth.user?.accountName === value.user}
-        />
-      )}
-    </main>
+    <PartyVideoGate videoId={id}>
+      <main className="video-player-page">
+        <Link to="/" className="back-link" aria-label={t('player.backToVideos')} title={t('player.backToVideos')}>
+          <span aria-hidden="true">←</span>
+        </Link>
+        {loading === 'loading' && <PlayerSkeleton />}
+        {loading === 'notFound' && (
+          <p className="video-player-status" role="alert">
+            {' '}
+            {t('player.videoNotFound')}{' '}
+          </p>
+        )}
+        {loading === 'error' && (
+          <div className="video-player-status" role="alert">
+            <h3>{t('catalogue.error')}</h3> <p>{localizeMessage(message)}</p>
+          </div>
+        )}
+        {loading === 'success' && value && (
+          <VideoPlayer
+            key={value.id}
+            video={value}
+            editable={auth.status === 'authenticated' && auth.user?.accountName === value.user}
+          />
+        )}
+      </main>
+    </PartyVideoGate>
   );
 }
 
@@ -65,6 +69,7 @@ function PlayerSkeleton() {
 
 function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable: boolean }) {
   useLocale();
+  const completePartyVideo = usePartyCompletion(value);
   const [tags, setTags] = useState(value.tags);
   const auth = useAuth();
   const [reaction, setReaction] = useState<'LIKE' | 'DISLIKE' | null>(null);
@@ -155,6 +160,7 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
           aria-label={value.title}
           onError={() => setMediaFailed(true)}
           onPlaying={reportPlay}
+          onEnded={completePartyVideo}
         >
           {' '}
           {t('player.yourBrowserDoesNotSupportVideoPlayback')}{' '}

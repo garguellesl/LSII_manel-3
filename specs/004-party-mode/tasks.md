@@ -28,3 +28,31 @@ Veredicto: alcance funcional local validado. Publicación y revisión de equipo 
 ## Comprobación adicional del archivo E2E existente
 
 playwright test appearance.spec.ts --list carga correctamente sus 5 pruebas. El chequeo opcional de tipos de toda la carpeta E2E requiere las definiciones Node instaladas en frontend; usando ambos typeRoots alcanza dos errores en código ajeno al cambio: fixtures/api.ts:144 (tipo del multipart) y el spread de NodeList en appearance.spec.ts:434 (DOM.Iterable ausente del tsconfig). No se declara que la suite E2E completa o su chequeo global de tipos hayan pasado. La validación funcional Chromium del modo fiesta y las comprobaciones obligatorias del frontend sí pasan.
+
+## Fase 2 - Rick Roll
+
+- [x] T4 - Revisar coordinación, especificar RF-6 a RF-10 y verificar el recurso existente. Base main 0613a0b limpia; rama feature/party-rick-roll. PR #50 inspeccionada y alcance separado por símbolos/secciones en plan.md. Consulta SQL solo lectura confirma título/id/ruta; Chromium carga y reproduce el MP4 real.
+- [x] T5 - Implementar sesión, política de finalizaciones y gate de reproducción con pruebas enfocadas (RF-6/7/9/10).
+- [x] T6 - Implementar salto, autoplay/errores y limpieza sin escrituras de actividad; pruebas e idiomas (RF-8).
+- [x] T7 - Ejecutar build, Jest/cobertura, lint e inspección Chromium; registrar evidencia por RF y actualizar traspaso.
+
+### Evidencia de fase 2 (2026-11-30, Europe/Madrid)
+
+| RF | Comprobación | Resultado |
+| --- | --- | --- |
+| RF-6 | PartyFlow: primer ended, duplicados/replay, pausa, saltos, error/reintento, abandono, nueva apertura del mismo vídeo y exclusión del Rick Roll abierto desde catálogo | Conforme |
+| RF-7 | PartyFlow en StrictMode y Chromium: 1 → 2 → Rick → 3 → 4 → Rick → 5; no interrumpe el segundo vídeo, conserva URL de destino, consumo al navegar fuera | Conforme |
+| RF-8 | PartyFlow: autoplay rechazado, reproducción explícita, salto, ended, error de medio, pausa al desmontar, textos es/ca/en y sin recordPlay de broma. Chromium: MP4 real reproduce, salto y final automático continúan, ninguna escritura durante la broma | Conforme |
+| RF-9 | PartyFlow: salir/reentrar, logout y cambio de cuenta reinician; loading/error transitorios conservan identidad. Chromium: salida al catálogo restaura apariencia, recarga comienza en normal | Conforme |
+| RF-10 | partyVideoClient: único resultado exacto, vacío/ambiguo/paginado/inválido, ruta externa/recorrido y error. PartyFlow: error/ausencia no bloquean, aborta consulta e ignora respuesta tardía; recurso tardío no interrumpe apertura activa | Conforme |
+
+Comandos desde frontend:
+
+- npm run test -- --runInBand --coverage=false --watchAll=false --ci --runTestsByPath src/components/__tests__/PartyFlow.test.tsx src/utils/__tests__/partyVideoClient.test.ts: 2 suites, 29 pruebas pasan.
+- npm run build: correcto (TypeScript y Vite).
+- npm run test -- --coverage --watchAll=false --ci: 48 suites, 364 pruebas, 1 snapshot pasan; cobertura global 92,22% statements, 89,20% functions y 87,07% branches, por encima del 75%. Advertencias de ts-jest esModuleInterop, act en AccountMenu y una petición simulada incompleta en LocalisationFlows (AggregateError de jsdom); no hay fallos de prueba. Las nuevas pruebas simulan axios y las escrituras de actividad.
+- npm run lint: 0 errores; mantiene un aviso react-refresh/only-export-components en HistoryPage.tsx, archivo sin cambios.
+
+Chromium ejecutado con Playwright contra Vite y API simulada, sirviendo el MP4 local existente con soporte Range: reproducción real, eventos ended reales tras buscar el final, secuencia de dos pares, URL preservada, cero escrituras del interludio, 1365x900 y 320x780 sin desbordamiento; capturas escritorio/móvil revisadas. Cero pageerror. Los scripts/capturas temporales no se incorporan al repositorio. No se ejecutó backend ni la suite E2E completa contra un backend real; esta comprobación no acredita despliegue ni entrega remota del medio.
+
+Veredicto: fase 2 validada localmente. Publicación, revisión del equipo, integración con PR #50, CI remota y despliegue pendientes; no se han realizado commit/push/merge.
