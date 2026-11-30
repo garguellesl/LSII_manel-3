@@ -99,7 +99,10 @@ describe('Authentication navigation and pages', () => {
     await screen.findByRole('heading', { name: 'Bienvenido de nuevo' });
     fillLogin();
     fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
-    expect(await screen.findByRole('button', { name: /^Cuenta de/ })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /^Cuenta de/ })).toBeInTheDocument();
+      expect(screen.queryByLabelText('Contraseña')).not.toBeInTheDocument();
+    });
     expect(client.login).toHaveBeenCalledWith({ email: user.email, password: 'password123' });
     expect(screen.getByRole('button', { name: /^Cuenta de/ })).toBeInTheDocument();
     expect(screen.queryByLabelText('Contraseña')).not.toBeInTheDocument();
@@ -110,7 +113,10 @@ describe('Authentication navigation and pages', () => {
     await screen.findByRole('link', { name: 'Registrarse' });
     fillRegister();
     fireEvent.click(screen.getByRole('button', { name: 'Crear cuenta' }));
-    expect(await screen.findByRole('button', { name: /^Cuenta de/ })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /^Cuenta de/ })).toBeInTheDocument();
+      expect(screen.queryByLabelText('Contraseña')).not.toBeInTheDocument();
+    });
     expect(client.register).toHaveBeenCalledWith({
       email: user.email,
       password: 'password123',
@@ -130,7 +136,10 @@ describe('Authentication navigation and pages', () => {
     expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByText('Revisa este campo.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Crear cuenta' }));
-    expect(await screen.findByRole('button', { name: /^Cuenta de/ })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /^Cuenta de/ })).toBeInTheDocument();
+      expect(screen.queryByLabelText('Contraseña')).not.toBeInTheDocument();
+    });
   });
 
   it('shows login failure without an authenticated menu and allows retry', async () => {
@@ -142,7 +151,10 @@ describe('Authentication navigation and pages', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Email o contraseña incorrectos.');
     expect(screen.queryByRole('button', { name: /^Cuenta de/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
-    expect(await screen.findByRole('button', { name: /^Cuenta de/ })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /^Cuenta de/ })).toBeInTheDocument();
+      expect(screen.queryByLabelText('Contraseña')).not.toBeInTheDocument();
+    });
   });
 
   it('prevents duplicate submission while a login request is pending', async () => {

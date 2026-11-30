@@ -2,6 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { localizeMessage, t, useLocale } from './i18n/locale';
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import './App.css';
+import './party.css';
+import { PartyEffects } from './components/PartyEffects';
 import { LanguageSelector } from './components/LanguageSelector';
 import { SearchBar } from './components/SearchBar';
 import { TagSearch } from './components/TagSearch';
@@ -41,6 +43,8 @@ function App() {
 function AppRoutes() {
   useLocale();
   const location = useLocation();
+  const [partyMode, setPartyMode] = useState(false);
+  const [partyQuery, setPartyQuery] = useState('');
   const isSearchPage = location.pathname === '/';
   const showSearchBar = isSearchPage || /^\/videos\/\d+$/.test(location.pathname);
   const navigate = useNavigate();
@@ -67,13 +71,19 @@ function AppRoutes() {
   // Catalogue pages share the home layout: the catalogue, the account rail and the avatar in the corner.
   const isCatalog = isHome || location.pathname === '/history' || location.pathname === '/liked';
   const criteria = readSearchCriteria(location.pathname === '/' ? location.search : '');
-  const { query: searchQuery, tags, page, sort, audience } = criteria;
+  const { query: normalQuery, tags, page, sort, audience } = criteria;
+  const searchQuery = partyMode ? partyQuery : normalQuery;
 
   const changeCriteria = (next: Partial<SearchCriteria>) => {
     navigate({ pathname: '/', search: writeSearchCriteria({ ...criteria, page: 0, ...next }) });
   };
 
   const handleSearch = (query: string) => {
+    if (partyMode) {
+      setPartyQuery(query);
+      if (!isSearchPage || page !== 0) changeCriteria({ query: '' });
+      return;
+    }
     changeCriteria({ query });
   };
 
@@ -83,7 +93,8 @@ function AppRoutes() {
   };
 
   return (
-    <div className={isCatalog ? 'App App--home' : 'App'}>
+    <div className={`${isCatalog ? 'App App--home' : 'App'}${partyMode ? ' App--party' : ''}`}>
+      {partyMode && <PartyEffects />}
       <a href="#main-content" className="skip-link">
         {t('catalogue.skipToContent')}
       </a>
@@ -96,7 +107,14 @@ function AppRoutes() {
               <Link to="/" aria-label={t('catalogue.goToHome')} className="header-brand">
                 <img src="/protube-logo-removebg-preview.png" className="App-logo" alt="Protube" />
               </Link>
-              <AppearanceControls />
+              <AppearanceControls
+                partyMode={partyMode}
+                onToggleParty={() => {
+                  setPartyMode(!partyMode);
+                  setPartyQuery('');
+                  changeCriteria({ query: '' });
+                }}
+              />
               <LanguageSelector />
             </div>
             {!isCatalog && <AccountMenu />}
@@ -104,7 +122,7 @@ function AppRoutes() {
         </header>
         {showSearchBar && (
           <div className="catalog-search">
-            <SearchBar value={searchQuery} onChange={handleSearch} />
+            <SearchBar value={searchQuery} onChange={handleSearch} partyMode={partyMode} />
             {isSearchPage && (
               <TagSearch
                 tags={tags}

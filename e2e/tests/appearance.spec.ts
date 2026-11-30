@@ -133,7 +133,7 @@ async function assertPaletteContrast(page: Page) {
   expect(ratio("disabled-text", "disabled-bg")).toBeGreaterThanOrEqual(4.5);
 }
 
-test("defaults dark even with a light OS preference; keyboard and disabled party control work across public pages", async ({
+test("defaults dark even with a light OS preference; keyboard and enabled party control work across public pages", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "light" });
@@ -149,6 +149,8 @@ test("defaults dark even with a light OS preference; keyboard and disabled party
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Alto contraste" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Modo fiesta", exact: true })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.locator(".language-selector select")).toBeFocused();
   await page.keyboard.press("Tab");
@@ -170,11 +172,11 @@ test("defaults dark even with a light OS preference; keyboard and disabled party
         page.getByRole("group", { name: "Apariencia y experiencia" }),
       ).toHaveCount(1);
       await expect(
-        page.getByRole("button", { name: "Modo fiesta · Próximamente" }),
-      ).toBeDisabled();
+        page.getByRole("button", { name: "Modo fiesta" }),
+      ).toBeEnabled();
       await assertPaletteContrast(page);
       await assertRenderedContrast(page.locator(".theme-toggle"));
-      await assertRenderedContrast(page.locator(".party-placeholder"));
+      await assertRenderedContrast(page.locator(".party-toggle"));
       // The catalogue shows the avatar chip; other pages show the text links of the account bar instead.
       const primary =
         path === "/"
@@ -461,7 +463,7 @@ test("both controls fit a 320px screen and remain available while session checki
     for (const theme of ["light", "dark"] as const) {
       await chooseTheme(page, theme);
       await expect(
-        page.getByRole("button", { name: "Modo fiesta · Próximamente" }),
+        page.getByRole("button", { name: "Modo fiesta" }),
       ).toBeVisible();
       expect(
         await page.evaluate(

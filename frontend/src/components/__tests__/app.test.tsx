@@ -61,6 +61,75 @@ const renderApp = (path = '/') =>
   );
 
 describe('App Component', () => {
+  it.each(['dark', 'light'])('resets the query on both mode switches and restores %s appearance', async (theme) => {
+    localStorage.setItem('protube.theme', theme);
+    document.documentElement.dataset.theme = theme;
+    mockedAxios.get.mockResolvedValue({ data: { content: [], page: 0, size: 24, hasNext: false, totalElements: 0 } });
+    const initial = '/?q=hola&tag=rock&sort=likes&page=1';
+    const { unmount } = renderApp(initial);
+    await screen.findByText('No hay vídeos que coincidan con los filtros seleccionados.');
+    fireEvent.click(screen.getByRole('button', { name: 'Modo fiesta' }));
+    expect(screen.getByLabelText('Current URL')).toHaveTextContent('/?tag=rock&sort=likes');
+    expect(document.documentElement).toHaveAttribute('data-party', 'true');
+    const search = screen.getByRole('searchbox', { name: /Buscar vídeos/ });
+    expect(search).toHaveClass('search-input--party');
+    expect(search).toHaveValue('');
+    fireEvent.change(search, { target: { value: 'hola mundo' } });
+    await waitFor(() =>
+      expect(mockedAxios.get).toHaveBeenLastCalledWith(
+        'other/videos',
+        expect.objectContaining({
+          params: expect.objectContaining({ q: 'hola mundo', tag: ['rock'], sort: 'likes', page: 0 }),
+        })
+      )
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Modo normal' }));
+    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).not.toHaveClass('search-input--party');
+    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).toHaveValue('');
+    expect(document.documentElement).not.toHaveAttribute('data-party');
+    expect(document.documentElement).toHaveAttribute('data-theme', theme);
+    expect(localStorage.getItem('protube.theme')).toBe(theme);
+    expect(document.querySelector('.party-confetti')).toBeNull();
+    unmount();
+    localStorage.clear();
+    delete document.documentElement.dataset.theme;
+  });
+
+  it('updates fast party typing immediately and resets pagination when searching', async () => {
+    mockedAxios.get.mockResolvedValue({ data: { content: [], page: 0, size: 24, hasNext: false, totalElements: 0 } });
+    renderApp();
+    await screen.findByText('No hay vídeos disponibles.');
+    fireEvent.click(screen.getByRole('button', { name: 'Modo fiesta' }));
+    const input = screen.getByRole('searchbox', { name: /Buscar vídeos/ });
+    for (const value of ['h', 'ho', 'hol', 'hola']) {
+      fireEvent.change(input, { target: { value } });
+      expect(input).toHaveValue(value);
+    }
+    await waitFor(() =>
+      expect(mockedAxios.get).toHaveBeenLastCalledWith(
+        'other/videos',
+        expect.objectContaining({
+          params: expect.objectContaining({ q: 'hola', page: 0 }),
+        })
+      )
+    );
+    expect(screen.getByLabelText('Current URL')).toHaveTextContent(/^\/$/);
+    fireEvent.click(screen.getByRole('button', { name: 'Borrar búsqueda' }));
+    expect(input).toHaveValue('');
+  });
+
+  it('enters the catalogue from another page and removes effects on unmount', async () => {
+    mockedAxios.get.mockResolvedValue({ data: { content: [], page: 0, size: 24, hasNext: false, totalElements: 0 } });
+    const { unmount } = renderApp('/login');
+    await screen.findByRole('link', { name: 'Registrarse' });
+    fireEvent.click(screen.getByRole('button', { name: 'Modo fiesta' }));
+    expect(screen.getByLabelText('Current URL')).toHaveTextContent(/^\/$/);
+    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).toHaveClass('search-input--party');
+    unmount();
+    expect(document.documentElement).not.toHaveAttribute('data-party');
+    expect(document.querySelector('.party-lava')).toBeNull();
+  });
+
   it('offers only all audiences and for children, normalizing the removed URL choice', async () => {
     mockedAxios.get.mockResolvedValue({ data: { content: [], page: 0, size: 24, hasNext: false, totalElements: 0 } });
     renderApp('/?audience=NOT_CHILDREN');

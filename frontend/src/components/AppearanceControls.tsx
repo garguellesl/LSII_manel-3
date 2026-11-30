@@ -1,8 +1,12 @@
 import { useContrast, useTheme } from '../useTheme';
 import { t, useLocale } from '../i18n/locale';
-import { useTheme } from '../useTheme';
 
-export function AppearanceControls() {
+interface AppearanceControlsProps {
+  partyMode?: boolean;
+  onToggleParty?: () => void;
+}
+
+export function AppearanceControls({ partyMode = false, onToggleParty }: AppearanceControlsProps) {
   useLocale();
   const { theme, toggleTheme } = useTheme();
   const { contrast, toggleContrast } = useContrast();
@@ -13,6 +17,7 @@ export function AppearanceControls() {
       <button
         type="button"
         className="appearance-button theme-toggle"
+        hidden={partyMode}
         aria-label={t('catalogue.darkMode')}
         aria-pressed={theme === 'dark'}
         title={theme === 'dark' ? t('catalogue.switchToLightMode') : t('catalogue.switchToDarkMode')}
@@ -42,6 +47,7 @@ export function AppearanceControls() {
       <button
         type="button"
         className="appearance-button contrast-toggle"
+        hidden={partyMode}
         aria-label="Alto contraste"
         aria-pressed={highContrast}
         title={highContrast ? 'Desactivar alto contraste' : 'Activar alto contraste'}
@@ -53,9 +59,9 @@ export function AppearanceControls() {
         </svg>
         <span>{highContrast ? 'Contraste alto: activado' : 'Contraste alto: desactivado'}</span>
       </button>
-      <button type="button" className="appearance-button party-placeholder" disabled>
+      <button type="button" className="appearance-button party-toggle" aria-pressed={partyMode} onClick={onToggleParty}>
         <span aria-hidden="true">✦</span>
-        <span>{t('catalogue.partyModeComingSoon')}</span>
+        <span>{t(partyMode ? 'catalogue.normalMode' : 'catalogue.partyMode')}</span>
       </button>
     </div>
   );
