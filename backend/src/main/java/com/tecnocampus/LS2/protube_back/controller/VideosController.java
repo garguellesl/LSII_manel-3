@@ -7,7 +7,9 @@ import com.tecnocampus.LS2.protube_back.model.VideoDetail;
 import com.tecnocampus.LS2.protube_back.model.VideoPage;
 import com.tecnocampus.LS2.protube_back.model.WatchHistoryRequest;
 import com.tecnocampus.LS2.protube_back.model.WatchHistoryResponse;
+import com.tecnocampus.LS2.protube_back.model.WatchLaterStateResponse;
 import com.tecnocampus.LS2.protube_back.services.VideoService;
+import com.tecnocampus.LS2.protube_back.services.WatchLaterService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,9 +32,11 @@ import java.security.Principal;
 public class VideosController {
 
     private final VideoService videoService;
+    private final WatchLaterService watchLaterService;
 
-    public VideosController(VideoService videoService) {
+    public VideosController(VideoService videoService, WatchLaterService watchLaterService) {
         this.videoService = videoService;
+        this.watchLaterService = watchLaterService;
     }
 
     @GetMapping("")
@@ -106,6 +110,14 @@ public class VideosController {
     @GetMapping("/{id}/reaction")
     public ResponseEntity<LikeResponse> getReaction(@PathVariable Long id, Principal principal) {
         return ResponseEntity.ok(videoService.getReaction(id, Long.valueOf(principal.getName())));
+    }
+
+    // Per-video state check for the player's save/remove control. Collection-level reads/writes
+    // live under /api/users/me/watch-later (WatchLaterController); this mirrors /reaction's shape.
+    @GetMapping("/{id}/watch-later")
+    public ResponseEntity<WatchLaterStateResponse> getWatchLaterState(@PathVariable Long id, Principal principal) {
+        return ResponseEntity.ok(new WatchLaterStateResponse(
+                watchLaterService.isSaved(Long.valueOf(principal.getName()), id)));
     }
     @PostMapping("/{id}/dislikes")
     public ResponseEntity<LikeResponse> dislikeVideo(@PathVariable Long id, Principal principal) {

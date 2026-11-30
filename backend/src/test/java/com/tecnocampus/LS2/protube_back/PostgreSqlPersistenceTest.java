@@ -12,6 +12,7 @@ import com.tecnocampus.LS2.protube_back.services.VideoService;
 import com.tecnocampus.LS2.protube_back.services.CommentService;
 import com.tecnocampus.LS2.protube_back.services.CreatorSubscriptionService;
 import com.tecnocampus.LS2.protube_back.services.WatchHistoryService;
+import com.tecnocampus.LS2.protube_back.services.WatchLaterService;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -193,7 +194,7 @@ class PostgreSqlPersistenceTest {
                 application.getBean(CreatorSubscriptionService.class).subscribe(userId, creatorId);
 
                 var jdbc = application.getBean(JdbcTemplate.class);
-                assertEquals(List.of("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"), jdbc.queryForList(
+                assertEquals(List.of("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"), jdbc.queryForList(
                         "select version from flyway_schema_history where success order by installed_rank",
                         String.class));
                 assertEquals("PostgreSQL", jdbc.execute(
@@ -288,6 +289,54 @@ class PostgreSqlPersistenceTest {
                 var restored = history.getOwnHistory(userId, 0, 24).content();
                 assertEquals(1, restored.size());
                 assertEquals(videoId, restored.getFirst().videoId());
+            }
+        }
+    }
+
+    @Test
+    void watchLaterSurvivesRestartAndTheVideoDeletionCascadeIsCommittedNotJustInMemory() throws Exception {
+        try (var database = new PostgreSQLContainer<>("postgres:16-alpine")
+                .withDatabaseName("protube_watch_later_restart")
+                .withPassword(UUID.randomUUID().toString())) {
+            database.start();
+            Long userId;
+            Long keptVideoId;
+            Long deletedVideoId;
+
+            try (var application = startApplication(database, "dev")) {
+                var users = application.getBean(UserService.class);
+                var videos = application.getBean(VideoService.class);
+                var watchLater = application.getBean(WatchLaterService.class);
+                userId = users.register(new RegisterRequest(
+                        "watch-later-restart@example.com", "watch-later-restart", "Later", "Restart", "password123"
+                )).id();
+                keptVideoId = videos.createVideo(new CreateVideoRequest(
+                        "Kept for later", "", "watch-later-restart-kept.mp4", null, 0, userId, List.of()
+                )).id();
+                deletedVideoId = videos.createVideo(new CreateVideoRequest(
+                        "Deleted later", "", "watch-later-restart-deleted.mp4", null, 0, userId, List.of()
+                )).id();
+                watchLater.save(userId, keptVideoId);
+                watchLater.save(userId, deletedVideoId);
+
+                assertEquals(2, watchLater.getOwnSaved(userId, 0, 24).content().size());
+            }
+
+            // A new, independent application context must read the same committed saved list.
+            try (var application = startApplication(database, "prod")) {
+                var watchLater = application.getBean(WatchLaterService.class);
+                var videos = application.getBean(VideoService.class);
+                var saved = watchLater.getOwnSaved(userId, 0, 24).content();
+                assertEquals(2, saved.size());
+                assertEquals(
+                        List.of(deletedVideoId, keptVideoId),
+                        saved.stream().map(com.tecnocampus.LS2.protube_back.model.WatchLaterPage.Item::videoId).toList());
+
+                // Deleting the video must cascade its watch_later row, committed across the restart.
+                videos.deleteVideo(deletedVideoId, userId);
+                var afterDeletion = watchLater.getOwnSaved(userId, 0, 24).content();
+                assertEquals(1, afterDeletion.size());
+                assertEquals(keptVideoId, afterDeletion.getFirst().videoId());
             }
         }
     }

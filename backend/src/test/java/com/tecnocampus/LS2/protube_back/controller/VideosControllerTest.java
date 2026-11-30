@@ -35,10 +35,21 @@ class VideosControllerTest {
     VideoService videoService;
 
     @Mock
+    com.tecnocampus.LS2.protube_back.services.WatchLaterService watchLaterService;
+
+    @Mock
     com.tecnocampus.LS2.protube_back.services.VideoUploadService uploads;
 
     MockMvc mockMvc;
     ObjectMapper objectMapper = new ObjectMapper();
+
+    @Test
+    void watchLaterStateUsesTheSessionIdentityNotACallerSuppliedOne() throws Exception {
+        when(watchLaterService.isSaved(3L, 7L)).thenReturn(true);
+        mockMvc.perform(get("/api/videos/7/watch-later").principal(() -> "3").param("userId", "99"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.saved").value(true));
+        org.mockito.Mockito.verify(watchLaterService).isSaved(3L, 7L);
+    }
 
     @Test
     void recommendationsUseTheSessionAndReturnOnlyCardFields() throws Exception {
@@ -55,7 +66,8 @@ class VideosControllerTest {
 
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(new VideosController(videoService), new VideoUploadController(uploads))
+        mockMvc = MockMvcBuilders.standaloneSetup(
+                        new VideosController(videoService, watchLaterService), new VideoUploadController(uploads))
                 .setControllerAdvice(new ApiExceptionHandler())
                 .build();
     }

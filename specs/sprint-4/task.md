@@ -861,42 +861,42 @@ Execution scope and evidence for this slice live in [watch.md](watch.md); the T1
   - Estimate: 15–20 min. Depends on: T13.06.
   - Done when: Counter is unchanged by removal and new playback restores the entry.
   - Evidence: see [watch.md](watch.md) T13.07 row.
-- [ ] T13.08 — Write Watch Later relationship migration.
+- [x] T13.08 — Write Watch Later relationship migration.
   - Estimate: 15–20 min. Depends on: T13.07.
   - Done when: Unique user/video pair and foreign keys are included.
-  - Evidence: pending.
-- [ ] T13.09 — Implement Watch Later add operation.
+  - Evidence: see [watch.md](watch.md) T13.08 row.
+- [x] T13.09 — Implement Watch Later add operation.
   - Estimate: 15–20 min. Depends on: T13.08.
   - Done when: Repeated add retains a single row and original order timestamp.
-  - Evidence: pending.
-- [ ] T13.10 — Implement Watch Later remove operation.
+  - Evidence: see [watch.md](watch.md) T13.09 row.
+- [x] T13.10 — Implement Watch Later remove operation.
   - Estimate: 15–20 min. Depends on: T13.09.
   - Done when: Repeated remove is idempotent.
-  - Evidence: pending.
-- [ ] T13.11 — Implement own Watch Later paginated query.
+  - Evidence: see [watch.md](watch.md) T13.10 row.
+- [x] T13.11 — Implement own Watch Later paginated query.
   - Estimate: 15–20 min. Depends on: T13.10.
   - Done when: Stable newest-save ordering and privacy are enforced.
-  - Evidence: pending.
-- [ ] T13.12 — Add Watch Later controller DTO mappings.
+  - Evidence: see [watch.md](watch.md) T13.11 row.
+- [x] T13.12 — Add Watch Later controller DTO mappings.
   - Estimate: 15–20 min. Depends on: T13.11.
   - Done when: PUT/DELETE/GET use the common auth/error rules.
-  - Evidence: pending.
-- [ ] T13.13 — Add Watch Later client methods.
+  - Evidence: see [watch.md](watch.md) T13.12 row.
+- [x] T13.13 — Add Watch Later client methods.
   - Estimate: 15–20 min. Depends on: T13.12.
   - Done when: API boundaries are reusable and mockable.
-  - Evidence: pending.
-- [ ] T13.14 — Render save/remove control.
+  - Evidence: see [watch.md](watch.md) T13.13 row.
+- [x] T13.14 — Render save/remove control.
   - Estimate: 15–20 min. Depends on: T13.13.
   - Done when: State and pending/error feedback are accessible.
-  - Evidence: pending.
-- [ ] T13.15 — Render Watch Later collection.
+  - Evidence: see [watch.md](watch.md) T13.14 row.
+- [x] T13.15 — Render Watch Later collection.
   - Estimate: 15–20 min. Depends on: T13.14.
   - Done when: Saved cards and pagination are usable.
-  - Evidence: pending.
-- [ ] T13.16 — Test Watch Later restart persistence.
+  - Evidence: see [watch.md](watch.md) T13.15 row.
+- [x] T13.16 — Test Watch Later restart persistence.
   - Estimate: 15–20 min. Depends on: T13.15.
   - Done when: An isolated restart retains the saved list.
-  - Evidence: pending.
+  - Evidence: see [watch.md](watch.md) T13.16 row.
 - [ ] T13.17 — Implement queue add/remove reducer actions.
   - Estimate: 15–20 min. Depends on: T13.16.
   - Done when: Duplicate add is ignored and remove preserves remaining order.

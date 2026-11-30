@@ -13,6 +13,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 import { UserAvatar } from './UserAvatar';
 import { CreatorSubscription } from './CreatorSubscription';
 import { newPlayId, videoClient } from '../utils/videoClient';
+import { watchLaterClient } from '../utils/watchLaterClient';
 import axios from 'axios';
 import { mutate } from '../apiClient';
 import { getEnv } from '../utils/Env';
@@ -78,6 +79,12 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
   const [counts, setCounts] = useState({ likes: value.likesCount ?? 0, dislikes: value.dislikesCount ?? 0 });
   const [saving, setSaving] = useState(false);
   const [reactionError, setReactionError] = useState('');
+  const [watchLaterSaved, setWatchLaterSaved] = useState(false);
+  // The real state has not loaded yet: the control stays disabled so a click can never send
+  // the opposite action of what the server actually has.
+  const [watchLaterKnown, setWatchLaterKnown] = useState(false);
+  const [watchLaterPending, setWatchLaterPending] = useState(false);
+  const [watchLaterError, setWatchLaterError] = useState('');
   const [deleteError, setDeleteError] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
@@ -123,6 +130,33 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
         .then(({ data }) => setReaction(data.liked ? 'LIKE' : data.disliked ? 'DISLIKE' : null))
         .catch(() => {});
   }, [auth.status, value.id]);
+  // Anonymous visitors never see the Watch Later control and never trigger this call.
+  useEffect(() => {
+    if (auth.status !== 'authenticated') return;
+    setWatchLaterKnown(false);
+    const request = new AbortController();
+    watchLaterClient
+      .state(value.id, request.signal)
+      .then((data) => {
+        setWatchLaterSaved(data.saved);
+        setWatchLaterKnown(true);
+      })
+      .catch(() => {});
+    return () => request.abort();
+  }, [auth.status, value.id]);
+  const toggleWatchLater = async () => {
+    setWatchLaterPending(true);
+    setWatchLaterError('');
+    try {
+      if (watchLaterSaved) await watchLaterClient.remove(value.id);
+      else await watchLaterClient.save(value.id);
+      setWatchLaterSaved((current) => !current);
+    } catch {
+      setWatchLaterError(t('player.couldNotUpdateYourWatchLaterListPleaseTryAgain'));
+    } finally {
+      setWatchLaterPending(false);
+    }
+  };
   const react = async (kind: 'likes' | 'dislikes') => {
     const targetReaction = kind === 'likes' ? 'LIKE' : 'DISLIKE';
     setSaving(true);
@@ -284,6 +318,23 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
           {saving ? t('player.updatingReaction') : ''}
         </p>
         {reactionError && <p role="alert">{localizeMessage(reactionError)}</p>}
+        {auth.status === 'authenticated' && (
+          <div className="video-watch-later">
+            <button
+              type="button"
+              disabled={watchLaterPending || !watchLaterKnown}
+              aria-pressed={watchLaterSaved}
+              aria-label={t('player.addToWatchLater')}
+              onClick={() => void toggleWatchLater()}
+            >
+              {watchLaterSaved ? t('player.removeFromWatchLater') : t('player.addToWatchLater')}
+            </button>
+            <span className="video-watch-later-status" role="status">
+              {watchLaterPending ? t('player.updatingWatchLater') : ''}
+            </span>
+            {watchLaterError && <p role="alert">{localizeMessage(watchLaterError)}</p>}
+          </div>
+        )}
         <VideoTagEditor videoId={value.id} tags={tags} editable={editable} onTagsSaved={setTags} />
       </div>
       <CommentSection videoId={value.id} />
