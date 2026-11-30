@@ -831,34 +831,36 @@ Requirement: RF-12 (all AC). Design: [P12](plan.md#p12). Integration dependencie
 
 Requirement: RF-13 (all AC). Design: [P13](plan.md#p13). Integration dependencies: P00 collection contracts; P14 for queue playback integration.
 
-- [ ] T13.01 — Define history last-play projection.
+Execution scope and evidence for this slice live in [watch.md](watch.md); the T13.01-T13.24 checkboxes below are updated from that document as each task is actually completed with real evidence, the same division used for RF-11/delete.md in sprint 3.
+
+- [x] T13.01 — Define history last-play projection.
   - Estimate: 15–20 min. Depends on: T00.07 and the group contract dependencies.
   - Done when: One entry per video and stable lastPlayedAt ordering are specified.
-  - Evidence: pending.
-- [ ] T13.02 — Implement own paginated history query.
+  - Evidence: see [watch.md](watch.md) T13.01 row and its "T13.01" design note.
+- [x] T13.02 — Implement own paginated history query.
   - Estimate: 15–20 min. Depends on: T13.01.
   - Done when: History is bounded and never selected from arbitrary user identity.
-  - Evidence: pending.
-- [ ] T13.03 — Design history hiding independently of playback events.
+  - Evidence: see [watch.md](watch.md) T13.02 row.
+- [x] T13.03 — Design history hiding independently of playback events.
   - Estimate: 15–20 min. Depends on: T13.02.
   - Done when: Cutoff/hidden state does not remove public metrics.
-  - Evidence: pending.
-- [ ] T13.04 — Add history hiding persistence.
+  - Evidence: see [watch.md](watch.md) T13.03 row and its "Watch history removal mechanism and its reader audit" design note.
+- [x] T13.04 — Add history hiding persistence.
   - Estimate: 15–20 min. Depends on: T13.03.
   - Done when: An own removal survives reload.
-  - Evidence: pending.
-- [ ] T13.05 — Implement history removal service/controller.
+  - Evidence: see [watch.md](watch.md) T13.04 row.
+- [x] T13.05 — Implement history removal service/controller.
   - Estimate: 15–20 min. Depends on: T13.04.
   - Done when: Only the principal's visible history is affected.
-  - Evidence: pending.
-- [ ] T13.06 — Render full history list.
+  - Evidence: see [watch.md](watch.md) T13.05 row.
+- [x] T13.06 — Render full history list.
   - Estimate: 15–20 min. Depends on: T13.05.
   - Done when: Pagination and empty/error states are present.
-  - Evidence: pending.
-- [ ] T13.07 — Test removal followed by a new playback.
+  - Evidence: see [watch.md](watch.md) T13.06 row.
+- [x] T13.07 — Test removal followed by a new playback.
   - Estimate: 15–20 min. Depends on: T13.06.
   - Done when: Counter is unchanged by removal and new playback restores the entry.
-  - Evidence: pending.
+  - Evidence: see [watch.md](watch.md) T13.07 row.
 - [ ] T13.08 — Write Watch Later relationship migration.
   - Estimate: 15–20 min. Depends on: T13.07.
   - Done when: Unique user/video pair and foreign keys are included.

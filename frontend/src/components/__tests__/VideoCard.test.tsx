@@ -50,4 +50,18 @@ describe('VideoCard', () => {
     expect(screen.getByLabelText('Reacciones al vídeo')).toHaveTextContent('👍 12 · 👎 3');
     expect(screen.queryByText(/@|user/i)).not.toBeInTheDocument();
   });
+
+  it('renders optional per-item actions below the card without affecting other callers', () => {
+    render(
+      <MemoryRouter>
+        <ul>
+          <VideoCard
+            video={{ id: 9, title: 'With actions', thumbnailUrl: null }}
+            actions={<button type="button">Quitar</button>}
+          />
+        </ul>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('button', { name: 'Quitar' })).toBeInTheDocument();
+  });
 });

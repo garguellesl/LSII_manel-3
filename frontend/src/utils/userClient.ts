@@ -31,6 +31,14 @@ export type LikedVideosPage = {
   totalElements: number;
 };
 
+export type WatchHistoryPage = {
+  content: { videoId: number; videoTitle: string; thumbnailUrl: string | null; lastPlayedAt: string }[];
+  page: number;
+  size: number;
+  hasNext: boolean;
+  totalElements: number;
+};
+
 export const AVATAR_LIMIT = 2 * 1024 * 1024;
 export const BANNER_LIMIT = 5 * 1024 * 1024;
 export const DISPLAY_NAME_LIMIT = 100;
@@ -93,6 +101,21 @@ export const userClient = {
       signal,
     });
     return response.data;
+  },
+  async watchHistoryPage(page: number, signal: AbortSignal): Promise<WatchHistoryPage> {
+    type RawItem = Omit<WatchHistoryPage['content'][number], 'lastPlayedAt'> & { lastPlayedAt: string | number[] };
+    const response = await axios.get<Omit<WatchHistoryPage, 'content'> & { content: RawItem[] }>(
+      `${getEnv().API_BASE_URL}/users/me/watch-history`,
+      { withCredentials: true, params: { page }, signal }
+    );
+    return {
+      ...response.data,
+      content: response.data.content.map((item) => ({ ...item, lastPlayedAt: apiDate(item.lastPlayedAt) })),
+    };
+  },
+  // Idempotent on the server: the caller decides how to present a failure, same as recordPlay.
+  async removeFromHistory(videoId: number): Promise<void> {
+    await mutate<void>(`/users/me/watch-history/${videoId}`, null, 'delete');
   },
   // Always edits the signed-in account: the server takes the identity from the session.
   async updateBanner(banner: File): Promise<User> {

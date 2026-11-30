@@ -491,6 +491,28 @@ class SessionSecurityTest extends PostgreSqlIntegrationTest {
     }
 
     @Test
+    void ownWatchHistoryCollectionRequiresSessionForReadsAndSessionPlusCsrfForRemoval() throws Exception {
+        UserResponse owner = account();
+        Long id = video(owner);
+        String path = "/api/users/me/watch-history";
+        Token guest = csrf(null);
+
+        mvc.perform(get(path)).andExpect(status().isUnauthorized());
+        // A valid CSRF token alone, without a signed-in session, is still unauthenticated.
+        mvc.perform(delete(path + "/" + id).session(guest.session()).header(guest.header(), guest.value()))
+                .andExpect(status().isUnauthorized());
+
+        Token token = csrf(login(owner));
+        mvc.perform(delete(path + "/" + id).session(token.session()))
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("CSRF_INVALID"));
+        mvc.perform(delete(path + "/" + id).session(token.session()).header(token.header(), token.value()))
+                .andExpect(status().isNoContent());
+        // Idempotent repeat removal, same session.
+        mvc.perform(delete(path + "/" + id).session(token.session()).header(token.header(), token.value()))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
     void discussionsRequireSessionAndCsrfAndNeverTrustLikeIdentity() throws Exception {
         UserResponse author = account();
         UserResponse other = account();

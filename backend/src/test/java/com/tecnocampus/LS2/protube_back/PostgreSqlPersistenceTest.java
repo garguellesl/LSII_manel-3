@@ -11,6 +11,7 @@ import com.tecnocampus.LS2.protube_back.services.UserService;
 import com.tecnocampus.LS2.protube_back.services.VideoService;
 import com.tecnocampus.LS2.protube_back.services.CommentService;
 import com.tecnocampus.LS2.protube_back.services.CreatorSubscriptionService;
+import com.tecnocampus.LS2.protube_back.services.WatchHistoryService;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -242,6 +243,51 @@ class PostgreSqlPersistenceTest {
                 assertEquals(2L, jdbc.queryForObject("select count(*) from tags", Long.class));
                 users.deleteById(userId);
                 assertTrue(users.findById(userId).isEmpty());
+            }
+        }
+    }
+
+    @Test
+    void historyRemovalSurvivesRestartAndANewPlayAfterwardsRestoresTheEntry() throws Exception {
+        try (var database = new PostgreSQLContainer<>("postgres:16-alpine")
+                .withDatabaseName("protube_watch_history_removal")
+                .withPassword(UUID.randomUUID().toString())) {
+            database.start();
+            Long userId;
+            Long videoId;
+
+            try (var application = startApplication(database, "dev")) {
+                var users = application.getBean(UserService.class);
+                var videos = application.getBean(VideoService.class);
+                var history = application.getBean(WatchHistoryService.class);
+                userId = users.register(new RegisterRequest(
+                        "history-removal@example.com", "history-removal", "History", "Removal", "password123"
+                )).id();
+                videoId = videos.createVideo(new CreateVideoRequest(
+                        "Removable history", "", "history-removal.mp4", null, 0, userId, List.of()
+                )).id();
+                videos.recordWatch(videoId, new WatchHistoryRequest(userId, 5));
+
+                assertEquals(1, history.getOwnHistory(userId, 0, 24).content().size());
+                history.removeFromHistory(userId, videoId);
+                assertEquals(0, history.getOwnHistory(userId, 0, 24).content().size());
+                // Idempotent: removing an already-removed pair does not throw.
+                history.removeFromHistory(userId, videoId);
+            }
+
+            // A new application context must read the same committed removal.
+            try (var application = startApplication(database, "prod")) {
+                var history = application.getBean(WatchHistoryService.class);
+                var videos = application.getBean(VideoService.class);
+                assertEquals(0, history.getOwnHistory(userId, 0, 24).content().size());
+                // The legacy owner-scoped endpoint reads the same table and reflects the removal too.
+                assertEquals(0, videos.getWatchHistory(userId, userId).size());
+
+                // A new playback after a removal restores the entry (AC4), with a fresh lastPlayedAt.
+                videos.recordWatch(videoId, new WatchHistoryRequest(userId, 1));
+                var restored = history.getOwnHistory(userId, 0, 24).content();
+                assertEquals(1, restored.size());
+                assertEquals(videoId, restored.getFirst().videoId());
             }
         }
     }
