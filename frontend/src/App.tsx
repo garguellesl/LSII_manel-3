@@ -1,5 +1,6 @@
+import { PartyFeatured } from './components/PartyFeatured';
 import { useEffect, useState, type ReactNode } from 'react';
-import { localizeMessage, t, useLocale } from './i18n/locale';
+import { localizeMessage, t, useLocale, setPartyLocaleMode, partyText, partyMessage } from './i18n/locale';
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import './App.css';
 import './party.css';
@@ -45,6 +46,7 @@ function AppRoutes() {
   const location = useLocation();
   const [partyMode, setPartyMode] = useState(false);
   const [partyQuery, setPartyQuery] = useState('');
+  useEffect(() => () => setPartyLocaleMode(false), []);
   const isSearchPage = location.pathname === '/';
   const showSearchBar = isSearchPage || /^\/videos\/\d+$/.test(location.pathname);
   const navigate = useNavigate();
@@ -105,12 +107,13 @@ function AppRoutes() {
             <AppearanceControls
               partyMode={partyMode}
               onToggleParty={() => {
+                setPartyLocaleMode(!partyMode);
                 setPartyMode(!partyMode);
                 setPartyQuery('');
                 changeCriteria({ query: '' });
               }}
             />
-            <LanguageSelector />
+            <LanguageSelector partyMode={partyMode} />
           </div>
           {!isCatalog && <AccountMenu />}
         </div>
@@ -130,21 +133,21 @@ function AppRoutes() {
         {isSearchPage && (
           <div className="catalog-criteria">
             <label>
-              Sort by
+              {partyText('party.sort', 'Sort by')}
               <select value={sort} onChange={(event) => changeCriteria({ sort: event.target.value as SearchSort })}>
-                <option value="relevance">Relevance</option>
-                <option value="likes">Most liked</option>
-                <option value="views">Most viewed</option>
+                <option value="relevance">{partyText('party.relevance', 'Relevance')}</option>
+                <option value="likes">{partyText('party.likes', 'Most liked')}</option>
+                <option value="views">{partyText('party.views', 'Most viewed')}</option>
               </select>
             </label>
             <label>
-              Audience
+              {partyText('party.audience', 'Audience')}
               <select
                 value={audience}
                 onChange={(event) => changeCriteria({ audience: event.target.value as Audience })}
               >
-                <option value="ALL">All audiences</option>
-                <option value="CHILDREN">For children</option>
+                <option value="ALL">{partyText('party.all', 'All audiences')}</option>
+                <option value="CHILDREN">{partyText('party.children', 'For children')}</option>
               </select>
             </label>
           </div>
@@ -154,8 +157,12 @@ function AppRoutes() {
         <p className={`app-flash${flash ? ' app-flash--visible' : ''}`} role="status">
           {flash && (
             <>
-              {flash.message}
-              <button type="button" onClick={() => setFlash(null)} aria-label="Dismiss message">
+              {partyMessage(flash.message)}
+              <button
+                type="button"
+                onClick={() => setFlash(null)}
+                aria-label={partyText('party.dismiss', 'Dismiss message')}
+              >
                 ×
               </button>
             </>
@@ -166,7 +173,14 @@ function AppRoutes() {
             path="/"
             element={
               <HomeLayout>
+                {partyMode && (
+                  <>
+                    <PartyFeatured />
+                    <h2 className="catalog-heading">{t('party.recommended')}</h2>
+                  </>
+                )}
                 <ContentApp
+                  partyMode={partyMode}
                   searchQuery={searchQuery}
                   tags={tags}
                   page={page}
@@ -221,6 +235,7 @@ function HomeLayout({ children }: { children: ReactNode }) {
 }
 
 interface ContentAppProps {
+  partyMode: boolean;
   searchQuery: string;
   tags: string[];
   page: number;
@@ -229,7 +244,7 @@ interface ContentAppProps {
   onPageChange: (page: number) => void;
 }
 
-function ContentApp({ searchQuery, tags, page, sort, audience, onPageChange }: ContentAppProps) {
+function ContentApp({ partyMode, searchQuery, tags, page, sort, audience, onPageChange }: ContentAppProps) {
   useLocale();
   const { loading, message, value, hasNext, totalElements, pageSize, retry } = useAllVideos(
     searchQuery,
@@ -284,9 +299,11 @@ function ContentApp({ searchQuery, tags, page, sort, audience, onPageChange }: C
       return (
         <section className="catalog" aria-label={t('catalogue.videoCatalog')}>
           <p className="visually-hidden" role="status">
-            {`${totalElements} ${totalElements === 1 ? 'video' : 'videos'} found`}
+            {partyText('party.found', `${totalElements} ${totalElements === 1 ? 'video' : 'videos'} found`, {
+              count: totalElements,
+            })}
           </p>
-          <h2 className="catalog-heading">
+          <h2 className="catalog-heading" hidden={partyMode}>
             {searchQuery.trim()
               ? t('catalogue.results', { query: searchQuery.trim() })
               : t('catalogue.availableVideos')}

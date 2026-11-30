@@ -1,3 +1,4 @@
+import { partyText } from '../i18n/locale';
 import { useCallback } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
@@ -13,7 +14,7 @@ export function HistoryPage() {
   if (auth.status !== 'authenticated' || !auth.user) {
     return (
       <p className="catalog-loading" role="status">
-        Cargando tu historial…
+        {partyText('party.loadingHistory', 'Cargando tu historial…')}
       </p>
     );
   }
@@ -27,16 +28,16 @@ function HistoryCatalog({ userId }: { userId: number }) {
   if (result.status === 'loading') {
     return (
       <p className="catalog-loading" role="status">
-        Cargando tu historial…
+        {partyText('party.loadingHistory', 'Cargando tu historial…')}
       </p>
     );
   }
   if (result.status === 'error') {
     return (
       <div className="catalog-error">
-        <p role="alert">No se pudo cargar tu historial.</p>
+        <p role="alert">{partyText('party.historyError', 'No se pudo cargar tu historial.')}</p>
         <button type="button" className="catalog-retry" onClick={result.retry}>
-          Reintentar
+          {partyText('party.retry', 'Reintentar')}
         </button>
       </div>
     );
@@ -44,15 +45,21 @@ function HistoryCatalog({ userId }: { userId: number }) {
 
   const videos = uniqueByVideo(result.data);
   if (videos.length === 0) {
-    return <p className="empty-search-message">Todavía no has visto ningún vídeo.</p>;
+    return (
+      <p className="empty-search-message">{partyText('party.historyEmpty', 'Todavía no has visto ningún vídeo.')}</p>
+    );
   }
 
   return (
-    <section className="catalog" aria-label="Historial de vídeos">
+    <section className="catalog" aria-label={partyText('party.videoHistory', 'Historial de vídeos')}>
       <p className="visually-hidden" role="status">
-        {`${videos.length} ${videos.length === 1 ? 'video' : 'videos'} en tu historial`}
+        {partyText(
+          'party.historyCount',
+          `${videos.length} ${videos.length === 1 ? 'video' : 'videos'} en tu historial`,
+          { count: videos.length }
+        )}
       </p>
-      <h2 className="catalog-heading">Historial</h2>
+      <h2 className="catalog-heading">{partyText('party.history', 'Historial')}</h2>
       <ul className="video-grid">
         {videos.map((entry) => (
           <VideoCard

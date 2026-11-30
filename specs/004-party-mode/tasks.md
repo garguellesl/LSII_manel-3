@@ -28,3 +28,23 @@ Veredicto: alcance funcional local validado. Publicación y revisión de equipo 
 ## Comprobación adicional del archivo E2E existente
 
 playwright test appearance.spec.ts --list carga correctamente sus 5 pruebas. El chequeo opcional de tipos de toda la carpeta E2E requiere las definiciones Node instaladas en frontend; usando ambos typeRoots alcanza dos errores en código ajeno al cambio: fixtures/api.ts:144 (tipo del multipart) y el spread de NodeList en appearance.spec.ts:434 (DOM.Iterable ausente del tsconfig). No se declara que la suite E2E completa o su chequeo global de tipos hayan pasado. La validación funcional Chromium del modo fiesta y las comprobaciones obligatorias del frontend sí pasan.
+
+
+## Ampliación: idiomas y destacados (2026-11-30)
+
+- [x] RF-6: lava aleatoria de 1,5–3 segundos. Chromium comprueba las duraciones reales; se conserva el tratamiento de movimiento reducido ya cubierto por PartyEffects.
+- [x] RF-7: ocho idiomas de fiesta, elección aleatoria en cada entrada, selección estable al navegar/refrescar identidad y vuelta a catalán al salir. `partyLocale.test.tsx` recorre las ocho selecciones aleatorias y valida las 406 claves y parámetros de cada catálogo. Selectores normales mantienen es/ca/en.
+- [x] RF-8: fila de destacados por IDs reales configurable en `partyVideos.ts`, seguida de catálogo recomendado; colecciones vacías ocultas. Pruebas de tarjetas, orden, carga, colección vacía, cambio de idioma, respuesta obsoleta, 404 y reintento de red. Las pruebas usan IDs simulados; los arrays de producción están vacíos.
+- [ ] RF-9: subir el MP4 como admin y añadir el ID devuelto a gl. No se ha subido ni escrito ningún registro en la base de datos. El usuario autoriza omitirlo y terminar lo demás si no es posible. El acceso UI a la ventana de Chrome fue rechazado por revisión automática al mostrar una página ajena a ProTube; no se intentó eludir ese bloqueo ni recuperar credenciales.
+- [x] Textos anteriores sin i18n en historial, Me gusta, cuenta, perfil y formularios se traducen solo en fiesta. Contenido de los usuarios conservado. Cadenas técnicas regionales comparten castellano legible; revisión lingüística nativa pendiente.
+
+### Verificación final
+
+- `npm run build`: correcto. Vite avisa del bundle principal de 583,53 kB (149,83 kB gzip), sin error.
+- `npm run test -- --coverage --watchAll=false --ci`: 48 suites, 358 pruebas y 1 snapshot correctos; umbrales globales del 75% superados. Persisten avisos de act/ts-jest.
+- `npm run lint`: cero errores, un aviso previo react-refresh en HistoryPage.
+- Chromium aislado con API simulada, escritorios de 1365 px y móvil de 390 px: ocho idiomas, encabezados traducidos, títulos originales, navegación al reproductor conservando idioma, consulta lógica hola con presentación invertida, duraciones rápidas, búsqueda vacía y catalán al volver a normal, sin desbordamiento horizontal ni errores JS. No prueba la reproducción del MP4 real ni una sesión admin.
+- Chequeo amplio opcional `tsc --project tsconfig.app.json --noEmit`: no pasa por fixtures de pruebas anteriores (entre otros, bannerUrl ausente y opción exact en consultas) y variable unused de useComments.ts:102. No hay diagnósticos en los módulos nuevos. Este chequeo es más amplio que el script build del repositorio; no se declara una limpieza global de tipos.
+- `git diff --check`: correcto. Rama feat/modo-fiesta-on, sin commit/push de esta ampliación.
+
+Alcance independiente completado. Único paso funcional pendiente autorizado como excepción: subida admin del vídeo de gallego y configuración de su ID; para otros idiomas aún faltan los vídeos del usuario. Revisión de equipo y de traducciones pendiente.

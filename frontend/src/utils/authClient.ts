@@ -1,4 +1,4 @@
-import type { Locale } from '../i18n/locale';
+import type { NormalLocale } from '../i18n/locale';
 import { t, apiError, fieldErrors } from '../i18n/locale';
 import axios from 'axios';
 import { getEnv } from './Env';
@@ -17,7 +17,7 @@ export type User = {
   description: string | null;
   avatarUrl: string | null;
   bannerUrl: string | null;
-  preferredLanguage?: Locale | null;
+  preferredLanguage?: NormalLocale | null;
 };
 
 type ApiUser = Omit<User, 'createdAt'> & { createdAt: string | number[] };
@@ -31,7 +31,7 @@ export type RegisterInput = LoginInput & {
   accountName: string;
   firstName: string;
   lastName: string;
-  preferredLanguage?: Locale | null;
+  preferredLanguage?: NormalLocale | null;
 };
 
 export class AuthError extends Error {
