@@ -86,6 +86,8 @@ Local working tree on feature/sprint3-video-upload, based on main 2e862ec. See [
 
 ## Appearance controls update (2026-11-13)
 
+Party follow-up (2026-11-30): phase 1 is merged in main 0613a0b through PR #49. Local changes on feature/party-rick-roll add the interlude in [004 phase 2](../../specs/004-party-mode/spec.md), superseding the historical statements below that party effects/resources are absent. PartyProvider owns ephemeral mode/count and resets on confirmed identity changes; the first ended per normal opening counts once. PartyVideoGate inserts a separate Rick Roll player before the next opening after two completions, preserving its URL and allowing skip/end/error to continue without activity writes. The existing resource is found by exact verified public title through GET /api/videos; missing/ambiguous/failed resolution leaves normal playback available. No backend/schema/dependency/media changes. Build, 364 frontend tests, coverage and lint pass locally; Chromium with simulated API and the real existing MP4 verifies two pairs, mobile and restoration. No real-backend E2E, remote CI, merge or deployment claim for phase 2. [Handoff](tasks/party-rick-roll.md).
+
 Local working tree on party--ClairObscur-buttons, based on the committed upload feature 29c7179. No changes to the upload base branch, backend, APIs, database or media. See [spec/plan/verification](../../specs/002-appearance-modes/tasks.md); no remote CI, staging or merge claim.
 
 - App.tsx renders AppearanceControls beside AccountMenu outside Routes, available to guests, session loading/errors and signed-in users. Native dark-mode toggle uses aria-pressed and a visible current-mode label; the native disabled second button reads Modo fiesta · Próximamente.
