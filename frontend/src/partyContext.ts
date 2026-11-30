@@ -1,36 +1,35 @@
 import { createContext, useContext, useRef } from 'react';
 import type { PartyVideo } from './utils/partyVideoClient';
-import { isPartyVideo } from './utils/partyVideoClient';
 
 type PartyState = {
   enabled: boolean;
   generation: number;
-  completed: number;
+  started: number;
   video: PartyVideo | null;
   toggle: () => void;
-  complete: () => void;
+  start: () => void;
   consume: () => void;
 };
 
 export const PartyContext = createContext<PartyState>({
   enabled: false,
   generation: 0,
-  completed: 0,
+  started: 0,
   video: null,
   toggle: () => {},
-  complete: () => {},
+  start: () => {},
   consume: () => {},
 });
 
 export const useParty = () => useContext(PartyContext);
 
-// This ref belongs to one opening, so duplicate ended/replay cannot advance the pair.
-export function usePartyCompletion(video: { title: string }) {
+// Count videos when they start, once per opening, including autoplay.
+export function usePartyStart() {
   const party = useParty();
-  const completed = useRef<number | null>(null);
+  const started = useRef<number | null>(null);
   return () => {
-    if (!party.enabled || isPartyVideo(video) || completed.current === party.generation) return;
-    completed.current = party.generation;
-    party.complete();
+    if (!party.enabled || started.current === party.generation) return;
+    started.current = party.generation;
+    party.start();
   };
 }

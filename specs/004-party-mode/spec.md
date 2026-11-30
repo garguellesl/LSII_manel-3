@@ -32,3 +32,13 @@ Petición: «implementalo», tras describir el interludio pendiente. El usuario 
 Recurso seleccionado: Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster). Consulta de solo lectura en la base compartida: id 16, media_path 23.mp4. JSON y MP4 locales coinciden; Chromium reproduce 2560x1440, duración real 29,466 s frente a 28 s del metadato importado. Se reutiliza el recurso existente indicado por el usuario, sin distribución adicional ni nuevas afirmaciones de licencia.
 
 Finalización de fase 2: pruebas de la secuencia y sus cancelaciones/errores, build, Jest con cobertura, lint y comprobación Chromium con el medio real y API simulada. No implica publicación, merge, despliegue ni E2E completo con backend.
+
+## Revisión - Rick Roll por inicio (2026-11-30)
+
+Petición del usuario: simplificar a un Rick Roll cada dos vídeos reproducidos/iniciados, sin esperar al final; reconstrucción solicitada tras perder la rama local. Esta revisión sustituye RF-6/7 y la inserción diferida de fase 2; la evidencia anterior es histórica.
+
+- RF-6. Mientras fiesta esté activa, el primer evento play de cada apertura contará un vídeo iniciado, tanto por autoplay como por controles. No se requiere ended, duración mínima ni título específico; también cuenta el Rick Roll abierto como vídeo del catálogo. Pausar/reanudar la misma apertura no cuenta otro vídeo.
+- RF-7. Cuando se inicie el segundo vídeo, el sistema deberá mostrar el interludio inmediatamente en esa misma página, pausando el vídeo elegido y conservando su posición. Saltar, terminar o un error del interludio deberá reanudarlo y comenzar el siguiente par sin volver a contar ese vídeo. Si el recurso llega tarde, el interludio pendiente aparecerá al resolverse, sin exigir otra navegación.
+- RF-8/9/10 conservan salto, controles, reproducción explícita, ausencia de escrituras del interludio, reinicios de modo/identidad y validación del recurso. Navegar fuera pausa/desmonta el interludio; la pareja pendiente sigue disponible al abrir un reproductor hasta saltarla/terminarla.
+
+Supuesto: «cada dos vídeos» cuenta una vez por apertura; sucesivos clics de pausa/reanudación no son nuevos vídeos. No se modifica backend, recurso multimedia ni configuración.

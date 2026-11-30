@@ -56,3 +56,33 @@ Comandos desde frontend:
 Chromium ejecutado con Playwright contra Vite y API simulada, sirviendo el MP4 local existente con soporte Range: reproducción real, eventos ended reales tras buscar el final, secuencia de dos pares, URL preservada, cero escrituras del interludio, 1365x900 y 320x780 sin desbordamiento; capturas escritorio/móvil revisadas. Cero pageerror. Los scripts/capturas temporales no se incorporan al repositorio. No se ejecutó backend ni la suite E2E completa contra un backend real; esta comprobación no acredita despliegue ni entrega remota del medio.
 
 Veredicto: fase 2 validada localmente. Publicación, revisión del equipo, integración con PR #50, CI remota y despliegue pendientes; no se han realizado commit/push/merge.
+
+## Revisión - Inicio de reproducción y recuperación (2026-11-30)
+
+La evidencia de fase 2 valida la regla anterior; no acredita esta revisión de RF-6/7.
+
+- [x] T8 - Reconstruir spec/plan y comprobar coordinación. Checkout limpio, solo main ab669ac y reflog de clonación; no quedan cambios ni rama local de la simplificación. Nueva feature/party-play-starts. PR #51 integrada; sin issues abiertas. PR #50 cambia solo VideoMetaRow dentro del reproductor, fuera de este alcance.
+- [x] T9 - Recuperar contador a play y mostrar interludio en segundo inicio conservando/pausando/reanudando el vídeo; actualizar pruebas (RF-6/7/8/9/10). Las 29 pruebas enfocadas pasan sobre el código reconstruido.
+- [x] T10 - Ejecutar pruebas enfocadas, build, Jest/cobertura y lint; registrar evidencia y handoff. Resultados en la matriz y comandos siguientes.
+
+### Evidencia de recuperación
+
+| RF | Comprobación | Resultado |
+| --- | --- | --- |
+| RF-6 | PartyFlow en StrictMode: primer play, ended sin inicio no cuenta, pausa/reanudación sin doble cuenta, abandono, reapertura y Rick del catálogo | Conforme |
+| RF-7 | Segundo play muestra interludio sin tercera navegación; mismo elemento/currentTime al reanudar; pares sucesivos y recurso tardío sin otra navegación | Conforme |
+| RF-8 | Salto, final y error continúan; autoplay rechazado ofrece botón; normal oculto/inert, pausado y sin autoplay durante broma; interludio no llama recordPlay | Conforme |
+| RF-9 | Modo/identidad reinician, loading/error transitorios conservan cuenta; navegación desmonta/pausa broma y mantiene par pendiente | Conforme |
+| RF-10 | Cliente sin cambios: recurso único, vacío, ambiguo, inválido/error; cancelación y respuesta tardía cubiertos | Conforme |
+
+Comandos ejecutados desde frontend:
+
+- npm ci: correcto; manifiesto y lockfile sin cambios.
+- npm run test -- --runInBand --coverage=false --watchAll=false --ci --runTestsByPath src/components/__tests__/PartyFlow.test.tsx src/utils/__tests__/partyVideoClient.test.ts: 2 suites, 29 pruebas pasan.
+- npm run build: TypeScript/Vite correctos.
+- npm run test -- --coverage --watchAll=false --ci --runInBand: 48 suites, 364 pruebas y 1 snapshot pasan; umbrales de cobertura satisfechos. Avisos previos de ts-jest y act en AccountMenu/AccountChip; sin fallos.
+- npm run lint: 0 errores, aviso existente de react-refresh en HistoryPage sin modificar.
+
+No se repite Chromium ni E2E real en esta recuperación: las comprobaciones HTTP a 5174 y 8080 confirman que los servidores locales están detenidos. La evidencia de navegador anterior pertenece a su ejecución histórica. Sin reconstrucción de contenedores, cambios de base de datos, publicación o merge.
+
+Entrega prevista en commit local de feature/party-play-starts, con referencia a esta tarea y prompts/44-party-play-starts.md. Verificar su hash y árbol limpio al terminar; la revisión remota sigue pendiente.

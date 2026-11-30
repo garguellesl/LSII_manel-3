@@ -8,3 +8,12 @@
 - Implementado: cuenta el primer ended por apertura, excluye el Rick Roll, intercala antes del siguiente vídeo tras dos finales y conserva su URL. Saltar/terminar/error continúa; salir/cambiar identidad cancela. Resolución del recurso por título, ausencia/ambigüedad/error no bloquean. Reproductor de broma independiente, sin escrituras de actividad.
 - Verificación: build correcto, 48 suites/364 pruebas/1 snapshot y cobertura pasan; lint sin errores (aviso existente de HistoryPage). Chromium con API simulada y MP4 real verifica dos pares, salto/final, móvil y restauración. [Evidencia RF-6 a RF-10](../../../specs/004-party-mode/tasks.md).
 - Sin backend/E2E completo con backend, CI remota, commit/push/PR ni despliegue. Siguiente paso: revisión de cambios locales e integración final con PR #50 antes de publicar.
+
+## Recuperación de la revisión por inicio, 2026-11-30 Europe/Madrid
+
+- Usuario solicita reconstruir la simplificación a un Rick Roll cada dos vídeos iniciados. Responsable local Codex; estado review local en feature/party-play-starts desde main ab669ac. Checkout inicialmente limpio; solo main y reflog de clonación, sin cambios ni rama de la simplificación. PR #51 ya integrada con la regla anterior de dos finales.
+- Alcance: partyContext, PartyProvider, PartyVideoGate y PartyFlow; VideoPlayerPage solo hook/play/pausa/reanudación; spec 004, CONTEXT y prompt 44. Sin backend, configuración, dependencias nuevas ni medios.
+- Coordinación remota de solo lectura: sin issues abiertas; PR #50 sigue abierta y su único cambio en VideoPlayerPage afecta VideoMetaRow/audience, fuera de esta tarea. Sin reserva remota publicada ni garantía sobre trabajo no publicado.
+- Implementación reconstruida: primer play por apertura, interludio inmediato en segundo inicio y continuación del mismo vídeo al saltar/terminar/error, conservando posición y sin volver a contarlo. Incluye autoplay/controles, recurso tardío y navegación pendiente, sin filtro de título al contar.
+- Contrato y evidencia en [spec](../../../specs/004-party-mode/spec.md) y [T8-T10/matriz RF](../../../specs/004-party-mode/tasks.md). Build, 364 pruebas/cobertura y lint pasan. No se repite navegador: no hay servidores escuchando en 5174/8080 en este checkout.
+- Entrega prevista mediante commit local con trazabilidad a prompt 44; comprobar hash/árbol limpio al concluir. Siguiente paso de equipo: revisar e integrar mediante PR, comprobar separación con PR #50 y ejecutar CI remota. Sin publicación o merge en main.

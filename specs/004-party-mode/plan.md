@@ -22,3 +22,12 @@ Jest de controles, entrada/salida, consultas y cleanup. Inspección Chromium con
 - Coordinación: PR #50 abierta inspeccionada. Su App cambia layout/etiquetas de búsqueda; su VideoPlayerPage modifica clasificación en metadatos. Esta fase se limita al proveedor/estado fiesta de App y al gate/evento ended del reproductor; sin editar esas secciones, App.css, catálogos compartidos ni pruebas existentes. Nuevos componentes/clientes/pruebas propios. Revisar integración final con #50 antes de publicar.
 
 Verificación: pruebas React con API simulada para pares sucesivos, duplicados/replay, abandono, navegación, recurso vacío/ambiguo/error, autoplay, cancelación/identidad y ausencia de escrituras. Prueba Chromium independiente con API simulada y el MP4 existente; build, suite Jest/cobertura y lint del frontend.
+
+## Revisión - Inicio de reproducción
+
+- Sustituir completed/complete por started/start. El hook cuenta el primer play por apertura y generación, sin filtrar títulos. VideoPlayer utiliza onPlay; la actividad existente conserva onPlaying.
+- PartyVideoGate responde al contador actual (dos inicios) y al recurso, sin capturar la decisión al abrir ni exigir un tercer vídeo. Conserva los hijos montados, ocultos e inertes durante el interludio para no perder posición ni el indicador de inicio contado.
+- VideoPlayer pausa su medio durante el interludio y reanuda únicamente si estaba reproduciendo. Suprime autoplay y pausa cualquier play del normal mientras está interrumpido. Saltar/ended/error consume el par; el interludio sigue independiente de las escrituras de actividad. Un recurso tardío activa la misma regla inmediatamente.
+- Coordinación remota consultada: ninguna issue abierta; PR #50 modifica exclusivamente VideoMetaRow/audience en VideoPlayerPage. Esta tarea cambia imports, hook/evento y pausa/reanudación del reproductor; no toca VideoMetaRow ni clasificación. Sin reserva remota publicada ni garantía sobre trabajo no publicado.
+- Reconstruir en feature/party-play-starts desde main ab669ac y conservar en un commit local verificable. No publicar, fusionar ni cambiar base de datos/configuración.
+- Verificar con React StrictMode: dos play sin ended ni tercera navegación, conservación del elemento/posición al continuar, pares repetidos, pausa/reanudación sin doble cuenta, mismo vídeo reabierto, Rick del catálogo, modo normal, cancelaciones, recurso tardío/ausente/error, controles y ausencia de escrituras del interludio. Ejecutar build, Jest con cobertura y lint; comprobar navegador si el entorno local está disponible.
