@@ -1,0 +1,130 @@
+/* This palette exists only for the lifetime of PartyEffects. */
+:root[data-party='true'],
+:root[data-party='true'] .App.App--party {
+  color-scheme: light !important;
+  --pt-bg: #faf1e8;
+  --pt-bg-rgb: 250, 241, 232;
+  --pt-surface: #fffaf6;
+  --pt-inset: #f0e6e4;
+  --pt-surface-hover: #f6e2e8;
+  --pt-text: #302e45;
+  --pt-text-rgb: 48, 46, 69;
+  --pt-secondary: #4e4862;
+  --pt-muted: #61566c;
+  --pt-placeholder: #61566c;
+  --pt-accent: #71365c;
+  --pt-accent-rgb: 113, 54, 92;
+  --pt-accent-hover: #542740;
+  --pt-accent-hover-rgb: 84, 39, 64;
+  --pt-on-accent: #fff;
+  --pt-border: #9b7c8c;
+  --pt-border-subtle: #d7bec8;
+  --pt-focus: #663597;
+  --pt-focus-shadow: rgb(102 53 151 / 24%);
+  --pt-hover-overlay: rgb(113 54 92 / 8%);
+  --pt-accent-soft: rgb(113 54 92 / 8%);
+  --pt-accent-badge: rgb(113 54 92 / 12%);
+  --pt-danger: #a31532;
+  --pt-danger-border: #ba3452;
+  --pt-danger-soft: rgb(163 21 50 / 8%);
+  --pt-danger-focus: rgb(163 21 50 / 15%);
+  --pt-success: #1e6b36;
+  --pt-disabled-text: #61566c;
+  --pt-disabled-bg: #eee3e8;
+  --pt-shadow: rgb(68 41 64 / 12%);
+  --pt-popup-shadow: rgb(68 41 64 / 20%);
+  --pt-decoration-start: rgb(242 156 156 / 25%);
+  --pt-decoration-end: rgb(143 189 241 / 25%);
+  --pt-banner-start: rgb(242 156 156 / 35%);
+  --pt-banner-end: rgb(143 189 241 / 35%);
+}
+
+.App--party {
+  position: relative;
+  z-index: 1;
+}
+.App.App--party .App-header {
+  background: transparent;
+}
+.App--party .appearance-button[hidden] {
+  display: none;
+}
+.App--party .party-toggle {
+  background: #fff3c5;
+  border-color: #9b7c8c;
+}
+.App--party .video-card {
+  background: rgb(255 250 246 / 90%);
+}
+
+/* Reverse the visible character order while preserving native editing and query value. */
+.search-input--party {
+  direction: rtl;
+  unicode-bidi: bidi-override;
+  text-align: left;
+}
+.search-input--party::placeholder {
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+.party-lava,
+.party-confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.party-lava {
+  z-index: 0;
+  background: #faf1e8;
+}
+.party-lava-blob {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 75vmax;
+  height: 75vmax;
+  border-radius: 45% 55% 62% 38%;
+  filter: blur(70px);
+  opacity: 0.62;
+  will-change: transform;
+}
+.party-confetti {
+  z-index: 10000;
+}
+.party-burst {
+  position: absolute;
+}
+.party-burst span {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  animation: party-confetti-flight 900ms ease-out forwards;
+}
+@keyframes party-confetti-flight {
+  0% {
+    transform: translate(-50%, -50%) rotate(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), calc(var(--dy) + 95px)) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .party-lava-blob {
+    will-change: auto;
+  }
+  .party-burst span {
+    animation: party-confetti-fade 180ms ease-out forwards;
+  }
+  @keyframes party-confetti-fade {
+    to {
+      opacity: 0;
+    }
+  }
+}
