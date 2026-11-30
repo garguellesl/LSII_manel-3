@@ -15,17 +15,34 @@ describe('AppearanceControls', () => {
     delete document.documentElement.dataset.contrast;
   });
 
-  it('starts dark and exposes a native toggle with its current state and a visible inactive party button', () => {
-    render(<AppearanceControls />);
+  it('starts dark and exposes an enabled party button that requests activation', () => {
+    const toggleParty = jest.fn();
+    render(<AppearanceControls onToggleParty={toggleParty} />);
     expect(screen.getByRole('group', { name: 'Apariencia y experiencia' })).toBeInTheDocument();
     const toggle = screen.getByRole('button', { name: 'Modo oscuro' });
     expect(toggle).toHaveAttribute('aria-pressed', 'true');
     expect(toggle).toHaveTextContent('Oscuro');
-    const party = screen.getByRole('button', { name: 'Modo fiesta · Próximamente' });
-    expect(party).toBeDisabled();
+    const party = screen.getByRole('button', { name: 'Modo fiesta' });
+    expect(party).toBeEnabled();
+    expect(party).toHaveAttribute('aria-pressed', 'false');
     fireEvent.click(party);
+    expect(toggleParty).toHaveBeenCalledTimes(1);
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
     expect(localStorage.length).toBe(0);
+  });
+
+  it('offers normal mode and hides appearance options only during the party', () => {
+    const toggleParty = jest.fn();
+    const { rerender } = render(<AppearanceControls partyMode onToggleParty={toggleParty} />);
+    const normal = screen.getByRole('button', { name: 'Modo normal' });
+    expect(normal).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByRole('button', { name: 'Modo oscuro' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Alto contraste' })).not.toBeInTheDocument();
+    fireEvent.click(normal);
+    expect(toggleParty).toHaveBeenCalledTimes(1);
+    rerender(<AppearanceControls partyMode={false} onToggleParty={toggleParty} />);
+    expect(screen.getByRole('button', { name: 'Modo oscuro' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Alto contraste' })).toBeVisible();
   });
 
   it('toggles both ways, persists the choice and recovers it on the next mount', () => {

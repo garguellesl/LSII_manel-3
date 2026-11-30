@@ -142,3 +142,7 @@ App catalogue controls use q/repeated tag/audience/sort/page in the URL, reset p
 User-requested UI refinement: catalogue audience selector offers only All audiences and For children. Tags, audience and sorting controls render only at `/`; other routes retain only the text search controls. Legacy NOT_CHILDREN frontend URLs normalize to ALL; persisted classifications and the backend API are unchanged.
 
 Search bar placement refinement: text search now renders at `/` and numeric `/videos/:id` playback routes; login, register, profile/avatar settings and other routes omit it. Frontend build/lint and 261 tests plus updated-assets Chromium navigation passed; see RF-08 task evidence.
+
+## Modo fiesta, 2026-11-30
+
+Implementación local sobre 0f3b081 en feat/modo-fiesta-on. El control de AppearanceControls activa el catálogo con un único fondo pastel de manchas animadas aleatoriamente, confeti por clic y presentación invertida del buscador. AppRoutes mantiene modo y consulta fiesta en memoria; cambiar de modo vacía la consulta y reinicia la página. PartyEffects monta y limpia portal, animaciones, listeners y temporizadores, con movimiento reducido. Las preferencias normales se recuperan al salir. Esta fase sustituye el anuncio deshabilitado descrito en el histórico de 002. Evidencia en [004-party-mode](../../specs/004-party-mode/tasks.md).

@@ -5,11 +5,13 @@ interface SearchBarProps {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  partyMode?: boolean;
 }
 
 export const SearchBar: React.FC<SearchBarProps> = ({
   value,
   onChange,
+  partyMode = false,
   placeholder = t('catalogue.searchVideosByTitleOrDescription'),
 }) => {
   useLocale();
@@ -18,7 +20,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       <input
         type="search"
         role="searchbox"
-        className="search-input"
+        className={partyMode ? 'search-input search-input--party' : 'search-input'}
         placeholder={placeholder}
         aria-label={t('catalogue.searchVideosByTitleOrDescriptionMessage')}
         value={value}
