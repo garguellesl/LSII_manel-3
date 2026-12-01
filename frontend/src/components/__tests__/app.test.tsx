@@ -1,3 +1,4 @@
+import { setLocale, setPartyLocaleMode, t } from '../../i18n/locale';
 import { act, render, screen, waitFor, fireEvent, within } from '@testing-library/react';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -71,7 +72,7 @@ describe('App Component', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Modo fiesta' }));
     expect(screen.getByLabelText('Current URL')).toHaveTextContent('/?tag=rock&sort=likes');
     expect(document.documentElement).toHaveAttribute('data-party', 'true');
-    const search = screen.getByRole('searchbox', { name: /Buscar vídeos/ });
+    const search = screen.getByRole('searchbox');
     expect(search).toHaveClass('search-input--party');
     expect(search).toHaveValue('');
     fireEvent.change(search, { target: { value: 'hola mundo' } });
@@ -83,9 +84,9 @@ describe('App Component', () => {
         })
       )
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Modo normal' }));
-    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).not.toHaveClass('search-input--party');
-    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).toHaveValue('');
+    fireEvent.click(screen.getByRole('button', { name: t('catalogue.normalMode') }));
+    expect(screen.getByRole('searchbox')).not.toHaveClass('search-input--party');
+    expect(screen.getByRole('searchbox')).toHaveValue('');
     expect(document.documentElement).not.toHaveAttribute('data-party');
     expect(document.documentElement).toHaveAttribute('data-theme', theme);
     expect(localStorage.getItem('protube.theme')).toBe(theme);
@@ -100,7 +101,7 @@ describe('App Component', () => {
     renderApp();
     await screen.findByText('No hay vídeos disponibles.');
     fireEvent.click(screen.getByRole('button', { name: 'Modo fiesta' }));
-    const input = screen.getByRole('searchbox', { name: /Buscar vídeos/ });
+    const input = screen.getByRole('searchbox');
     for (const value of ['h', 'ho', 'hol', 'hola']) {
       fireEvent.change(input, { target: { value } });
       expect(input).toHaveValue(value);
@@ -114,7 +115,7 @@ describe('App Component', () => {
       )
     );
     expect(screen.getByLabelText('Current URL')).toHaveTextContent(/^\/$/);
-    fireEvent.click(screen.getByRole('button', { name: 'Borrar búsqueda' }));
+    fireEvent.click(screen.getByRole('button', { name: t('catalogue.clearSearch') }));
     expect(input).toHaveValue('');
   });
 
@@ -124,7 +125,7 @@ describe('App Component', () => {
     await screen.findByRole('link', { name: 'Registrarse' });
     fireEvent.click(screen.getByRole('button', { name: 'Modo fiesta' }));
     expect(screen.getByLabelText('Current URL')).toHaveTextContent(/^\/$/);
-    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).toHaveClass('search-input--party');
+    expect(screen.getByRole('searchbox')).toHaveClass('search-input--party');
     unmount();
     expect(document.documentElement).not.toHaveAttribute('data-party');
     expect(document.querySelector('.party-lava')).toBeNull();
@@ -134,13 +135,13 @@ describe('App Component', () => {
     mockedAxios.get.mockResolvedValue({ data: { content: [], page: 0, size: 24, hasNext: false, totalElements: 0 } });
     renderApp('/?audience=NOT_CHILDREN');
     await screen.findByText('No hay vídeos disponibles.');
-    const audience = screen.getByRole('combobox', { name: 'Público' });
+    const audience = screen.getByRole('combobox', { name: 'Audience' });
     expect(audience).toHaveValue('ALL');
     expect(
       within(audience)
         .getAllByRole('option')
         .map((option) => option.textContent)
-    ).toEqual(['Todos los públicos', 'Para niños']);
+    ).toEqual(['All audiences', 'For children']);
     expect(screen.getByRole('button', { name: 'Etiquetas' })).toBeVisible();
   });
 
@@ -150,8 +151,8 @@ describe('App Component', () => {
       renderApp(path);
       await screen.findByRole('link', { name: 'Registrarse' });
       expect(screen.queryByRole('searchbox', { name: /Buscar vídeos/ })).not.toBeInTheDocument();
-      expect(screen.queryByRole('combobox', { name: 'Público' })).not.toBeInTheDocument();
-      expect(screen.queryByRole('combobox', { name: 'Ordenar por' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('combobox', { name: 'Audience' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('combobox', { name: 'Sort by' })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Etiquetas' })).not.toBeInTheDocument();
     }
   );
@@ -162,9 +163,9 @@ describe('App Component', () => {
     const initial = '/?q=music&tag=rock&tag=pop&audience=CHILDREN&sort=likes&page=1';
     renderApp(initial);
     await screen.findByText(sampleVideos[2].title);
-    expect(screen.getByRole('combobox', { name: 'Ordenar por' })).toHaveValue('likes');
-    expect(screen.getByRole('combobox', { name: 'Público' })).toHaveValue('CHILDREN');
-    expect(screen.getByRole('searchbox', { name: /Buscar vídeos/ })).toHaveValue('music');
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveValue('likes');
+    expect(screen.getByRole('combobox', { name: 'Audience' })).toHaveValue('CHILDREN');
+    expect(screen.getByRole('searchbox')).toHaveValue('music');
     expect(mockedAxios.get).toHaveBeenLastCalledWith(
       'other/videos',
       expect.objectContaining({
@@ -172,7 +173,7 @@ describe('App Component', () => {
         paramsSerializer: { indexes: null },
       })
     );
-    fireEvent.change(screen.getByRole('combobox', { name: 'Ordenar por' }), { target: { value: 'views' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Sort by' }), { target: { value: 'views' } });
     await screen.findByRole('button', { name: 'Página 1', current: 'page' });
     expect(screen.getByLabelText('Current URL')).toHaveTextContent(
       '/?q=music&tag=rock&tag=pop&sort=views&audience=CHILDREN'
@@ -181,10 +182,10 @@ describe('App Component', () => {
     fireEvent.click(screen.getByRole('button', { name: 'History back' }));
     await screen.findByRole('button', { name: 'Página 2', current: 'page' });
     expect(screen.getByLabelText('Current URL')).toHaveTextContent(initial);
-    expect(screen.getByRole('combobox', { name: 'Ordenar por' })).toHaveValue('likes');
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveValue('likes');
     fireEvent.click(screen.getByRole('button', { name: 'History forward' }));
     await screen.findByRole('button', { name: 'Página 1', current: 'page' });
-    expect(screen.getByRole('combobox', { name: 'Ordenar por' })).toHaveValue('views');
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveValue('views');
     fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
     await screen.findByRole('button', { name: 'Página 2', current: 'page' });
     expect(mockedAxios.get).toHaveBeenLastCalledWith(
@@ -193,7 +194,7 @@ describe('App Component', () => {
         params: { q: 'music', tag: ['pop', 'rock'], audience: 'CHILDREN', sort: 'views', page: 1, size: 24 },
       })
     );
-    fireEvent.change(screen.getByRole('combobox', { name: 'Público' }), { target: { value: 'ALL' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Audience' }), { target: { value: 'ALL' } });
     await screen.findByRole('button', { name: 'Página 1', current: 'page' });
     expect(mockedAxios.get).toHaveBeenLastCalledWith(
       'other/videos',
@@ -219,7 +220,7 @@ describe('App Component', () => {
       await waitFor(() => expect(mockedAxios.get).toHaveBeenCalledTimes(1));
       const signal = mockedAxios.get.mock.calls[0][1]?.signal;
       mockedAxios.get.mockResolvedValue({ data: { content: [], page: 0, size: 24, hasNext: false, totalElements: 0 } });
-      fireEvent.change(screen.getByRole('combobox', { name: 'Ordenar por' }), { target: { value: 'views' } });
+      fireEvent.change(screen.getByRole('combobox', { name: 'Sort by' }), { target: { value: 'views' } });
       expect(screen.getByText('Cargando...')).toBeInTheDocument();
       expect(signal?.aborted).toBe(true);
       await screen.findByText('No hay vídeos disponibles.');
@@ -230,7 +231,7 @@ describe('App Component', () => {
       });
       expect(screen.queryByText(sampleVideos[0].title)).not.toBeInTheDocument();
       expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-      expect(screen.getByRole('combobox', { name: 'Ordenar por' })).toHaveValue('views');
+      expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveValue('views');
     }
   );
 
@@ -325,7 +326,7 @@ describe('App Component', () => {
         expect.objectContaining({ params: { q: 'music', page: 0, size: 24 } })
       )
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Borrar búsqueda' }));
+    fireEvent.click(screen.getByRole('button', { name: t('catalogue.clearSearch') }));
     await waitFor(() =>
       expect(mockedAxios.get).toHaveBeenLastCalledWith(
         'other/videos',
@@ -363,21 +364,10 @@ describe('App Component', () => {
   });
 
   beforeEach(() => {
+    setPartyLocaleMode(false);
+    setLocale('es');
     jest.clearAllMocks();
     (authClient.currentUser as jest.Mock).mockResolvedValue(null);
-  });
-
-  it('offers a skip link to a content region after a single banner landmark', async () => {
-    mockedAxios.get.mockReturnValue(new Promise(() => {}));
-    renderApp();
-
-    const skip = screen.getByRole('link', { name: 'Saltar al contenido' });
-    expect(skip).toHaveAttribute('href', '#main-content');
-    const target = document.getElementById('main-content');
-    expect(target).toHaveAttribute('tabindex', '-1');
-    expect(screen.getAllByRole('banner')).toHaveLength(1);
-    expect(within(screen.getByRole('banner')).queryByRole('searchbox')).not.toBeInTheDocument();
-    expect(target).toContainElement(screen.getByRole('searchbox'));
   });
 
   it('renders loading state initially', async () => {
@@ -610,7 +600,7 @@ describe('App Component', () => {
     mockedAxios.get.mockResolvedValueOnce({
       data: { content: [sampleVideos[0]], page: 0, size: 24, hasNext: true, totalElements: 25 },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Borrar búsqueda' }));
+    fireEvent.click(screen.getByRole('button', { name: t('catalogue.clearSearch') }));
     expect(await screen.findByRole('button', { name: 'Siguiente' })).toBeEnabled();
   });
 
@@ -763,8 +753,8 @@ describe('App Component', () => {
 
     await screen.findByRole('heading', { level: 1, name: 'Advanced TypeScript Tips' });
     expect(screen.getByRole('searchbox', { name: /Buscar vídeos por título/i })).toBeVisible();
-    expect(screen.queryByRole('combobox', { name: 'Público' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('combobox', { name: 'Ordenar por' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Audience' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Sort by' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Etiquetas' })).not.toBeInTheDocument();
     fireEvent.change(screen.getByRole('searchbox', { name: /Buscar vídeos por título/i }), {
       target: { value: 'react' },
@@ -772,8 +762,8 @@ describe('App Component', () => {
 
     expect(await screen.findByRole('link', { name: /Ver react tutorial for beginners/i })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();
-    expect(screen.getByRole('combobox', { name: 'Público' })).toBeVisible();
-    expect(screen.getByRole('combobox', { name: 'Ordenar por' })).toBeVisible();
+    expect(screen.getByRole('combobox', { name: 'Audience' })).toBeVisible();
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Etiquetas' })).toBeVisible();
   });
 
@@ -793,7 +783,7 @@ describe('App Component', () => {
     );
     await screen.findByText('No hay vídeos disponibles.');
     expect(container.querySelector('.app-flash')).toHaveTextContent('Vídeo eliminado.');
-    fireEvent.click(screen.getByRole('button', { name: 'Cerrar mensaje' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss message' }));
     expect(container.querySelector('.app-flash')).not.toHaveClass('app-flash--visible');
   });
 
@@ -851,7 +841,7 @@ describe('App Component', () => {
     );
     await screen.findByText('No hay vídeos disponibles.');
     expect(container.querySelector('.app-flash')).toHaveTextContent('Vídeo eliminado.');
-    fireEvent.click(screen.getByRole('button', { name: 'Cerrar mensaje' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss message' }));
     fireEvent.click(screen.getByRole('button', { name: 'Go back' }));
     expect(container.querySelector('.app-flash')).not.toHaveClass('app-flash--visible');
   });

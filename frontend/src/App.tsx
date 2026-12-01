@@ -1,9 +1,12 @@
+import { PartyFeatured } from './components/PartyFeatured';
 import { useEffect, useState, type ReactNode } from 'react';
-import { localizeMessage, t, useLocale } from './i18n/locale';
+import { localizeMessage, t, useLocale, setPartyLocaleMode, partyText, partyMessage } from './i18n/locale';
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import './App.css';
 import './party.css';
 import { PartyEffects } from './components/PartyEffects';
+import { PartyProvider } from './components/PartyProvider';
+import { useParty } from './partyContext';
 import { LanguageSelector } from './components/LanguageSelector';
 import { SearchBar } from './components/SearchBar';
 import { TagSearch } from './components/TagSearch';
@@ -23,6 +26,8 @@ import { NewVideoMetadataPage, EditVideoMetadataPage } from './components/VideoM
 import { HomeSidebar } from './components/HomeSidebar';
 import { HistoryPage } from './components/HistoryPage';
 import { LikedVideosCatalog } from './components/LikedVideosCatalog';
+import { WatchLaterCatalog } from './components/WatchLaterCatalog';
+import { QueueProvider } from './components/QueueProvider';
 import {
   readSearchCriteria,
   writeSearchCriteria,
@@ -35,7 +40,11 @@ function App() {
   useLocale();
   return (
     <AuthProvider>
-      <AppRoutes />
+      <PartyProvider>
+        <QueueProvider>
+          <AppRoutes />
+        </QueueProvider>
+      </PartyProvider>
     </AuthProvider>
   );
 }
@@ -43,8 +52,9 @@ function App() {
 function AppRoutes() {
   useLocale();
   const location = useLocation();
-  const [partyMode, setPartyMode] = useState(false);
+  const { enabled: partyMode, toggle: toggleParty } = useParty();
   const [partyQuery, setPartyQuery] = useState('');
+  useEffect(() => () => setPartyLocaleMode(false), []);
   const isSearchPage = location.pathname === '/';
   const showSearchBar = isSearchPage || /^\/videos\/\d+$/.test(location.pathname);
   const navigate = useNavigate();
@@ -69,7 +79,11 @@ function AppRoutes() {
   }, [location.state, location.pathname, navigate]);
   const isHome = location.pathname === '/';
   // Catalogue pages share the home layout: the catalogue, the account rail and the avatar in the corner.
-  const isCatalog = isHome || location.pathname === '/history' || location.pathname === '/liked';
+  const isCatalog =
+    isHome ||
+    location.pathname === '/history' ||
+    location.pathname === '/liked' ||
+    location.pathname === '/watch-later';
   const criteria = readSearchCriteria(location.pathname === '/' ? location.search : '');
   const { query: normalQuery, tags, page, sort, audience } = criteria;
   const searchQuery = partyMode ? partyQuery : normalQuery;
@@ -95,31 +109,26 @@ function AppRoutes() {
   return (
     <div className={`${isCatalog ? 'App App--home' : 'App'}${partyMode ? ' App--party' : ''}`}>
       {partyMode && <PartyEffects />}
-      <a href="#main-content" className="skip-link">
-        {t('catalogue.skipToContent')}
-      </a>
-      {/* The banner landmark holds only the toolbar; page content lives below it in a plain wrapper. */}
-      <div className="App-header" id="main-content" tabIndex={-1}>
-        <header className="app-banner">
-          <div className="header-toolbar">
-            {isCatalog && <AccountMenu compact />}
-            <div className="header-brand-controls">
-              <Link to="/" aria-label={t('catalogue.goToHome')} className="header-brand">
-                <img src="/protube-logo-removebg-preview.png" className="App-logo" alt="Protube" />
-              </Link>
-              <AppearanceControls
-                partyMode={partyMode}
-                onToggleParty={() => {
-                  setPartyMode(!partyMode);
-                  setPartyQuery('');
-                  changeCriteria({ query: '' });
-                }}
-              />
-              <LanguageSelector />
-            </div>
-            {!isCatalog && <AccountMenu />}
+      <header className="App-header">
+        <div className="header-toolbar">
+          {isCatalog && <AccountMenu compact />}
+          <div className="header-brand-controls">
+            <Link to="/" aria-label={t('catalogue.goToHome')} className="header-brand">
+              <img src="/protube-logo-removebg-preview.png" className="App-logo" alt="Protube" />
+            </Link>
+            <AppearanceControls
+              partyMode={partyMode}
+              onToggleParty={() => {
+                setPartyLocaleMode(!partyMode);
+                toggleParty();
+                setPartyQuery('');
+                changeCriteria({ query: '' });
+              }}
+            />
+            <LanguageSelector partyMode={partyMode} />
           </div>
-        </header>
+          {!isCatalog && <AccountMenu />}
+        </div>
         {showSearchBar && (
           <div className="catalog-search">
             <SearchBar value={searchQuery} onChange={handleSearch} partyMode={partyMode} />
@@ -136,21 +145,21 @@ function AppRoutes() {
         {isSearchPage && (
           <div className="catalog-criteria">
             <label>
-              {t('catalogue.sortBy')}
+              {partyText('party.sort', 'Sort by')}
               <select value={sort} onChange={(event) => changeCriteria({ sort: event.target.value as SearchSort })}>
-                <option value="relevance">{t('catalogue.sortRelevance')}</option>
-                <option value="likes">{t('catalogue.sortMostLiked')}</option>
-                <option value="views">{t('catalogue.sortMostViewed')}</option>
+                <option value="relevance">{partyText('party.relevance', 'Relevance')}</option>
+                <option value="likes">{partyText('party.likes', 'Most liked')}</option>
+                <option value="views">{partyText('party.views', 'Most viewed')}</option>
               </select>
             </label>
             <label>
-              {t('catalogue.audienceFilter')}
+              {partyText('party.audience', 'Audience')}
               <select
                 value={audience}
                 onChange={(event) => changeCriteria({ audience: event.target.value as Audience })}
               >
-                <option value="ALL">{t('catalogue.audienceAll')}</option>
-                <option value="CHILDREN">{t('catalogue.audienceChildren')}</option>
+                <option value="ALL">{partyText('party.all', 'All audiences')}</option>
+                <option value="CHILDREN">{partyText('party.children', 'For children')}</option>
               </select>
             </label>
           </div>
@@ -160,8 +169,12 @@ function AppRoutes() {
         <p className={`app-flash${flash ? ' app-flash--visible' : ''}`} role="status">
           {flash && (
             <>
-              {flash.message}
-              <button type="button" onClick={() => setFlash(null)} aria-label={t('catalogue.dismissMessage')}>
+              {partyMessage(flash.message)}
+              <button
+                type="button"
+                onClick={() => setFlash(null)}
+                aria-label={partyText('party.dismiss', 'Dismiss message')}
+              >
                 ×
               </button>
             </>
@@ -172,7 +185,14 @@ function AppRoutes() {
             path="/"
             element={
               <HomeLayout>
+                {partyMode && (
+                  <>
+                    <PartyFeatured />
+                    <h2 className="catalog-heading">{t('party.recommended')}</h2>
+                  </>
+                )}
                 <ContentApp
+                  partyMode={partyMode}
                   searchQuery={searchQuery}
                   tags={tags}
                   page={page}
@@ -205,13 +225,21 @@ function AppRoutes() {
               </HomeLayout>
             }
           />
+          <Route
+            path="/watch-later"
+            element={
+              <HomeLayout>
+                <WatchLaterCatalog />
+              </HomeLayout>
+            }
+          />
           <Route path="/subscriptions" element={<SubscriptionsPage />} />
           <Route path="/creators/:id" element={<CreatorPage />} />
           <Route path="/analytics" element={<AnalyticsPage />} />
           <Route path="/upload" element={<UploadVideoPage />} />
           <Route path="*" element={<p role="alert">{t('catalogue.pageNotFound')}</p>} />
         </Routes>
-      </div>
+      </header>
     </div>
   );
 }
@@ -227,6 +255,7 @@ function HomeLayout({ children }: { children: ReactNode }) {
 }
 
 interface ContentAppProps {
+  partyMode: boolean;
   searchQuery: string;
   tags: string[];
   page: number;
@@ -235,7 +264,7 @@ interface ContentAppProps {
   onPageChange: (page: number) => void;
 }
 
-function ContentApp({ searchQuery, tags, page, sort, audience, onPageChange }: ContentAppProps) {
+function ContentApp({ partyMode, searchQuery, tags, page, sort, audience, onPageChange }: ContentAppProps) {
   useLocale();
   const { loading, message, value, hasNext, totalElements, pageSize, retry } = useAllVideos(
     searchQuery,
@@ -290,9 +319,11 @@ function ContentApp({ searchQuery, tags, page, sort, audience, onPageChange }: C
       return (
         <section className="catalog" aria-label={t('catalogue.videoCatalog')}>
           <p className="visually-hidden" role="status">
-            {`${totalElements} ${totalElements === 1 ? 'video' : 'videos'} found`}
+            {partyText('party.found', `${totalElements} ${totalElements === 1 ? 'video' : 'videos'} found`, {
+              count: totalElements,
+            })}
           </p>
-          <h2 className="catalog-heading">
+          <h2 className="catalog-heading" hidden={partyMode}>
             {searchQuery.trim()
               ? t('catalogue.results', { query: searchQuery.trim() })
               : t('catalogue.availableVideos')}

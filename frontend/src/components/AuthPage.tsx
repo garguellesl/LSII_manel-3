@@ -1,4 +1,4 @@
-import type { Locale } from '../i18n/locale';
+import type { NormalLocale } from '../i18n/locale';
 import { localizeMessage, t, useLocale } from '../i18n/locale';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
@@ -41,7 +41,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           firstName: String(data.get('firstName') || ''),
           lastName: String(data.get('lastName') || ''),
           ...(data.get('preferredLanguage')
-            ? { preferredLanguage: String(data.get('preferredLanguage')) as Locale }
+            ? { preferredLanguage: String(data.get('preferredLanguage')) as NormalLocale }
             : {}),
         });
       } else {

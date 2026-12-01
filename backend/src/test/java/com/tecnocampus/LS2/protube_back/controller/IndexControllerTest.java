@@ -30,7 +30,7 @@ class IndexControllerTest {
 
     @Test
     void directNavigationToAccountCataloguesServesReactApplication() throws Exception {
-        for (String path : new String[] {"/history", "/liked"}) {
+        for (String path : new String[] {"/history", "/liked", "/watch-later"}) {
             mockMvc.perform(get(path))
                     .andExpect(status().isOk())
                     .andExpect(forwardedUrl("/index.html"));

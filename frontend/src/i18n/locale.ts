@@ -2,23 +2,27 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { catalogues, es } from './catalogues';
 import type { TranslationKey } from './catalogues';
 
-export type Locale = 'es' | 'ca' | 'en';
+export type NormalLocale = 'es' | 'ca' | 'en';
+export const partyLocales = ['ru', 'eu', 'gl', 'es-x-andaluz', 'ca', 'pt', 'es-AR', 'en'] as const;
+export type PartyLocale = (typeof partyLocales)[number];
+export type Locale = NormalLocale | PartyLocale;
+let partyActive = false;
 type Parameters = Record<string, string | number>;
 const listeners = new Set<() => void>();
-const memory = new Map<string, Locale>();
+const memory = new Map<string, NormalLocale>();
 let identity = 'guest';
-let accountDefault: Locale = 'es';
+let accountDefault: NormalLocale = 'es';
 const storageKey = (owner: string) => `protube.locale.${owner}`;
 
-export function isLocale(value: unknown): value is Locale {
+export function isNormalLocale(value: unknown): value is NormalLocale {
   return value === 'es' || value === 'ca' || value === 'en';
 }
 
-function preference(owner: string): Locale | undefined {
+function preference(owner: string): NormalLocale | undefined {
   if (memory.has(owner)) return memory.get(owner);
   try {
     const value = window.localStorage.getItem(storageKey(owner));
-    return isLocale(value) ? value : undefined;
+    return isNormalLocale(value) ? value : undefined;
   } catch {
     return undefined;
   }
@@ -37,7 +41,11 @@ export function getLocale(): Locale {
 }
 
 export function setLocale(locale: Locale) {
-  if (!isLocale(locale)) return;
+  if (partyActive) {
+    if ((partyLocales as readonly string[]).includes(locale)) publish(locale);
+    return;
+  }
+  if (!isNormalLocale(locale)) return;
   memory.set(identity, locale);
   try {
     window.localStorage.setItem(storageKey(identity), locale);
@@ -49,11 +57,11 @@ export function setLocale(locale: Locale) {
 
 export function setAccountLocale(user: { id: number; preferredLanguage?: string | null } | null) {
   const owner = user ? String(user.id) : 'guest';
-  const fallback = isLocale(user?.preferredLanguage) ? user.preferredLanguage : 'es';
+  const fallback = isNormalLocale(user?.preferredLanguage) ? user.preferredLanguage : 'es';
   if (owner === identity && fallback === accountDefault) return;
   identity = owner;
   accountDefault = fallback;
-  publish(preference(owner) ?? fallback);
+  if (!partyActive) publish(preference(owner) ?? fallback);
 }
 
 function subscribe(listener: () => void) {
@@ -62,7 +70,7 @@ function subscribe(listener: () => void) {
 }
 
 export function useLocale(): Locale {
-  const locale = useSyncExternalStore(subscribe, getLocale, () => 'es');
+  const locale = useSyncExternalStore<Locale>(subscribe, getLocale, () => 'es');
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
@@ -131,4 +139,23 @@ export function apiError(code: unknown, status: number | undefined, fallback: st
   if (status === 401) return t('errors.session');
   if (status === 403) return t('errors.forbidden');
   return localizeMessage(fallback);
+}
+
+export function isLocale(value: unknown): value is Locale {
+  return isNormalLocale(value) || (partyLocales as readonly unknown[]).includes(value);
+}
+
+export function setPartyLocaleMode(active: boolean) {
+  if (active === partyActive) return;
+  partyActive = active;
+  if (active) publish(partyLocales[Math.floor(Math.random() * partyLocales.length)]);
+  else setLocale('ca');
+}
+
+export function partyText(key: TranslationKey, normal: string, parameters: Parameters = {}) {
+  return partyActive ? t(key, parameters) : normal;
+}
+
+export function partyMessage(message: string) {
+  return partyActive ? localizeMessage(message) : message;
 }

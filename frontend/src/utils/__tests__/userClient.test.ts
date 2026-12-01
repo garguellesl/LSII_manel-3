@@ -39,6 +39,50 @@ describe('userClient', () => {
     http.get.mockRejectedValue(new Error('Offline'));
     await expect(userClient.analytics(4)).rejects.toThrow('Offline');
   });
+
+  it('requests the own paginated watch history and normalizes the array date format', async () => {
+    const signal = new AbortController().signal;
+    http.get.mockResolvedValue({
+      data: {
+        content: [{ videoId: 11, videoTitle: 'Watched', thumbnailUrl: null, lastPlayedAt: [2026, 1, 2, 10, 30] }],
+        page: 0,
+        size: 24,
+        hasNext: false,
+        totalElements: 1,
+      },
+    });
+    const result = await userClient.watchHistoryPage(0, signal);
+    expect(http.get).toHaveBeenCalledWith('other/users/me/watch-history', {
+      withCredentials: true,
+      params: { page: 0 },
+      signal,
+    });
+    expect(result.content[0].lastPlayedAt).toBe('2026-01-02T10:30:00.000');
+  });
+});
+
+describe('userClient history removal', () => {
+  const csrf = { token: 'test-token', headerName: 'X-CSRF-TOKEN' };
+
+  beforeEach(() => {
+    http.get.mockReset();
+    http.delete.mockReset();
+    http.get.mockResolvedValue({ data: csrf });
+  });
+
+  it('removes a history entry with the CSRF token, scoped to the own account by the server', async () => {
+    http.delete.mockResolvedValue({ data: undefined });
+    await userClient.removeFromHistory(11);
+    expect(http.delete).toHaveBeenCalledWith('other/users/me/watch-history/11', {
+      withCredentials: true,
+      headers: { 'X-CSRF-TOKEN': 'test-token' },
+    });
+  });
+
+  it('propagates a removal failure to the caller unwrapped', async () => {
+    http.delete.mockRejectedValue(new Error('Offline'));
+    await expect(userClient.removeFromHistory(11)).rejects.toThrow('Offline');
+  });
 });
 
 describe('userClient profile editing', () => {

@@ -1,3 +1,4 @@
+import { partyText } from '../i18n/locale';
 import { Link } from 'react-router-dom';
 import { useCarousel } from '../useCarousel';
 import { useLikedVideos } from '../useLikedVideos';
@@ -11,9 +12,9 @@ export function LikedVideosSection({ sessionConfirmed }: { sessionConfirmed: boo
   return (
     <section className="profile-panel liked-videos" aria-labelledby="liked-videos-title">
       <div className="profile-panel-heading liked-videos-heading">
-        <h2 id="liked-videos-title">Vídeos que te gustan</h2>
+        <h2 id="liked-videos-title">{partyText('party.videosYouLike', 'Vídeos que te gustan')}</h2>
         <Link className="profile-action" to="/liked">
-          Ver todos
+          {partyText('party.seeAll', 'Ver todos')}
         </Link>
       </div>
       {sessionConfirmed ? <LikedCarousel /> : <Loading />}
@@ -34,10 +35,10 @@ function LikedCarousel() {
     return (
       <>
         <p className="profile-empty" role="alert">
-          No se han podido cargar los vídeos que te gustan.
+          {partyText('party.likesError', 'No se han podido cargar los vídeos que te gustan.')}
         </p>
         <button type="button" className="profile-retry" onClick={retry}>
-          Reintentar
+          {partyText('party.retry', 'Reintentar')}
         </button>
       </>
     );
@@ -45,14 +46,20 @@ function LikedCarousel() {
   if (data.content.length === 0) {
     return (
       <p className="profile-empty">
-        Aún no has dado Me gusta a ningún vídeo. <Link to="/">Explora el catálogo</Link>
+        {partyText('party.likesEmpty', 'Aún no has dado Me gusta a ningún vídeo.')}
+        <Link to="/">{partyText('party.exploreCatalogue', 'Explora el catálogo')}</Link>
       </p>
     );
   }
 
   return (
     <>
-      <ul ref={track} className="carousel-track" tabIndex={0} aria-label="Últimos vídeos con Me gusta">
+      <ul
+        ref={track}
+        className="carousel-track"
+        tabIndex={0}
+        aria-label={partyText('party.latestLikes', 'Últimos vídeos con Me gusta')}
+      >
         {data.content.map((video) => (
           <li key={video.id}>
             <Link to={`/videos/${video.id}`} className="carousel-card">
@@ -71,7 +78,10 @@ function LikedCarousel() {
       <CarouselNav
         onPrevious={() => scrollBy(-1)}
         onNext={() => scrollBy(1)}
-        labels={{ previous: 'Ver los anteriores', next: 'Ver los siguientes' }}
+        labels={{
+          previous: partyText('party.previousVideos', 'Ver los anteriores'),
+          next: partyText('party.nextVideos', 'Ver los siguientes'),
+        }}
       />
     </>
   );
@@ -80,7 +90,7 @@ function LikedCarousel() {
 function Loading() {
   return (
     <p className="profile-empty" role="status">
-      Cargando los vídeos que te gustan…
+      {partyText('party.loadingLikedVideos', 'Cargando los vídeos que te gustan…')}
     </p>
   );
 }

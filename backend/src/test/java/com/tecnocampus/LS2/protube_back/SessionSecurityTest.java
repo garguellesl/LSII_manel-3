@@ -491,6 +491,75 @@ class SessionSecurityTest extends PostgreSqlIntegrationTest {
     }
 
     @Test
+    void ownWatchHistoryCollectionRequiresSessionForReadsAndSessionPlusCsrfForRemoval() throws Exception {
+        UserResponse owner = account();
+        Long id = video(owner);
+        String path = "/api/users/me/watch-history";
+        Token guest = csrf(null);
+
+        mvc.perform(get(path)).andExpect(status().isUnauthorized());
+        // A valid CSRF token alone, without a signed-in session, is still unauthenticated.
+        mvc.perform(delete(path + "/" + id).session(guest.session()).header(guest.header(), guest.value()))
+                .andExpect(status().isUnauthorized());
+
+        Token token = csrf(login(owner));
+        mvc.perform(delete(path + "/" + id).session(token.session()))
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("CSRF_INVALID"));
+        mvc.perform(delete(path + "/" + id).session(token.session()).header(token.header(), token.value()))
+                .andExpect(status().isNoContent());
+        // Idempotent repeat removal, same session.
+        mvc.perform(delete(path + "/" + id).session(token.session()).header(token.header(), token.value()))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void watchLaterRequiresSessionForReadsAndSessionPlusCsrfForWritesAndRejectsAnUnknownVideo() throws Exception {
+        UserResponse owner = account();
+        Long id = video(owner);
+        String collection = "/api/users/me/watch-later";
+        String item = collection + "/" + id;
+        Token guest = csrf(null);
+
+        mvc.perform(get(collection)).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/videos/" + id + "/watch-later")).andExpect(status().isUnauthorized());
+        // A valid CSRF token alone, without a signed-in session, is still unauthenticated.
+        mvc.perform(put(item).session(guest.session()).header(guest.header(), guest.value()))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(delete(item).session(guest.session()).header(guest.header(), guest.value()))
+                .andExpect(status().isUnauthorized());
+
+        Token token = csrf(login(owner));
+        mvc.perform(put(item).session(token.session()))
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("CSRF_INVALID"));
+        mvc.perform(delete(item).session(token.session()))
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("CSRF_INVALID"));
+
+        mvc.perform(put(item).session(token.session()).header(token.header(), token.value()))
+                .andExpect(status().isNoContent());
+        mvc.perform(get("/api/videos/" + id + "/watch-later").session(token.session()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.saved").value(true));
+        mvc.perform(get(collection).session(token.session()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(1));
+
+        // Idempotent repeat save, same session.
+        mvc.perform(put(item).session(token.session()).header(token.header(), token.value()))
+                .andExpect(status().isNoContent());
+        mvc.perform(get(collection).session(token.session()))
+                .andExpect(jsonPath("$.totalElements").value(1));
+
+        mvc.perform(delete(item).session(token.session()).header(token.header(), token.value()))
+                .andExpect(status().isNoContent());
+        mvc.perform(get("/api/videos/" + id + "/watch-later").session(token.session()))
+                .andExpect(jsonPath("$.saved").value(false));
+        // Idempotent repeat removal.
+        mvc.perform(delete(item).session(token.session()).header(token.header(), token.value()))
+                .andExpect(status().isNoContent());
+
+        mvc.perform(put(collection + "/9223372036854775807").session(token.session()).header(token.header(), token.value()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void discussionsRequireSessionAndCsrfAndNeverTrustLikeIdentity() throws Exception {
         UserResponse author = account();
         UserResponse other = account();

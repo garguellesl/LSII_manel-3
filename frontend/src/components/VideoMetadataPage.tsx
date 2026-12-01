@@ -1,3 +1,4 @@
+import { partyText, partyMessage } from '../i18n/locale';
 import { localizeMessage, t, useLocale } from '../i18n/locale';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -252,21 +253,23 @@ function MetadataForm({ mode, videoId, initial }: { mode: 'create' | 'edit'; vid
         <button className="auth-submit" type="submit" disabled={saving}>
           {saving ? t('profile.saving') : t('upload.save')}
         </button>
-        <Link to={mode === 'edit' && videoId ? `/videos/${videoId}` : '/'}>Cancelar</Link>
+        <Link to={mode === 'edit' && videoId ? `/videos/${videoId}` : '/'}>
+          {partyText('party.cancel', 'Cancelar')}
+        </Link>
         {mode === 'edit' && videoId && (
           <>
             <button ref={deleteButtonRef} type="button" disabled={deleting} onClick={() => setConfirmDeleteOpen(true)}>
-              Eliminar vídeo
+              {partyText('party.deleteVideo', 'Eliminar vídeo')}
             </button>
             <ConfirmDialog
               open={confirmDeleteOpen}
-              title="¿Eliminar este vídeo?"
-              description="El archivo del almacén se conservará."
-              confirmLabel="Eliminar"
-              cancelLabel="Cancelar"
+              title={partyText('party.confirmDeleteVideo', '¿Eliminar este vídeo?')}
+              description={partyText('party.keepMediaFile', 'El archivo del almacén se conservará.')}
+              confirmLabel={partyText('party.delete', 'Eliminar')}
+              cancelLabel={partyText('party.cancel', 'Cancelar')}
               busy={deleting}
-              busyLabel="Eliminando…"
-              error={deleteError}
+              busyLabel={partyText('party.deleting', 'Eliminando…')}
+              error={partyMessage(deleteError)}
               onConfirm={handleDeleteVideo}
               onCancel={() => {
                 setConfirmDeleteOpen(false);

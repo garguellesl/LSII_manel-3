@@ -86,6 +86,8 @@ Local working tree on feature/sprint3-video-upload, based on main 2e862ec. See [
 
 ## Appearance controls update (2026-11-13)
 
+Party follow-up (2026-11-30): phase 1 and the original interlude are merged through PR #49/#51 (main ab669ac). The reconstructed local revision on feature/party-play-starts follows [004 revised RF-6/7](../../specs/004-party-mode/spec.md): PartyProvider counts the first play of each opening, including autoplay and the prank opened from the catalogue. On the second start, PartyVideoGate immediately displays the separate Rick Roll player on the same page, pausing and retaining the chosen video. Skip/end/error resets the pair and resumes that player without counting it again. Children remain mounted, hidden and inert during the interlude; normal autoplay is suppressed while interrupted. A late resource activates a pending pair without another navigation. Mode/identity reset and exact-title public resource validation remain. No backend/schema/dependency/media changes. Build, 364 frontend tests/coverage and lint pass locally. Browser playback was not repeated after reconstruction because no local backend/media server is running; historical browser evidence above is not new verification. No remote CI, merge or deployment claim for this revision. [Handoff and verification](tasks/party-rick-roll.md).
+
 Local working tree on party--ClairObscur-buttons, based on the committed upload feature 29c7179. No changes to the upload base branch, backend, APIs, database or media. See [spec/plan/verification](../../specs/002-appearance-modes/tasks.md); no remote CI, staging or merge claim.
 
 - App.tsx renders AppearanceControls beside AccountMenu outside Routes, available to guests, session loading/errors and signed-in users. Native dark-mode toggle uses aria-pressed and a visible current-mode label; the native disabled second button reads Modo fiesta · Próximamente.
@@ -146,3 +148,14 @@ Search bar placement refinement: text search now renders at `/` and numeric `/vi
 ## Modo fiesta, 2026-11-30
 
 Implementación local sobre 0f3b081 en feat/modo-fiesta-on. El control de AppearanceControls activa el catálogo con un único fondo pastel de manchas animadas aleatoriamente, confeti por clic y presentación invertida del buscador. AppRoutes mantiene modo y consulta fiesta en memoria; cambiar de modo vacía la consulta y reinicia la página. PartyEffects monta y limpia portal, animaciones, listeners y temporizadores, con movimiento reducido. Las preferencias normales se recuperan al salir. Esta fase sustituye el anuncio deshabilitado descrito en el histórico de 002. Evidencia en [004-party-mode](../../specs/004-party-mode/tasks.md).
+
+
+Ampliación de fiesta sobre 24c644f: fondo de 1,5–3 segundos, ocho idiomas temporales (ru/eu/gl/es-x-andaluz/ca/pt/es-AR/en), elección aleatoria al entrar y ca normal al salir. `NormalLocale` conserva es/ca/en para preferencias de cuenta/registro; las actualizaciones de sesión no sustituyen el idioma de fiesta. `partyVideos.ts` configura hasta tres IDs por idioma y `usePartyVideos`/`PartyFeatured` manejan carga, cambio de idioma, 404 y reintento. Arrays aún vacíos: subida admin del MP4 gallego pendiente, excepción autorizada por usuario. Catálogos estáticos completos; revisión lingüística nativa pendiente. Evidencia y límites actualizados en 004-party-mode/tasks.md.
+
+
+Mejora visual de fiesta (2026-12-01, feature/upgrade-modo-fiesta): PartyEffects añade explosiones CSS de fondo y escucha Tecnocampus fuera de campos editables. Turbo temporal con atributo data-party-turbo, lava 300–600ms y contornos de tarjetas cromáticos. Esc/repetir/salir limpian turbo; movimiento reducido desactiva animación. Tarjetas fiesta usan superficie opaca. Alcance y evidencia en specs/004-party-mode/tasks.md.
+
+
+Llave adicional ProTube en fiesta: estado extremo temporal en PartyEffects, 200 partículas por clic, 60 emisores de fondo y colores independientes de toda la superficie de cada tarjeta mediante WAAPI. MutationObserver incorpora tarjetas nuevas y cancela las retiradas. Títulos/contadores mantienen fondo claro; movimiento reducido deja colores estáticos. Esc, repetición, salida y cambio a Tecnocampus restauran el nivel correspondiente. Evidencia en spec 004.
+
+Conteo de confeti actualizado: fiesta básica 20, Tecnocampus 100 (x5), ProTube 200 (x10 sobre básica).

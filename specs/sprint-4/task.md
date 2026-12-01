@@ -831,102 +831,104 @@ Requirement: RF-12 (all AC). Design: [P12](plan.md#p12). Integration dependencie
 
 Requirement: RF-13 (all AC). Design: [P13](plan.md#p13). Integration dependencies: P00 collection contracts; P14 for queue playback integration.
 
-- [ ] T13.01 — Define history last-play projection.
+Execution scope and evidence for this slice live in [watch.md](watch.md); the T13.01-T13.24 checkboxes below are updated from that document as each task is actually completed with real evidence, the same division used for RF-11/delete.md in sprint 3.
+
+- [x] T13.01 — Define history last-play projection.
   - Estimate: 15–20 min. Depends on: T00.07 and the group contract dependencies.
   - Done when: One entry per video and stable lastPlayedAt ordering are specified.
-  - Evidence: pending.
-- [ ] T13.02 — Implement own paginated history query.
+  - Evidence: see [watch.md](watch.md) T13.01 row and its "T13.01" design note.
+- [x] T13.02 — Implement own paginated history query.
   - Estimate: 15–20 min. Depends on: T13.01.
   - Done when: History is bounded and never selected from arbitrary user identity.
-  - Evidence: pending.
-- [ ] T13.03 — Design history hiding independently of playback events.
+  - Evidence: see [watch.md](watch.md) T13.02 row.
+- [x] T13.03 — Design history hiding independently of playback events.
   - Estimate: 15–20 min. Depends on: T13.02.
   - Done when: Cutoff/hidden state does not remove public metrics.
-  - Evidence: pending.
-- [ ] T13.04 — Add history hiding persistence.
+  - Evidence: see [watch.md](watch.md) T13.03 row and its "Watch history removal mechanism and its reader audit" design note.
+- [x] T13.04 — Add history hiding persistence.
   - Estimate: 15–20 min. Depends on: T13.03.
   - Done when: An own removal survives reload.
-  - Evidence: pending.
-- [ ] T13.05 — Implement history removal service/controller.
+  - Evidence: see [watch.md](watch.md) T13.04 row.
+- [x] T13.05 — Implement history removal service/controller.
   - Estimate: 15–20 min. Depends on: T13.04.
   - Done when: Only the principal's visible history is affected.
-  - Evidence: pending.
-- [ ] T13.06 — Render full history list.
+  - Evidence: see [watch.md](watch.md) T13.05 row.
+- [x] T13.06 — Render full history list.
   - Estimate: 15–20 min. Depends on: T13.05.
   - Done when: Pagination and empty/error states are present.
-  - Evidence: pending.
-- [ ] T13.07 — Test removal followed by a new playback.
+  - Evidence: see [watch.md](watch.md) T13.06 row.
+- [x] T13.07 — Test removal followed by a new playback.
   - Estimate: 15–20 min. Depends on: T13.06.
   - Done when: Counter is unchanged by removal and new playback restores the entry.
-  - Evidence: pending.
-- [ ] T13.08 — Write Watch Later relationship migration.
+  - Evidence: see [watch.md](watch.md) T13.07 row.
+- [x] T13.08 — Write Watch Later relationship migration.
   - Estimate: 15–20 min. Depends on: T13.07.
   - Done when: Unique user/video pair and foreign keys are included.
-  - Evidence: pending.
-- [ ] T13.09 — Implement Watch Later add operation.
+  - Evidence: see [watch.md](watch.md) T13.08 row.
+- [x] T13.09 — Implement Watch Later add operation.
   - Estimate: 15–20 min. Depends on: T13.08.
   - Done when: Repeated add retains a single row and original order timestamp.
-  - Evidence: pending.
-- [ ] T13.10 — Implement Watch Later remove operation.
+  - Evidence: see [watch.md](watch.md) T13.09 row.
+- [x] T13.10 — Implement Watch Later remove operation.
   - Estimate: 15–20 min. Depends on: T13.09.
   - Done when: Repeated remove is idempotent.
-  - Evidence: pending.
-- [ ] T13.11 — Implement own Watch Later paginated query.
+  - Evidence: see [watch.md](watch.md) T13.10 row.
+- [x] T13.11 — Implement own Watch Later paginated query.
   - Estimate: 15–20 min. Depends on: T13.10.
   - Done when: Stable newest-save ordering and privacy are enforced.
-  - Evidence: pending.
-- [ ] T13.12 — Add Watch Later controller DTO mappings.
+  - Evidence: see [watch.md](watch.md) T13.11 row.
+- [x] T13.12 — Add Watch Later controller DTO mappings.
   - Estimate: 15–20 min. Depends on: T13.11.
   - Done when: PUT/DELETE/GET use the common auth/error rules.
-  - Evidence: pending.
-- [ ] T13.13 — Add Watch Later client methods.
+  - Evidence: see [watch.md](watch.md) T13.12 row.
+- [x] T13.13 — Add Watch Later client methods.
   - Estimate: 15–20 min. Depends on: T13.12.
   - Done when: API boundaries are reusable and mockable.
-  - Evidence: pending.
-- [ ] T13.14 — Render save/remove control.
+  - Evidence: see [watch.md](watch.md) T13.13 row.
+- [x] T13.14 — Render save/remove control.
   - Estimate: 15–20 min. Depends on: T13.13.
   - Done when: State and pending/error feedback are accessible.
-  - Evidence: pending.
-- [ ] T13.15 — Render Watch Later collection.
+  - Evidence: see [watch.md](watch.md) T13.14 row.
+- [x] T13.15 — Render Watch Later collection.
   - Estimate: 15–20 min. Depends on: T13.14.
   - Done when: Saved cards and pagination are usable.
-  - Evidence: pending.
-- [ ] T13.16 — Test Watch Later restart persistence.
+  - Evidence: see [watch.md](watch.md) T13.15 row.
+- [x] T13.16 — Test Watch Later restart persistence.
   - Estimate: 15–20 min. Depends on: T13.15.
   - Done when: An isolated restart retains the saved list.
-  - Evidence: pending.
-- [ ] T13.17 — Implement queue add/remove reducer actions.
+  - Evidence: see [watch.md](watch.md) T13.16 row.
+- [x] T13.17 — Implement queue add/remove reducer actions.
   - Estimate: 15–20 min. Depends on: T13.16.
   - Done when: Duplicate add is ignored and remove preserves remaining order.
-  - Evidence: pending.
-- [ ] T13.18 — Implement queue reorder/clear reducer actions.
+  - Evidence: see [watch.md](watch.md) T13.17 row.
+- [x] T13.18 — Implement queue reorder/clear reducer actions.
   - Estimate: 15–20 min. Depends on: T13.17.
   - Done when: Order is deterministic and clear produces an empty queue.
-  - Evidence: pending.
-- [ ] T13.19 — Add tab-session queue persistence.
+  - Evidence: see [watch.md](watch.md) T13.18 row.
+- [x] T13.19 — Add tab-session queue persistence.
   - Estimate: 15–20 min. Depends on: T13.18.
   - Done when: Reload restores valid entries; storage failure remains in-memory.
-  - Evidence: pending.
-- [ ] T13.20 — Clear queue on identity changes.
+  - Evidence: see [watch.md](watch.md) T13.19 row.
+- [x] T13.20 — Clear queue on identity changes.
   - Estimate: 15–20 min. Depends on: T13.19.
   - Done when: Logout or account change removes prior account state.
-  - Evidence: pending.
-- [ ] T13.21 — Render queue list with keyboard move controls.
+  - Evidence: see [watch.md](watch.md) T13.20 row.
+- [x] T13.21 — Render queue list with keyboard move controls.
   - Estimate: 15–20 min. Depends on: T13.20.
   - Done when: Items can move up/down without drag-only interaction.
-  - Evidence: pending.
-- [ ] T13.22 — Connect ended event to next queue item.
+  - Evidence: see [watch.md](watch.md) T13.21 row.
+- [x] T13.22 — Connect ended event to next queue item.
   - Estimate: 15–20 min. Depends on: T13.21.
   - Done when: Exactly one next item is selected.
-  - Evidence: pending.
-- [ ] T13.23 — Handle unavailable next item and blocked autoplay.
+  - Evidence: see [watch.md](watch.md) T13.22 row.
+- [x] T13.23 — Handle unavailable next item and blocked autoplay.
   - Estimate: 15–20 min. Depends on: T13.22.
   - Done when: Unavailable items are skipped and manual play remains available.
-  - Evidence: pending.
-- [ ] T13.24 — Test history/queue mini-player identity continuity.
+  - Evidence: see [watch.md](watch.md) T13.23 row.
+- [x] T13.24 — Test history/queue mini-player identity continuity.
   - Estimate: 15–20 min. Depends on: T13.23.
   - Done when: Route changes and pause/replay do not double-count an opening.
-  - Evidence: pending.
+  - Evidence: see [watch.md](watch.md) T13.24 row.
 
 ## P14 — Implement a Persistent Mini-player and Picture-in-Picture
 
