@@ -5,6 +5,7 @@ import { VideoPlayerPage } from '../VideoPlayerPage';
 import { AuthContext } from '../../auth/AuthContext';
 import type { AuthValue } from '../../auth/AuthContext';
 import { videoClient } from '../../utils/videoClient';
+import { watchLaterClient } from '../../utils/watchLaterClient';
 
 jest.mock('axios');
 jest.mock('../Recommendations', () => ({ Recommendations: () => null }));
@@ -34,6 +35,17 @@ jest.mock('../../utils/videoClient', () => ({
   },
 }));
 const mockedVideoClient = videoClient as jest.Mocked<typeof videoClient>;
+
+// Isolated from the generic axios mock, same reason videoClient is: the player already makes
+// several unrelated axios.get calls (video detail, reaction state) whose mocked responses are
+// queued per-test, and a fourth call sharing that queue would silently consume the wrong one.
+jest.mock('../../utils/watchLaterClient', () => ({
+  watchLaterClient: { state: jest.fn(), save: jest.fn(), remove: jest.fn(), list: jest.fn() },
+}));
+const mockedWatchLaterClient = watchLaterClient as jest.Mocked<typeof watchLaterClient>;
+beforeEach(() => {
+  mockedWatchLaterClient.state.mockResolvedValue({ saved: false });
+});
 
 const videoDetail = {
   id: 7,
@@ -140,6 +152,94 @@ describe('VideoPlayerPage', () => {
       'aria-pressed',
       'false'
     );
+  });
+
+  it('shows no Watch Later control and never checks its state for an anonymous visitor', async () => {
+    mockedAxios.get.mockResolvedValue({ status: 200, data: videoDetail });
+    renderPlayer('/videos/7');
+    await screen.findByLabelText('Uptown Funk');
+    expect(screen.queryByRole('button', { name: 'Ver más tarde' })).not.toBeInTheDocument();
+    expect(mockedWatchLaterClient.state).not.toHaveBeenCalled();
+  });
+
+  it('unblocks the Watch Later control and shows an inline error when the state check itself fails', async () => {
+    mockedAxios.get.mockResolvedValue({ status: 200, data: videoDetail });
+    mockedWatchLaterClient.state.mockRejectedValue(new Error('Offline'));
+    renderPlayer('/videos/7', buildAuth({ status: 'authenticated', user: otherUser }));
+
+    const button = await screen.findByRole('button', { name: 'Ver más tarde' });
+    await waitFor(() => expect(button).not.toBeDisabled());
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No se ha podido comprobar si está guardado para ver más tarde. Inténtalo de nuevo.'
+    );
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('disables the Watch Later control until the real saved state has loaded, so a click there sends nothing', async () => {
+    mockedAxios.get.mockResolvedValue({ status: 200, data: videoDetail });
+    let resolveState: (value: { saved: boolean }) => void = () => {};
+    mockedWatchLaterClient.state.mockReturnValue(new Promise((resolve) => (resolveState = resolve)));
+    renderPlayer('/videos/7', buildAuth({ status: 'authenticated', user: otherUser }));
+
+    const button = await screen.findByRole('button', { name: 'Ver más tarde' });
+    expect(button).toBeDisabled();
+    // A disabled button fires no click handler in the DOM, but assert the intent explicitly too.
+    fireEvent.click(button);
+    expect(mockedWatchLaterClient.save).not.toHaveBeenCalled();
+    expect(mockedWatchLaterClient.remove).not.toHaveBeenCalled();
+
+    resolveState({ saved: false });
+    await waitFor(() => expect(button).not.toBeDisabled());
+  });
+
+  it('reflects the real saved state from the server and toggles it on click, keeping a constant accessible name', async () => {
+    mockedAxios.get.mockResolvedValue({ status: 200, data: videoDetail });
+    mockedWatchLaterClient.state.mockResolvedValue({ saved: true });
+    mockedWatchLaterClient.remove.mockResolvedValue(undefined);
+    renderPlayer('/videos/7', buildAuth({ status: 'authenticated', user: otherUser }));
+
+    const button = await screen.findByRole('button', { name: 'Ver más tarde' });
+    await waitFor(() => expect(mockedWatchLaterClient.state).toHaveBeenCalledWith(7, expect.anything()));
+    await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'true'));
+    expect(button).toHaveTextContent('Quitar de ver más tarde');
+
+    fireEvent.click(button);
+    await waitFor(() => expect(mockedWatchLaterClient.remove).toHaveBeenCalledWith(7));
+    // Same button, same accessible name, throughout — only aria-pressed and the visible text change.
+    expect(await screen.findByRole('button', { name: 'Ver más tarde' })).toHaveAttribute('aria-pressed', 'false');
+    expect(button).toHaveTextContent('Ver más tarde');
+  });
+
+  it('adds to Watch Later on click and shows a pending state', async () => {
+    mockedAxios.get.mockResolvedValue({ status: 200, data: videoDetail });
+    mockedWatchLaterClient.state.mockResolvedValue({ saved: false });
+    mockedWatchLaterClient.save.mockResolvedValue(undefined);
+    renderPlayer('/videos/7', buildAuth({ status: 'authenticated', user: otherUser }));
+
+    const button = await screen.findByRole('button', { name: 'Ver más tarde' });
+    await waitFor(() => expect(button).not.toBeDisabled());
+    fireEvent.click(button);
+    expect(button).toBeDisabled();
+    await waitFor(() => expect(mockedWatchLaterClient.save).toHaveBeenCalledWith(7));
+    await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'true'));
+    expect(screen.getByRole('button', { name: 'Ver más tarde' })).toBe(button);
+  });
+
+  it('keeps the previous saved state and shows an inline error when the update fails', async () => {
+    mockedAxios.get.mockResolvedValue({ status: 200, data: videoDetail });
+    mockedWatchLaterClient.state.mockResolvedValue({ saved: false });
+    mockedWatchLaterClient.save.mockRejectedValue(new Error('Offline'));
+    renderPlayer('/videos/7', buildAuth({ status: 'authenticated', user: otherUser }));
+
+    const button = await screen.findByRole('button', { name: 'Ver más tarde' });
+    await waitFor(() => expect(button).not.toBeDisabled());
+    fireEvent.click(button);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No se ha podido actualizar tu lista de ver más tarde. Inténtalo de nuevo.'
+    );
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+    expect(button).not.toBeDisabled();
   });
 
   it('reports one play per opening when playback really starts, retrying a failed report with the same id', async () => {

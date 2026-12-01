@@ -1,14 +1,18 @@
 import { t, useLocale, formatNumber } from '../i18n/locale';
 import { Link, useSearchParams } from 'react-router-dom';
+import type { ReactNode } from 'react';
 import type { VideoSummary } from '../useAllVideos';
 import { toMediaUrl } from '../utils/media';
 
 interface VideoCardProps {
   video: Pick<VideoSummary, 'id' | 'title' | 'thumbnailUrl'> & Partial<VideoSummary>;
   compact?: boolean;
+  // Extra controls (e.g. a "remove from this list" button) rendered below the card,
+  // outside the link, for callers that need a per-item action without duplicating the card markup.
+  actions?: ReactNode;
 }
 
-export function VideoCard({ video, compact = false }: VideoCardProps) {
+export function VideoCard({ video, compact = false, actions }: VideoCardProps) {
   useLocale();
   const [params] = useSearchParams();
   const audience = params.get('audience');
@@ -34,6 +38,7 @@ export function VideoCard({ video, compact = false }: VideoCardProps) {
           👍 {formatNumber(video.likesCount ?? 0)} · 👎 {formatNumber(video.dislikesCount ?? 0)}
         </p>
       )}
+      {actions}
     </li>
   );
 }

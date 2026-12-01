@@ -24,8 +24,6 @@ public class LikedVideosService {
     }
 
     private LikedVideosPage.Item toItem(VideoLikeRepository.LikedVideo video) {
-        String path = video.getThumbnailPath();
-        String thumbnailUrl = path == null || path.isBlank() ? null : "/media/" + path.replace('\\', '/');
-        return new LikedVideosPage.Item(video.getId(), video.getTitle(), thumbnailUrl);
+        return new LikedVideosPage.Item(video.getId(), video.getTitle(), MediaUrls.thumbnail(video.getThumbnailPath()));
     }
 }

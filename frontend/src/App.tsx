@@ -26,6 +26,8 @@ import { NewVideoMetadataPage, EditVideoMetadataPage } from './components/VideoM
 import { HomeSidebar } from './components/HomeSidebar';
 import { HistoryPage } from './components/HistoryPage';
 import { LikedVideosCatalog } from './components/LikedVideosCatalog';
+import { WatchLaterCatalog } from './components/WatchLaterCatalog';
+import { QueueProvider } from './components/QueueProvider';
 import {
   readSearchCriteria,
   writeSearchCriteria,
@@ -39,7 +41,9 @@ function App() {
   return (
     <AuthProvider>
       <PartyProvider>
-        <AppRoutes />
+        <QueueProvider>
+          <AppRoutes />
+        </QueueProvider>
       </PartyProvider>
     </AuthProvider>
   );
@@ -75,7 +79,11 @@ function AppRoutes() {
   }, [location.state, location.pathname, navigate]);
   const isHome = location.pathname === '/';
   // Catalogue pages share the home layout: the catalogue, the account rail and the avatar in the corner.
-  const isCatalog = isHome || location.pathname === '/history' || location.pathname === '/liked';
+  const isCatalog =
+    isHome ||
+    location.pathname === '/history' ||
+    location.pathname === '/liked' ||
+    location.pathname === '/watch-later';
   const criteria = readSearchCriteria(location.pathname === '/' ? location.search : '');
   const { query: normalQuery, tags, page, sort, audience } = criteria;
   const searchQuery = partyMode ? partyQuery : normalQuery;
@@ -214,6 +222,14 @@ function AppRoutes() {
             element={
               <HomeLayout>
                 <HistoryPage />
+              </HomeLayout>
+            }
+          />
+          <Route
+            path="/watch-later"
+            element={
+              <HomeLayout>
+                <WatchLaterCatalog />
               </HomeLayout>
             }
           />
