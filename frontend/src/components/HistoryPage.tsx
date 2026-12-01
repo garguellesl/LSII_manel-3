@@ -85,7 +85,9 @@ function HistoryCatalog() {
   };
 
   if (data.content.length === 0) {
-    return <p className="empty-search-message">{partyText('party.historyEmpty', 'Todavía no has visto ningún vídeo.')}</p>;
+    return (
+      <p className="empty-search-message">{partyText('party.historyEmpty', 'Todavía no has visto ningún vídeo.')}</p>
+    );
   }
 
   return (
