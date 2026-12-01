@@ -120,3 +120,18 @@ Build correcto (aviso de bundle >500 kB); lint sin errores, aviso anterior de Hi
 Chromium aislado con API simulada: escritorio 1365px y móvil 390px, activación solo en fiesta y fuera del buscador, fondo sólido de tarjetas, anillos animados, trayectorias turbo 300–600ms, movimiento reducido, Esc, salida y ausencia de desbordamiento/errores JS. Capturas revisadas visualmente. Sin cambios en medios, búsqueda, traducciones ni interludio Rick Roll. La mejora produce un turbo visual; no se aplica literalmente un factor 100 a las trayectorias.
 
 git diff --check correcto. No commit/push. Revisión de equipo pendiente.
+
+
+## RF-13: llave ProTube (2026-12-01)
+
+- [x] Llave independiente, alternancia con Tecnocampus, repetición y Esc; exclusión de campos editables y limpieza al salir.
+- [x] 200 partículas por clic y 60 emisores ambientales a 1,8s: multiplicación por diez respecto a 20 partículas y 6 emisores del turbo. Límite de ocho ráfagas (1600 partículas de clic), expiración 900ms conservada aun al cambiar de nivel.
+- [x] Colores aleatorios independientes de toda la superficie de tarjeta, nuevas secuencias por ciclo, detección de tarjetas añadidas/retiradas. Títulos y contadores sobre fondo claro; miniatura intacta. Movimiento reducido usa colores estáticos.
+- [x] Chromium aislado con API simulada: escritorio 1365px y móvil 390px, colores distintos al arrancar, cambios reales de color, conteos 60/200, lava 120–240ms, exclusión de buscador, Esc/salida, movimiento reducido sin animaciones activas, sin errores JS ni desbordamiento. Capturas revisadas.
+- [x] Suite completa: 50 suites, 400 pruebas y 1 snapshot correctos con cobertura (--maxWorkers=2). Build correcto y lint sin errores, con avisos previos de tamaño del bundle y react-refresh en HistoryPage. Tras ajustar el color inicial se repiten build/lint y pruebas enfocadas.
+
+Rama feature/upgrade-modo-fiesta conservada, con commit previo del usuario intacto. Sin commit/push de esta ampliación. x500 interpretado como intensidad visual extrema, no como multiplicador físico de saturación/tiempos. Revisión de equipo pendiente.
+
+### Ajuste Tecnocampus x5
+
+Implementado 20/100/200 por nivel, con prueba de transiciones y expiración. Build correcto; lint sin errores (aviso previo HistoryPage); 50 suites, 401 pruebas y 1 snapshot pasan con cobertura y --maxWorkers=2. ProTube conserva 200, ahora x2 respecto a Tecnocampus. Sin commit/push.

@@ -60,3 +60,13 @@ Supuesto: «cada dos vídeos» cuenta una vez por apertura; sucesivos clics de p
 - RF-10: fondo más visible con explosiones decorativas aleatorias detrás del contenido. Tarjetas y formularios conservan superficies legibles; ningún efecto intercepta clics.
 - RF-11: escribir Tecnocampus sin distinguir mayúsculas, fuera de inputs/selects/textarea/contenteditable, activa un turbo visual solo en fiesta. Una pausa de más de 2 segundos entre teclas reinicia la secuencia; atajos y composición no cuentan. Colores intensos, lava acelerada y contornos de tarjetas animados. Esc o repetir el código desactiva turbo; salir de fiesta lo elimina.
 - RF-12: movimiento reducido desactiva explosiones y animaciones de contornos/lava, dejando colores estáticos. Sin modificar búsqueda, idiomas, reproductor o Rick Roll.
+
+
+## Llave ProTube (2026-12-01)
+
+RF-13: ProTube activa un nivel extremo solo en fiesta y fuera de campos editables. 200 partículas por clic (20 ×10), 60 explosiones ambientales (6 ×10) al ritmo turbo; marcos completos de tarjetas con colores aleatorios independientes. Esc apaga ambos niveles; repetir ProTube apaga extremo; Tecnocampus permite pasar a turbo. Mantener legibilidad y movimiento reducido.
+
+
+### Confeti Tecnocampus ×5
+
+Ajuste autorizado: Tecnocampus genera 100 partículas por clic (×5 sobre fiesta básica: 20). ProTube mantiene 200 (×10 sobre básica, ahora ×2 sobre Tecnocampus). Esc restaura 20. No cambia el confeti del modo normal, que no tiene este efecto.

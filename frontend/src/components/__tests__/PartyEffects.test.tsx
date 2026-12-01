@@ -178,4 +178,115 @@ describe('PartyEffects', () => {
     typeSecret();
     expect(animate).toHaveBeenCalledTimes(8);
   });
+
+  it('activates ProTube independently, multiplies particles and background bursts by ten, and switches levels', () => {
+    const { unmount } = render(<PartyEffects />);
+    typeSecret(document.body, 'ProTube');
+    expect(document.documentElement).toHaveAttribute('data-party-extreme', 'true');
+    expect(document.querySelectorAll('.party-firework')).toHaveLength(60);
+    fireEvent.click(document.body, { detail: 1, clientX: 45, clientY: 60 });
+    expect(document.querySelectorAll('.party-burst span')).toHaveLength(200);
+    typeSecret();
+    expect(document.documentElement).not.toHaveAttribute('data-party-extreme');
+    expect(document.documentElement).toHaveAttribute('data-party-turbo', 'true');
+    expect(document.querySelectorAll('.party-firework')).toHaveLength(6);
+    act(() => jest.advanceTimersByTime(900));
+    expect(document.querySelectorAll('.party-burst')).toHaveLength(0);
+    typeSecret(document.body, 'protube');
+    typeSecret(document.body, 'PROTUBE');
+    expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+    typeSecret(document.body, 'protube');
+    unmount();
+    expect(document.documentElement).not.toHaveAttribute('data-party-extreme');
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('does not activate ProTube inside a field and bounds rapid clicks at 1600 particles', () => {
+    render(<PartyEffects />);
+    const input = document.createElement('input');
+    document.body.append(input);
+    typeSecret(input, 'ProTube');
+    expect(document.documentElement).not.toHaveAttribute('data-party-extreme');
+    input.remove();
+    typeSecret(document.body, 'ProTube');
+    for (let i = 0; i < 30; i++) fireEvent.click(document.body, { detail: 1 });
+    expect(document.querySelectorAll('.party-burst span')).toHaveLength(1600);
+    expect(jest.getTimerCount()).toBe(8);
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    act(() => jest.advanceTimersByTime(900));
+    expect(document.querySelectorAll('.party-burst')).toHaveLength(0);
+  });
+
+  it('animates newly mounted card shells independently and cleans removed cards and exit', async () => {
+    const animate = jest.fn(() => ({ cancel: jest.fn(), onfinish: null }));
+    Element.prototype.animate = animate as unknown as typeof Element.prototype.animate;
+    window.matchMedia = jest
+      .fn()
+      .mockReturnValue({ matches: false, addEventListener: jest.fn(), removeEventListener: jest.fn() });
+    const shell = document.createElement('div');
+    shell.className = 'App--party';
+    const first = document.createElement('div');
+    first.className = 'video-card';
+    shell.append(first);
+    document.body.append(shell);
+    const { unmount } = render(<PartyEffects />);
+    typeSecret(document.body, 'ProTube');
+    expect(first.style.getPropertyValue('--party-card-color')).not.toBe('');
+    const second = document.createElement('div');
+    second.className = 'video-card';
+    await act(async () => {
+      shell.append(second);
+    });
+    expect(second.style.getPropertyValue('--party-card-color')).not.toBe(
+      first.style.getPropertyValue('--party-card-color')
+    );
+    const secondAnimation = animate.mock.results[animate.mock.results.length - 1].value;
+    await act(async () => {
+      second.remove();
+    });
+    expect(secondAnimation.cancel).toHaveBeenCalled();
+    expect(second.style.getPropertyValue('--party-card-color')).toBe('');
+    unmount();
+    expect(first.style.getPropertyValue('--party-card-color')).toBe('');
+    shell.remove();
+  });
+
+  it('uses static colored shells with reduced motion in ProTube', () => {
+    const animate = jest.fn();
+    Element.prototype.animate = animate;
+    window.matchMedia = jest
+      .fn()
+      .mockReturnValue({ matches: true, addEventListener: jest.fn(), removeEventListener: jest.fn() });
+    const shell = document.createElement('div');
+    shell.className = 'App--party';
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    shell.append(card);
+    document.body.append(shell);
+    const { unmount } = render(<PartyEffects />);
+    typeSecret(document.body, 'ProTube');
+    expect(card.style.getPropertyValue('--party-card-color')).not.toBe('');
+    expect(animate).not.toHaveBeenCalled();
+    unmount();
+    shell.remove();
+  });
+
+  it('uses 20, 100 and 200 particles in basic, Tecnocampus and ProTube and restores basic on Escape', () => {
+    render(<PartyEffects />);
+    const clickCount = () => {
+      fireEvent.click(document.body, { detail: 1 });
+      return document.querySelectorAll('.party-burst:last-child span').length;
+    };
+    expect(clickCount()).toBe(20);
+    typeSecret();
+    expect(clickCount()).toBe(100);
+    typeSecret(document.body, 'ProTube');
+    expect(clickCount()).toBe(200);
+    typeSecret();
+    expect(clickCount()).toBe(100);
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(clickCount()).toBe(20);
+    act(() => jest.advanceTimersByTime(900));
+    expect(document.querySelectorAll('.party-burst')).toHaveLength(0);
+  });
 });

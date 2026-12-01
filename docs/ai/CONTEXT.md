@@ -154,3 +154,8 @@ Ampliación de fiesta sobre 24c644f: fondo de 1,5–3 segundos, ocho idiomas tem
 
 
 Mejora visual de fiesta (2026-12-01, feature/upgrade-modo-fiesta): PartyEffects añade explosiones CSS de fondo y escucha Tecnocampus fuera de campos editables. Turbo temporal con atributo data-party-turbo, lava 300–600ms y contornos de tarjetas cromáticos. Esc/repetir/salir limpian turbo; movimiento reducido desactiva animación. Tarjetas fiesta usan superficie opaca. Alcance y evidencia en specs/004-party-mode/tasks.md.
+
+
+Llave adicional ProTube en fiesta: estado extremo temporal en PartyEffects, 200 partículas por clic, 60 emisores de fondo y colores independientes de toda la superficie de cada tarjeta mediante WAAPI. MutationObserver incorpora tarjetas nuevas y cancela las retiradas. Títulos/contadores mantienen fondo claro; movimiento reducido deja colores estáticos. Esc, repetición, salida y cambio a Tecnocampus restauran el nivel correspondiente. Evidencia en spec 004.
+
+Conteo de confeti actualizado: fiesta básica 20, Tecnocampus 100 (x5), ProTube 200 (x10 sobre básica).

@@ -32,3 +32,13 @@
 - Fondo más visible y seis explosiones decorativas detrás del contenido. Código Tecnocampus, insensible a mayúsculas, fuera de campos editables, activa turbo temporal con lava 300–600ms y contornos cromáticos; Esc/repetir lo desactiva. Limpieza al salir y movimiento reducido. No se altera Rick Roll.
 - Build y lint correctos; 396 pruebas pasan con concurrencia limitada tras timeout de una prueba de perfil. Chromium desktop/móvil y capturas revisadas. Evidencia completa en specs/004-party-mode/tasks.md.
 - Trazabilidad: prompts/45-party-visual-turbo.md. Siguiente paso: revisión visual del usuario y revisión de equipo; sin commit/push.
+
+
+## Llave ProTube (2026-12-01)
+
+- Ampliación autorizada en la misma rama, limpia al iniciar y un commit por delante de origin; se conserva ese commit. Estado review local, responsable Codex, equipo pendiente.
+- Alcance: PartyEffects, party.css, sus pruebas y spec 004. ProTube activa nivel extremo: partículas 20→200 y emisores 6→60 al ritmo turbo; toda la tarjeta cambia con colores independientes. Esc/repetición/salida limpian el estado; Tecnocampus permite bajar a turbo. Movimiento reducido respetado, sin cambios de backend, medios o búsqueda.
+- 400 pruebas correctas, build/lint y navegador aislado desktop/móvil. Evidencia y límites en specs/004-party-mode/tasks.md. Prompt 46 pendiente de revisión de equipo.
+- Siguiente paso: revisión visual del usuario. No commit/push.
+
+Ajuste autorizado Tecnocampus x5: 100 partículas por clic, fiesta básica 20 y ProTube 200. Ref de conteo conserva expiraciones al cambiar de nivel. Build/lint correctos y 401 pruebas pasan. Prompt 47, revisión de equipo pendiente. Misma rama y cambios anteriores conservados.

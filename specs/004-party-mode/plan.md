@@ -51,3 +51,13 @@ Verificación: pruebas React con API simulada para pares sucesivos, duplicados/r
 ### Mejora visual y código secreto
 
 Rama existente feature/upgrade-modo-fiesta, árbol limpio al comenzar. PartyEffects conserva el estado temporal turbo y listener de teclado con limpieza; atributos raíz limitados a la vida del componente. Lava pasa a trayectorias de 300–600 ms en turbo para una sensación frenética continua, evitando convertir el fondo en destellos de fotograma. Seis explosiones CSS de doce partículas, posiciones y tiempos aleatorios al repetir, sin temporizadores JS adicionales. CSS de fiesta aumenta saturación y define anillos cromáticos sin alterar vídeos o colores de texto. Esc y repetición permiten volver al estado anterior. Pruebas de teclado, aislamiento de campos, limpieza y movimiento reducido, más build/Jest/lint y navegador aislado.
+
+
+## Llave ProTube (2026-12-01)
+
+Nivel extremo dentro de PartyEffects, sin alterar API/idiomas/búsqueda. Confeti usa ref del nivel vigente sin cancelar expiraciones anteriores; límite de ocho ráfagas. Sesenta fuegos con fases independientes, 1,8s por ciclo (10× la frecuencia agregada del turbo). Animaciones WAAPI por tarjeta descubiertas mediante MutationObserver, colores nuevos en cada ciclo, cancelación de tarjetas retiradas y al salir. Títulos/contadores sobre una superficie clara. Interpretación visual de x500: saturación reforzada y lava 120–240ms, no un factor físico de 500 sobre tiempos/colores.
+
+
+### Confeti Tecnocampus ×5
+
+El listener de clic lee particleCount de una ref actualizada junto al nivel (20/100/200), conservando los temporizadores de las ráfagas existentes al cambiar de llave.
