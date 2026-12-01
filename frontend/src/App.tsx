@@ -109,26 +109,32 @@ function AppRoutes() {
   return (
     <div className={`${isCatalog ? 'App App--home' : 'App'}${partyMode ? ' App--party' : ''}`}>
       {partyMode && <PartyEffects />}
-      <header className="App-header">
-        <div className="header-toolbar">
-          {isCatalog && <AccountMenu compact />}
-          <div className="header-brand-controls">
-            <Link to="/" aria-label={t('catalogue.goToHome')} className="header-brand">
-              <img src="/protube-logo-removebg-preview.png" className="App-logo" alt="Protube" />
-            </Link>
-            <AppearanceControls
-              partyMode={partyMode}
-              onToggleParty={() => {
-                setPartyLocaleMode(!partyMode);
-                toggleParty();
-                setPartyQuery('');
-                changeCriteria({ query: '' });
-              }}
-            />
-            <LanguageSelector partyMode={partyMode} />
+      <a href="#main-content" className="skip-link">
+        {t('catalogue.skipToContent')}
+      </a>
+      {/* The banner landmark holds only the toolbar; page content lives below it in a plain wrapper. */}
+      <div className="App-header" id="main-content" tabIndex={-1}>
+        <header className="app-banner">
+          <div className="header-toolbar">
+            {isCatalog && <AccountMenu compact />}
+            <div className="header-brand-controls">
+              <Link to="/" aria-label={t('catalogue.goToHome')} className="header-brand">
+                <img src="/protube-logo-removebg-preview.png" className="App-logo" alt="Protube" />
+              </Link>
+              <AppearanceControls
+                partyMode={partyMode}
+                onToggleParty={() => {
+                  setPartyLocaleMode(!partyMode);
+                  toggleParty();
+                  setPartyQuery('');
+                  changeCriteria({ query: '' });
+                }}
+              />
+              <LanguageSelector partyMode={partyMode} />
+            </div>
+            {!isCatalog && <AccountMenu />}
           </div>
-          {!isCatalog && <AccountMenu />}
-        </div>
+        </header>
         {showSearchBar && (
           <div className="catalog-search">
             <SearchBar value={searchQuery} onChange={handleSearch} partyMode={partyMode} />
@@ -145,21 +151,21 @@ function AppRoutes() {
         {isSearchPage && (
           <div className="catalog-criteria">
             <label>
-              {partyText('party.sort', 'Sort by')}
+              {partyText('party.sort', t('catalogue.sortBy'))}
               <select value={sort} onChange={(event) => changeCriteria({ sort: event.target.value as SearchSort })}>
-                <option value="relevance">{partyText('party.relevance', 'Relevance')}</option>
-                <option value="likes">{partyText('party.likes', 'Most liked')}</option>
-                <option value="views">{partyText('party.views', 'Most viewed')}</option>
+                <option value="relevance">{partyText('party.relevance', t('catalogue.sortRelevance'))}</option>
+                <option value="likes">{partyText('party.likes', t('catalogue.sortMostLiked'))}</option>
+                <option value="views">{partyText('party.views', t('catalogue.sortMostViewed'))}</option>
               </select>
             </label>
             <label>
-              {partyText('party.audience', 'Audience')}
+              {partyText('party.audience', t('catalogue.audienceFilter'))}
               <select
                 value={audience}
                 onChange={(event) => changeCriteria({ audience: event.target.value as Audience })}
               >
-                <option value="ALL">{partyText('party.all', 'All audiences')}</option>
-                <option value="CHILDREN">{partyText('party.children', 'For children')}</option>
+                <option value="ALL">{partyText('party.all', t('catalogue.audienceAll'))}</option>
+                <option value="CHILDREN">{partyText('party.children', t('catalogue.audienceChildren'))}</option>
               </select>
             </label>
           </div>
@@ -173,7 +179,7 @@ function AppRoutes() {
               <button
                 type="button"
                 onClick={() => setFlash(null)}
-                aria-label={partyText('party.dismiss', 'Dismiss message')}
+                aria-label={partyText('party.dismiss', t('catalogue.dismissMessage'))}
               >
                 ×
               </button>
@@ -239,7 +245,7 @@ function AppRoutes() {
           <Route path="/upload" element={<UploadVideoPage />} />
           <Route path="*" element={<p role="alert">{t('catalogue.pageNotFound')}</p>} />
         </Routes>
-      </header>
+      </div>
     </div>
   );
 }
