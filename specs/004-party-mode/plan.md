@@ -46,3 +46,18 @@ Verificación: pruebas React con API simulada para pares sucesivos, duplicados/r
 - Coordinación remota consultada: ninguna issue abierta; PR #50 modifica exclusivamente VideoMetaRow/audience en VideoPlayerPage. Esta tarea cambia imports, hook/evento y pausa/reanudación del reproductor; no toca VideoMetaRow ni clasificación. Sin reserva remota publicada ni garantía sobre trabajo no publicado.
 - Reconstruir en feature/party-play-starts desde main ab669ac y conservar en un commit local verificable. No publicar, fusionar ni cambiar base de datos/configuración.
 - Verificar con React StrictMode: dos play sin ended ni tercera navegación, conservación del elemento/posición al continuar, pares repetidos, pausa/reanudación sin doble cuenta, mismo vídeo reabierto, Rick del catálogo, modo normal, cancelaciones, recurso tardío/ausente/error, controles y ausencia de escrituras del interludio. Ejecutar build, Jest con cobertura y lint; comprobar navegador si el entorno local está disponible.
+
+
+### Mejora visual y código secreto
+
+Rama existente feature/upgrade-modo-fiesta, árbol limpio al comenzar. PartyEffects conserva el estado temporal turbo y listener de teclado con limpieza; atributos raíz limitados a la vida del componente. Lava pasa a trayectorias de 300–600 ms en turbo para una sensación frenética continua, evitando convertir el fondo en destellos de fotograma. Seis explosiones CSS de doce partículas, posiciones y tiempos aleatorios al repetir, sin temporizadores JS adicionales. CSS de fiesta aumenta saturación y define anillos cromáticos sin alterar vídeos o colores de texto. Esc y repetición permiten volver al estado anterior. Pruebas de teclado, aislamiento de campos, limpieza y movimiento reducido, más build/Jest/lint y navegador aislado.
+
+
+## Llave ProTube (2026-12-01)
+
+Nivel extremo dentro de PartyEffects, sin alterar API/idiomas/búsqueda. Confeti usa ref del nivel vigente sin cancelar expiraciones anteriores; límite de ocho ráfagas. Sesenta fuegos con fases independientes, 1,8s por ciclo (10× la frecuencia agregada del turbo). Animaciones WAAPI por tarjeta descubiertas mediante MutationObserver, colores nuevos en cada ciclo, cancelación de tarjetas retiradas y al salir. Títulos/contadores sobre una superficie clara. Interpretación visual de x500: saturación reforzada y lava 120–240ms, no un factor físico de 500 sobre tiempos/colores.
+
+
+### Confeti Tecnocampus ×5
+
+El listener de clic lee particleCount de una ref actualizada junto al nivel (20/100/200), conservando los temporizadores de las ráfagas existentes al cambiar de llave.
