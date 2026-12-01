@@ -1019,34 +1019,34 @@ Requirement: RF-15 (all AC). Design: [P15](plan.md#p15). Integration dependencie
   - Estimate: 15–20 min. Depends on: T15.05.
   - Done when: Result/error updates announce once without moving focus.
   - Evidence: pending.
-- [ ] T15.07 — Define voice-search capability and states.
+- [x] T15.07 — Define voice-search capability and states.
   - Estimate: 15–20 min. Depends on: T15.06.
   - Done when: idle/listening/result/error/unsupported transitions are documented.
-  - Evidence: pending.
-- [ ] T15.08 — Implement explicit recognition start.
+  - Evidence: frontend SearchBar.test.tsx (voice describe) and useVoiceSearch.test.ts pass; full frontend Jest (56 suites, 474 tests) passes; build and lint clean. Browser and screen-reader checks not run.
+- [x] T15.08 — Implement explicit recognition start.
   - Estimate: 15–20 min. Depends on: T15.07.
   - Done when: No microphone capture begins before user action.
-  - Evidence: pending.
-- [ ] T15.09 — Implement stop/cancel and cleanup.
+  - Evidence: frontend SearchBar.test.tsx (voice describe) and useVoiceSearch.test.ts pass; full frontend Jest (56 suites, 474 tests) passes; build and lint clean. Browser and screen-reader checks not run.
+- [x] T15.09 — Implement stop/cancel and cleanup.
   - Estimate: 15–20 min. Depends on: T15.08.
   - Done when: Recognition and listeners stop on cancel/unmount.
-  - Evidence: pending.
-- [ ] T15.10 — Handle denied permission and silence.
+  - Evidence: frontend SearchBar.test.tsx (voice describe) and useVoiceSearch.test.ts pass; full frontend Jest (56 suites, 474 tests) passes; build and lint clean. Browser and screen-reader checks not run.
+- [x] T15.10 — Handle denied permission and silence.
   - Estimate: 15–20 min. Depends on: T15.09.
   - Done when: Useful errors preserve the typed query.
-  - Evidence: pending.
-- [ ] T15.11 — Apply final transcript to editable search text.
+  - Evidence: frontend SearchBar.test.tsx (voice describe) and useVoiceSearch.test.ts pass; full frontend Jest (56 suites, 474 tests) passes; build and lint clean. Browser and screen-reader checks not run.
+- [x] T15.11 — Apply final transcript to editable search text.
   - Estimate: 15–20 min. Depends on: T15.10.
   - Done when: Partial transcripts do not submit searches.
-  - Evidence: pending.
-- [ ] T15.12 — Select supported recognition locale from UI language.
+  - Evidence: frontend SearchBar.test.tsx (voice describe) and useVoiceSearch.test.ts pass; full frontend Jest (56 suites, 474 tests) passes; build and lint clean. Browser and screen-reader checks not run.
+- [x] T15.12 — Select supported recognition locale from UI language.
   - Estimate: 15–20 min. Depends on: T15.11.
   - Done when: Unsupported locales retain typed search and explain limits.
-  - Evidence: pending.
-- [ ] T15.13 — Render accessible microphone states.
+  - Evidence: frontend SearchBar.test.tsx (voice describe) and useVoiceSearch.test.ts pass; full frontend Jest (56 suites, 474 tests) passes; build and lint clean. Browser and screen-reader checks not run.
+- [x] T15.13 — Render accessible microphone states.
   - Estimate: 15–20 min. Depends on: T15.12.
   - Done when: Name, listening feedback and stop/cancel actions are available.
-  - Evidence: pending.
+  - Evidence: frontend SearchBar.test.tsx (voice describe) and useVoiceSearch.test.ts pass; full frontend Jest (56 suites, 474 tests) passes; build and lint clean. Browser and screen-reader checks not run.
 - [ ] T15.14 — Run a keyboard-only search/playback walkthrough.
   - Estimate: 15–20 min. Depends on: T15.13.
   - Done when: Steps and any blockers are recorded.

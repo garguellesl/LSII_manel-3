@@ -24,7 +24,19 @@ type RecognitionConstructor = new () => Recognition;
 // Stable codes; the UI maps them to translated messages.
 export type VoiceErrorCode = 'unsupported' | 'not-allowed' | 'no-speech' | 'audio-capture' | 'network' | 'failed';
 
-export const SPEECH_LANGUAGES: Record<Locale, string> = { es: 'es-ES', ca: 'ca-ES', en: 'en-US' };
+// Recognition language for every UI locale, including the party locales. Andalusian has no
+// dedicated recogniser code, so it uses Castilian Spanish.
+export const SPEECH_LANGUAGES: Record<Locale, string> = {
+  es: 'es-ES',
+  ca: 'ca-ES',
+  en: 'en-US',
+  ru: 'ru-RU',
+  eu: 'eu-ES',
+  gl: 'gl-ES',
+  pt: 'pt-PT',
+  'es-x-andaluz': 'es-ES',
+  'es-AR': 'es-AR',
+};
 
 export function getRecognitionConstructor(): RecognitionConstructor | null {
   const scope = window as unknown as {

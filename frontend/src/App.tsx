@@ -251,12 +251,13 @@ function AppRoutes() {
 }
 
 // Home keeps the account panel on the left on wide screens; on phones it stacks above the catalog.
+// The main landmark wraps catalogue content; pages that render their own <main> must not nest it.
 function HomeLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="home-layout">
+    <main className="home-layout">
       <HomeSidebar />
       <div className="home-main">{children}</div>
-    </div>
+    </main>
   );
 }
 
