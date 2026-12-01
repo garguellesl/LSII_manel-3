@@ -26,6 +26,7 @@ import { HomeSidebar } from './components/HomeSidebar';
 import { HistoryPage } from './components/HistoryPage';
 import { LikedVideosCatalog } from './components/LikedVideosCatalog';
 import { WatchLaterCatalog } from './components/WatchLaterCatalog';
+import { QueueProvider } from './components/QueueProvider';
 import {
   readSearchCriteria,
   writeSearchCriteria,
@@ -39,7 +40,9 @@ function App() {
   return (
     <AuthProvider>
       <PartyProvider>
-        <AppRoutes />
+        <QueueProvider>
+          <AppRoutes />
+        </QueueProvider>
       </PartyProvider>
     </AuthProvider>
   );

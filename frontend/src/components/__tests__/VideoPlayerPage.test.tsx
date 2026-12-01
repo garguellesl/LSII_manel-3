@@ -162,6 +162,19 @@ describe('VideoPlayerPage', () => {
     expect(mockedWatchLaterClient.state).not.toHaveBeenCalled();
   });
 
+  it('unblocks the Watch Later control and shows an inline error when the state check itself fails', async () => {
+    mockedAxios.get.mockResolvedValue({ status: 200, data: videoDetail });
+    mockedWatchLaterClient.state.mockRejectedValue(new Error('Offline'));
+    renderPlayer('/videos/7', buildAuth({ status: 'authenticated', user: otherUser }));
+
+    const button = await screen.findByRole('button', { name: 'Ver más tarde' });
+    await waitFor(() => expect(button).not.toBeDisabled());
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No se ha podido comprobar si está guardado para ver más tarde. Inténtalo de nuevo.'
+    );
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+  });
+
   it('disables the Watch Later control until the real saved state has loaded, so a click there sends nothing', async () => {
     mockedAxios.get.mockResolvedValue({ status: 200, data: videoDetail });
     let resolveState: (value: { saved: boolean }) => void = () => {};

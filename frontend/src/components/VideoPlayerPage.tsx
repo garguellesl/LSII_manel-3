@@ -1,7 +1,7 @@
 import { localizeMessage, t, useLocale, plural, formatNumber, categoryLabel } from '../i18n/locale';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useVideo } from '../useVideo';
 import type { VideoDetail } from '../useVideo';
 import { toMediaUrl } from '../utils/media';
@@ -19,12 +19,29 @@ import { mutate } from '../apiClient';
 import { getEnv } from '../utils/Env';
 import { PartyVideoGate } from './PartyVideoGate';
 import { useParty, usePartyStart } from '../partyContext';
+import { useQueue } from '../queueContext';
+import { QueuePanel } from './QueuePanel';
+
+type NavigationState = { autoAdvance?: boolean } | null;
 
 export function VideoPlayerPage() {
   useLocale();
   const { id } = useParams();
   const { loading, message, value } = useVideo(id);
   const auth = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { advance } = useQueue();
+  const autoAdvance = Boolean((location.state as NavigationState)?.autoAdvance);
+
+  useEffect(() => {
+    if (loading !== 'notFound' || !autoAdvance) return;
+    // Consume the flag immediately: a later reload of this same missing video must show the
+    // normal 404 instead of re-triggering a skip.
+    navigate(location.pathname, { replace: true, state: {} });
+    const next = advance();
+    if (next) navigate(`/videos/${next.videoId}`, { state: { autoAdvance: true } });
+  }, [loading, autoAdvance, location.pathname, navigate, advance]);
 
   return (
     <PartyVideoGate>
@@ -33,7 +50,7 @@ export function VideoPlayerPage() {
           <span aria-hidden="true">←</span>
         </Link>
         {loading === 'loading' && <PlayerSkeleton />}
-        {loading === 'notFound' && (
+        {loading === 'notFound' && !autoAdvance && (
           <p className="video-player-status" role="alert">
             {' '}
             {t('player.videoNotFound')}{' '}
@@ -75,13 +92,22 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
   const interrupted = party.enabled && party.started === 2 && party.video !== null;
   const [tags, setTags] = useState(value.tags);
   const auth = useAuth();
+  const queue = useQueue();
+  const location = useLocation();
+  const navigate = useNavigate();
+  // Captured once at mount: this component remounts per video (key={value.id} on the parent),
+  // so the flag arriving via navigation state is only ever relevant for this one opening.
+  const [arrivedViaAutoAdvance] = useState(() => Boolean((location.state as NavigationState)?.autoAdvance));
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [reaction, setReaction] = useState<'LIKE' | 'DISLIKE' | null>(null);
   const [counts, setCounts] = useState({ likes: value.likesCount ?? 0, dislikes: value.dislikesCount ?? 0 });
   const [saving, setSaving] = useState(false);
   const [reactionError, setReactionError] = useState('');
   const [watchLaterSaved, setWatchLaterSaved] = useState(false);
   // The real state has not loaded yet: the control stays disabled so a click can never send
-  // the opposite action of what the server actually has.
+  // the opposite action of what the server actually has. A failed check still unblocks it
+  // (default to "not saved"; save/remove are both idempotent, so a wrong guess self-corrects
+  // on the next click) rather than leaving it disabled forever.
   const [watchLaterKnown, setWatchLaterKnown] = useState(false);
   const [watchLaterPending, setWatchLaterPending] = useState(false);
   const [watchLaterError, setWatchLaterError] = useState('');
@@ -104,7 +130,6 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
     }
   }, [interrupted]);
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
-  const navigate = useNavigate();
   // One id per opening of this page (the player is keyed by video). The first time playback
   // really starts it is reported once; pause/resume, seeking and replays reuse the same
   // opening, and a failed request is retried with the same id on the next playing event.
@@ -134,6 +159,7 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
   useEffect(() => {
     if (auth.status !== 'authenticated') return;
     setWatchLaterKnown(false);
+    setWatchLaterError('');
     const request = new AbortController();
     watchLaterClient
       .state(value.id, request.signal)
@@ -141,7 +167,13 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
         setWatchLaterSaved(data.saved);
         setWatchLaterKnown(true);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (request.signal.aborted) return;
+        // Unblock the control instead of leaving it disabled forever: it defaults to "not
+        // saved", and both save/remove are idempotent, so a wrong guess self-corrects on click.
+        setWatchLaterKnown(true);
+        setWatchLaterError(t('player.couldNotCheckYourWatchLaterStatePleaseTryAgain'));
+      });
     return () => request.abort();
   }, [auth.status, value.id]);
   const toggleWatchLater = async () => {
@@ -156,6 +188,32 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
     } finally {
       setWatchLaterPending(false);
     }
+  };
+  useEffect(() => {
+    if (!arrivedViaAutoAdvance) return;
+    // Consume the flag immediately: reloading this same video must not repeat this effect.
+    navigate(location.pathname, { replace: true, state: {} });
+    const element = media.current;
+    if (!element) return;
+    // The autoPlay attribute alone cannot report a rejection; attempt an explicit play so a
+    // blocked browser gets a visible manual fallback instead of silently staying paused.
+    void element.play().catch(() => setAutoplayBlocked(true));
+    // arrivedViaAutoAdvance is captured once at mount and location.pathname/navigate are stable
+    // for the life of this instance (it remounts per video via key={value.id} on the parent),
+    // so this effectively still runs only once per opening.
+  }, [arrivedViaAutoAdvance, location.pathname, navigate]);
+  const playManually = () => {
+    setAutoplayBlocked(false);
+    void media.current?.play().catch(() => setAutoplayBlocked(true));
+  };
+  // A native "ended" event firing twice for the same completion is a real browser quirk, not
+  // hypothetical: guard so the same opening never advances the queue more than once.
+  const endedHandled = useRef(false);
+  const handleEnded = () => {
+    if (endedHandled.current) return;
+    endedHandled.current = true;
+    const next = queue.advance();
+    if (next) navigate(`/videos/${next.videoId}`, { state: { autoAdvance: true } });
   };
   const react = async (kind: 'likes' | 'dislikes') => {
     const targetReaction = kind === 'likes' ? 'LIKE' : 'DISLIKE';
@@ -213,6 +271,7 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
             if (interrupted) media.current?.pause();
             else startPartyVideo();
           }}
+          onEnded={handleEnded}
         >
           {' '}
           {t('player.yourBrowserDoesNotSupportVideoPlayback')}{' '}
@@ -223,6 +282,14 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
             <button type="button" onClick={retryPlayback}>
               {' '}
               {t('player.retryPlayback')}{' '}
+            </button>
+          </div>
+        )}
+        {autoplayBlocked && (
+          <div className="video-autoplay-blocked" role="status">
+            <p>{t('player.autoplayBlocked')}</p>
+            <button type="button" onClick={playManually}>
+              {t('player.playManually')}
             </button>
           </div>
         )}
@@ -335,9 +402,18 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
             {watchLaterError && <p role="alert">{localizeMessage(watchLaterError)}</p>}
           </div>
         )}
+        <div className="video-queue-actions">
+          <button
+            type="button"
+            onClick={() => queue.add({ videoId: value.id, title: value.title, thumbnailUrl: value.thumbnailUrl })}
+          >
+            {t('player.addToQueue')}
+          </button>
+        </div>
         <VideoTagEditor videoId={value.id} tags={tags} editable={editable} onTagsSaved={setTags} />
       </div>
       <CommentSection videoId={value.id} />
+      <QueuePanel />
       <Recommendations videoId={value.id} />
     </article>
   );

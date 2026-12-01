@@ -897,38 +897,38 @@ Execution scope and evidence for this slice live in [watch.md](watch.md); the T1
   - Estimate: 15–20 min. Depends on: T13.15.
   - Done when: An isolated restart retains the saved list.
   - Evidence: see [watch.md](watch.md) T13.16 row.
-- [ ] T13.17 — Implement queue add/remove reducer actions.
+- [x] T13.17 — Implement queue add/remove reducer actions.
   - Estimate: 15–20 min. Depends on: T13.16.
   - Done when: Duplicate add is ignored and remove preserves remaining order.
-  - Evidence: pending.
-- [ ] T13.18 — Implement queue reorder/clear reducer actions.
+  - Evidence: see [watch.md](watch.md) T13.17 row.
+- [x] T13.18 — Implement queue reorder/clear reducer actions.
   - Estimate: 15–20 min. Depends on: T13.17.
   - Done when: Order is deterministic and clear produces an empty queue.
-  - Evidence: pending.
-- [ ] T13.19 — Add tab-session queue persistence.
+  - Evidence: see [watch.md](watch.md) T13.18 row.
+- [x] T13.19 — Add tab-session queue persistence.
   - Estimate: 15–20 min. Depends on: T13.18.
   - Done when: Reload restores valid entries; storage failure remains in-memory.
-  - Evidence: pending.
-- [ ] T13.20 — Clear queue on identity changes.
+  - Evidence: see [watch.md](watch.md) T13.19 row.
+- [x] T13.20 — Clear queue on identity changes.
   - Estimate: 15–20 min. Depends on: T13.19.
   - Done when: Logout or account change removes prior account state.
-  - Evidence: pending.
-- [ ] T13.21 — Render queue list with keyboard move controls.
+  - Evidence: see [watch.md](watch.md) T13.20 row.
+- [x] T13.21 — Render queue list with keyboard move controls.
   - Estimate: 15–20 min. Depends on: T13.20.
   - Done when: Items can move up/down without drag-only interaction.
-  - Evidence: pending.
-- [ ] T13.22 — Connect ended event to next queue item.
+  - Evidence: see [watch.md](watch.md) T13.21 row.
+- [x] T13.22 — Connect ended event to next queue item.
   - Estimate: 15–20 min. Depends on: T13.21.
   - Done when: Exactly one next item is selected.
-  - Evidence: pending.
-- [ ] T13.23 — Handle unavailable next item and blocked autoplay.
+  - Evidence: see [watch.md](watch.md) T13.22 row.
+- [x] T13.23 — Handle unavailable next item and blocked autoplay.
   - Estimate: 15–20 min. Depends on: T13.22.
   - Done when: Unavailable items are skipped and manual play remains available.
-  - Evidence: pending.
-- [ ] T13.24 — Test history/queue mini-player identity continuity.
+  - Evidence: see [watch.md](watch.md) T13.23 row.
+- [x] T13.24 — Test history/queue mini-player identity continuity.
   - Estimate: 15–20 min. Depends on: T13.23.
   - Done when: Route changes and pause/replay do not double-count an opening.
-  - Evidence: pending.
+  - Evidence: see [watch.md](watch.md) T13.24 row.
 
 ## P14 — Implement a Persistent Mini-player and Picture-in-Picture
 
