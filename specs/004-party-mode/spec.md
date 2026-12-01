@@ -53,3 +53,10 @@ Petición del usuario: simplificar a un Rick Roll cada dos vídeos reproducidos/
 - RF-8/9/10 conservan salto, controles, reproducción explícita, ausencia de escrituras del interludio, reinicios de modo/identidad y validación del recurso. Navegar fuera pausa/desmonta el interludio; la pareja pendiente sigue disponible al abrir un reproductor hasta saltarla/terminarla.
 
 Supuesto: «cada dos vídeos» cuenta una vez por apertura; sucesivos clics de pausa/reanudación no son nuevos vídeos. No se modifica backend, recurso multimedia ni configuración.
+
+
+## Mejora visual y código secreto (2026-12-01)
+
+- RF-10: fondo más visible con explosiones decorativas aleatorias detrás del contenido. Tarjetas y formularios conservan superficies legibles; ningún efecto intercepta clics.
+- RF-11: escribir Tecnocampus sin distinguir mayúsculas, fuera de inputs/selects/textarea/contenteditable, activa un turbo visual solo en fiesta. Una pausa de más de 2 segundos entre teclas reinicia la secuencia; atajos y composición no cuentan. Colores intensos, lava acelerada y contornos de tarjetas animados. Esc o repetir el código desactiva turbo; salir de fiesta lo elimina.
+- RF-12: movimiento reducido desactiva explosiones y animaciones de contornos/lava, dejando colores estáticos. Sin modificar búsqueda, idiomas, reproductor o Rick Roll.

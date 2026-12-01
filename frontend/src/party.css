@@ -53,8 +53,8 @@
   background: #fff3c5;
   border-color: #9b7c8c;
 }
-.App--party .video-card {
-  background: rgb(255 250 246 / 90%);
+.App.App--party .video-card {
+  background: #fffaf6;
 }
 
 /* Reverse the visible character order while preserving native editing and query value. */
@@ -86,8 +86,8 @@
   width: 75vmax;
   height: 75vmax;
   border-radius: 45% 55% 62% 38%;
-  filter: blur(70px);
-  opacity: 0.62;
+  filter: blur(48px);
+  opacity: 0.78;
   will-change: transform;
 }
 .party-confetti {
@@ -126,5 +126,101 @@
     to {
       opacity: 0;
     }
+  }
+}
+
+/* Ambient explosions stay behind the entire interactive application. */
+.party-fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.party-firework {
+  position: absolute;
+  width: 0;
+  height: 0;
+  color: var(--firework-color);
+  animation: party-firework-bloom var(--firework-duration) ease-out var(--firework-delay) infinite;
+}
+.party-firework span {
+  position: absolute;
+  width: clamp(20px, 3vw, 45px);
+  height: 6px;
+  border-radius: 100%;
+  background: currentColor;
+  box-shadow: 0 0 14px 3px currentColor;
+  transform: rotate(var(--ray)) translateX(clamp(45px, 9vw, 130px));
+  transform-origin: 0 50%;
+}
+@keyframes party-firework-bloom {
+  0% {
+    transform: scale(0.1) rotate(-12deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.65;
+  }
+  30% {
+    transform: scale(1.2) rotate(12deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.2) rotate(12deg);
+    opacity: 0;
+  }
+}
+:root[data-party-turbo='true'] .party-lava {
+  filter: saturate(1.8);
+}
+:root[data-party-turbo='true'] .party-lava-blob {
+  opacity: 0.9;
+}
+:root[data-party-turbo='true'] .party-firework {
+  animation-duration: 1.8s;
+}
+:root[data-party-turbo='true'] .App--party .video-card {
+  animation: party-card-colors 2s linear infinite;
+}
+:root[data-party-turbo='true'] .App--party .video-card:nth-child(3n + 2) {
+  animation-delay: -0.65s;
+}
+:root[data-party-turbo='true'] .App--party .video-card:nth-child(3n + 3) {
+  animation-delay: -1.3s;
+}
+@keyframes party-card-colors {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 0 0 3px #d32783,
+      0 0 16px #d3278355;
+  }
+  25% {
+    box-shadow:
+      inset 0 0 0 3px #316be0,
+      0 0 16px #316be055;
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 3px #139766,
+      0 0 16px #13976655;
+  }
+  75% {
+    box-shadow:
+      inset 0 0 0 3px #cb8917,
+      0 0 16px #cb891755;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .party-fireworks {
+    display: none;
+  }
+  .party-firework {
+    animation: none;
+  }
+  :root[data-party-turbo='true'] .App--party .video-card {
+    animation: none;
+    box-shadow: inset 0 0 0 3px #934ee3;
   }
 }

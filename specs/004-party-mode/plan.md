@@ -46,3 +46,8 @@ Verificación: pruebas React con API simulada para pares sucesivos, duplicados/r
 - Coordinación remota consultada: ninguna issue abierta; PR #50 modifica exclusivamente VideoMetaRow/audience en VideoPlayerPage. Esta tarea cambia imports, hook/evento y pausa/reanudación del reproductor; no toca VideoMetaRow ni clasificación. Sin reserva remota publicada ni garantía sobre trabajo no publicado.
 - Reconstruir en feature/party-play-starts desde main ab669ac y conservar en un commit local verificable. No publicar, fusionar ni cambiar base de datos/configuración.
 - Verificar con React StrictMode: dos play sin ended ni tercera navegación, conservación del elemento/posición al continuar, pares repetidos, pausa/reanudación sin doble cuenta, mismo vídeo reabierto, Rick del catálogo, modo normal, cancelaciones, recurso tardío/ausente/error, controles y ausencia de escrituras del interludio. Ejecutar build, Jest con cobertura y lint; comprobar navegador si el entorno local está disponible.
+
+
+### Mejora visual y código secreto
+
+Rama existente feature/upgrade-modo-fiesta, árbol limpio al comenzar. PartyEffects conserva el estado temporal turbo y listener de teclado con limpieza; atributos raíz limitados a la vida del componente. Lava pasa a trayectorias de 300–600 ms en turbo para una sensación frenética continua, evitando convertir el fondo en destellos de fotograma. Seis explosiones CSS de doce partículas, posiciones y tiempos aleatorios al repetir, sin temporizadores JS adicionales. CSS de fiesta aumenta saturación y define anillos cromáticos sin alterar vídeos o colores de texto. Esc y repetición permiten volver al estado anterior. Pruebas de teclado, aislamiento de campos, limpieza y movimiento reducido, más build/Jest/lint y navegador aislado.

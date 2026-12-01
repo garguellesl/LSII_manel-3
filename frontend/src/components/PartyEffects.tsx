@@ -12,8 +12,70 @@ interface Burst {
   particles: CSSProperties[];
 }
 
+const SECRET = 'tecnocampus';
+
+function fireworkStyle(): CSSProperties {
+  return {
+    left: `${5 + Math.random() * 90}%`,
+    top: `${8 + Math.random() * 80}%`,
+    '--firework-color': ['#df4384', '#386fe0', '#e6a51a', '#179b77', '#934ee3'][Math.floor(Math.random() * 5)],
+    '--firework-delay': `${-Math.random() * 7}s`,
+    '--firework-duration': `${4 + Math.random() * 4}s`,
+  } as CSSProperties;
+}
+
 export function PartyEffects() {
   const lava = useRef<HTMLDivElement>(null);
+  const [turbo, setTurbo] = useState(false);
+  const [fireworks, setFireworks] = useState(() => Array.from({ length: 6 }, fireworkStyle));
+
+  useEffect(() => {
+    let sequence = '';
+    let lastKey = 0;
+    const keydown = (event: KeyboardEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (
+        event.isComposing ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.metaKey ||
+        target?.closest(
+          'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="searchbox"], [role="combobox"]'
+        )
+      ) {
+        sequence = '';
+        return;
+      }
+      if (event.key === 'Escape') {
+        sequence = '';
+        setTurbo(false);
+        return;
+      }
+      if (event.repeat || event.key === 'Shift') return;
+      if (event.key.length !== 1 || !/^[a-z]$/i.test(event.key)) {
+        sequence = '';
+        return;
+      }
+      const now = Date.now();
+      if (now - lastKey > 2000) sequence = '';
+      lastKey = now;
+      sequence = (sequence + event.key.toLowerCase()).slice(-SECRET.length);
+      if (sequence === SECRET) {
+        setTurbo((value) => !value);
+        sequence = '';
+      }
+    };
+    document.addEventListener('keydown', keydown);
+    return () => document.removeEventListener('keydown', keydown);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (turbo) document.documentElement.dataset.partyTurbo = 'true';
+    else delete document.documentElement.dataset.partyTurbo;
+    return () => {
+      delete document.documentElement.dataset.partyTurbo;
+    };
+  }, [turbo]);
   const [bursts, setBursts] = useState<Burst[]>([]);
 
   useLayoutEffect(() => {
@@ -36,7 +98,11 @@ export function PartyEffects() {
             transform: `translate(${Math.random() * 90 - 20}vw, ${Math.random() * 90 - 20}vh) scale(${0.8 + Math.random() * 0.5})`,
           },
         ],
-        { duration: 1500 + Math.random() * 1500, easing: 'ease-in-out', fill: 'forwards' }
+        {
+          duration: turbo ? 300 + Math.random() * 300 : 1500 + Math.random() * 1500,
+          easing: 'ease-in-out',
+          fill: 'forwards',
+        }
       );
       animations.push(animation);
       animation.onfinish = () => {
@@ -63,7 +129,7 @@ export function PartyEffects() {
       stop();
       motion?.removeEventListener?.('change', updateMotion);
     };
-  }, []);
+  }, [turbo]);
 
   useEffect(() => {
     let nextId = 0;
@@ -119,6 +185,34 @@ export function PartyEffects() {
               transform: `translate(${(index % 2) * 60 - 20}vw, ${Math.floor(index / 2) * 65 - 25}vh)`,
             }}
           />
+        ))}
+      </div>
+      <div className="party-fireworks" aria-hidden="true">
+        {fireworks.map((style, index) => (
+          <div
+            key={index}
+            className="party-firework"
+            style={style}
+            onAnimationIteration={(event) => {
+              if (event.target !== event.currentTarget) return;
+              setFireworks((current) =>
+                current.map((item, i) => {
+                  if (i !== index) return item;
+                  const next = fireworkStyle();
+                  return {
+                    ...item,
+                    left: next.left,
+                    top: next.top,
+                    '--firework-color': next['--firework-color' as keyof CSSProperties],
+                  } as CSSProperties;
+                })
+              );
+            }}
+          >
+            {Array.from({ length: 12 }, (_, ray) => (
+              <span key={ray} style={{ '--ray': `${ray * 30}deg` } as CSSProperties} />
+            ))}
+          </div>
         ))}
       </div>
       <div className="party-confetti" aria-hidden="true">

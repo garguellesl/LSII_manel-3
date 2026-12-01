@@ -151,3 +151,6 @@ Implementación local sobre 0f3b081 en feat/modo-fiesta-on. El control de Appear
 
 
 Ampliación de fiesta sobre 24c644f: fondo de 1,5–3 segundos, ocho idiomas temporales (ru/eu/gl/es-x-andaluz/ca/pt/es-AR/en), elección aleatoria al entrar y ca normal al salir. `NormalLocale` conserva es/ca/en para preferencias de cuenta/registro; las actualizaciones de sesión no sustituyen el idioma de fiesta. `partyVideos.ts` configura hasta tres IDs por idioma y `usePartyVideos`/`PartyFeatured` manejan carga, cambio de idioma, 404 y reintento. Arrays aún vacíos: subida admin del MP4 gallego pendiente, excepción autorizada por usuario. Catálogos estáticos completos; revisión lingüística nativa pendiente. Evidencia y límites actualizados en 004-party-mode/tasks.md.
+
+
+Mejora visual de fiesta (2026-12-01, feature/upgrade-modo-fiesta): PartyEffects añade explosiones CSS de fondo y escucha Tecnocampus fuera de campos editables. Turbo temporal con atributo data-party-turbo, lava 300–600ms y contornos de tarjetas cromáticos. Esc/repetir/salir limpian turbo; movimiento reducido desactiva animación. Tarjetas fiesta usan superficie opaca. Alcance y evidencia en specs/004-party-mode/tasks.md.

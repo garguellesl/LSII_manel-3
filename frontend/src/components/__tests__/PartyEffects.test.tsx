@@ -84,4 +84,98 @@ describe('PartyEffects', () => {
     expect(animations.every((animation) => animation.cancel.mock.calls.length > 0)).toBe(true);
     expect(media.removeEventListener).toHaveBeenCalledWith('change', media.addEventListener.mock.calls[0][1]);
   });
+
+  const typeSecret = (target: EventTarget = document.body, value = 'Tecnocampus') => {
+    for (const key of value) fireEvent.keyDown(target as HTMLElement, { key });
+  };
+
+  it('toggles turbo with the secret and Escape, and removes it when leaving', () => {
+    const { unmount } = render(
+      <StrictMode>
+        <PartyEffects />
+      </StrictMode>
+    );
+    expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+    typeSecret();
+    expect(document.documentElement).toHaveAttribute('data-party-turbo', 'true');
+    typeSecret(document.body, 'TECNOCAMPUS');
+    expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+    typeSecret();
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+    typeSecret();
+    unmount();
+    expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+    typeSecret();
+    expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+  });
+
+  it.each(['input', 'textarea', 'select', 'contenteditable', 'textbox'])('ignores typing in %s', (kind) => {
+    const { unmount } = render(<PartyEffects />);
+    const field = document.createElement(['input', 'textarea', 'select'].includes(kind) ? kind : 'div');
+    if (kind === 'contenteditable') field.setAttribute('contenteditable', 'true');
+    if (kind === 'textbox') field.setAttribute('role', 'textbox');
+    const target = kind === 'contenteditable' ? field.appendChild(document.createElement('span')) : field;
+    document.body.append(field);
+    typeSecret(target);
+    expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+    field.remove();
+    unmount();
+  });
+
+  it('rejects stale, interrupted, composing, repeated and modified sequences', () => {
+    render(<PartyEffects />);
+    typeSecret(document.body, 'tecno');
+    act(() => jest.advanceTimersByTime(2100));
+    typeSecret(document.body, 'campus');
+    expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+    typeSecret(document.body, 'tecnoXcampus');
+    expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+    for (const extra of [
+      { ctrlKey: true },
+      { altKey: true },
+      { metaKey: true },
+      { isComposing: true },
+      { repeat: true },
+    ]) {
+      for (const key of 'tecnocampus') fireEvent.keyDown(document.body, { key, ...extra });
+      expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+    }
+    typeSecret(document.body, 'tecno');
+    fireEvent.keyDown(document.body, { key: 'Shift' });
+    typeSecret(document.body, 'Campus');
+    expect(document.documentElement).toHaveAttribute('data-party-turbo', 'true');
+  });
+
+  it('keeps ambient effects bounded and randomizes position without adding timers', () => {
+    const { unmount } = render(<PartyEffects />);
+    expect(document.querySelectorAll('.party-firework')).toHaveLength(6);
+    expect(document.querySelectorAll('.party-firework span')).toHaveLength(72);
+    const first = document.querySelector('.party-firework') as HTMLElement;
+    const original = first.style.left;
+    jest.spyOn(Math, 'random').mockReturnValue(0.99);
+    fireEvent.animationIteration(first);
+    expect(first.style.left).not.toBe(original);
+    expect(document.querySelectorAll('.party-firework')).toHaveLength(6);
+    expect(jest.getTimerCount()).toBe(0);
+    unmount();
+    expect(document.querySelector('.party-fireworks')).toBeNull();
+  });
+
+  it('accelerates lava in turbo and respects reduced motion after activation', () => {
+    const animate = jest.fn(() => ({ cancel: jest.fn(), onfinish: null }));
+    Element.prototype.animate = animate as unknown as typeof Element.prototype.animate;
+    const media = { matches: false, addEventListener: jest.fn(), removeEventListener: jest.fn() };
+    window.matchMedia = jest.fn().mockReturnValue(media);
+    render(<PartyEffects />);
+    typeSecret();
+    expect(animate).toHaveBeenCalledTimes(8);
+    const options = (animate.mock.calls as unknown as [unknown, { duration: number }][]).slice(-4);
+    expect(options.every(([, timing]) => timing.duration >= 300 && timing.duration <= 600)).toBe(true);
+    media.matches = true;
+    act(() => media.addEventListener.mock.calls[media.addEventListener.mock.calls.length - 1][1]());
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    typeSecret();
+    expect(animate).toHaveBeenCalledTimes(8);
+  });
 });
