@@ -51,34 +51,34 @@ test('RF-08 popularity sorting preserves filters, stable pages and URL history',
     const cards = page.getByRole('link', { name: /^Ver / });
     await expect(cards).toHaveCount(3);
     await expect(cards.first()).toHaveAttribute('href', `/videos/${videos[1].id}`);
-    await page.getByRole('combobox', { name: 'Sort by' }).selectOption('views');
+    await page.getByRole('combobox', { name: 'Ordenar por' }).selectOption('views');
     await expect(cards.first()).toHaveAttribute('href', `/videos/${videos[0].id}`);
     const sortedUrl = page.url();
     expect(new URL(sortedUrl).searchParams.getAll('tag')).toEqual(['sort rock', 'sort pop']);
     await page.reload();
-    await expect(page.getByRole('combobox', { name: 'Sort by' })).toHaveValue('views');
+    await expect(page.getByRole('combobox', { name: 'Ordenar por' })).toHaveValue('views');
     await expect(cards.first()).toHaveAttribute('href', `/videos/${videos[0].id}`);
     await page.goBack();
-    await expect(page.getByRole('combobox', { name: 'Sort by' })).toHaveValue('likes');
+    await expect(page.getByRole('combobox', { name: 'Ordenar por' })).toHaveValue('likes');
     await expect(cards.first()).toHaveAttribute('href', `/videos/${videos[1].id}`);
     await page.goForward();
-    await expect(page.getByRole('combobox', { name: 'Sort by' })).toHaveValue('views');
-    await page.getByRole('combobox', { name: 'Audience' }).selectOption('CHILDREN');
+    await expect(page.getByRole('combobox', { name: 'Ordenar por' })).toHaveValue('views');
+    await page.getByRole('combobox', { name: 'Público' }).selectOption('CHILDREN');
     await expect(page.getByRole('status').filter({ hasText: /\S/ })).toHaveText(
       'No hay vídeos que coincidan con los filtros seleccionados.'
     );
     expect(new URL(page.url()).searchParams.get('sort')).toBe('views');
     expect(new URL(page.url()).searchParams.get('q')).toBe(token);
-    await page.getByRole('combobox', { name: 'Audience' }).selectOption('ALL');
+    await page.getByRole('combobox', { name: 'Público' }).selectOption('ALL');
     await expect(cards).toHaveCount(3);
 
     for (const width of [320, 375, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await expect(page.getByRole('combobox', { name: 'Sort by' })).toBeVisible();
+      await expect(page.getByRole('combobox', { name: 'Ordenar por' })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     }
-    await page.getByRole('combobox', { name: 'Sort by' }).focus();
-    await expect(page.getByRole('combobox', { name: 'Sort by' })).toBeFocused();
+    await page.getByRole('combobox', { name: 'Ordenar por' }).focus();
+    await expect(page.getByRole('combobox', { name: 'Ordenar por' })).toBeFocused();
     const invalid = await api.get('/api/videos?sort=unknown');
     expect(invalid.status()).toBe(400);
     expect((await invalid.json()).error).toBeTruthy();
