@@ -1,3 +1,4 @@
+import { partyText, partyMessage } from '../i18n/locale';
 import { localizeMessage, t, useLocale, plural, formatNumber, categoryLabel } from '../i18n/locale';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -314,19 +315,19 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
         {editable && (
           <div className="video-owner-actions">
             {/* RF-2 owner editing lives in its own route; this is its entry point. */}
-            <Link to={`/videos/${value.id}/edit`}>Editar datos del vídeo</Link>
+            <Link to={`/videos/${value.id}/edit`}>{partyText('party.editVideoData', 'Editar datos del vídeo')}</Link>
             <button ref={deleteButtonRef} type="button" disabled={deleting} onClick={() => setConfirmDeleteOpen(true)}>
-              Eliminar vídeo
+              {partyText('party.deleteVideo', 'Eliminar vídeo')}
             </button>
             <ConfirmDialog
               open={confirmDeleteOpen}
-              title="¿Eliminar este vídeo?"
-              description="El archivo del almacén se conservará."
-              confirmLabel="Eliminar"
-              cancelLabel="Cancelar"
+              title={partyText('party.confirmDeleteVideo', '¿Eliminar este vídeo?')}
+              description={partyText('party.keepMediaFile', 'El archivo del almacén se conservará.')}
+              confirmLabel={partyText('party.delete', 'Eliminar')}
+              cancelLabel={partyText('party.cancel', 'Cancelar')}
               busy={deleting}
-              busyLabel="Eliminando…"
-              error={deleteError}
+              busyLabel={partyText('party.deleting', 'Eliminando…')}
+              error={partyMessage(deleteError)}
               onConfirm={handleDeleteVideo}
               onCancel={() => {
                 setConfirmDeleteOpen(false);

@@ -1,3 +1,4 @@
+import { partyText } from '../i18n/locale';
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
@@ -12,7 +13,7 @@ export function LikedVideosCatalog() {
   if (auth.status !== 'authenticated' || !auth.user) {
     return (
       <p className="catalog-loading" role="status">
-        Cargando tus vídeos con Me gusta…
+        {partyText('party.loadingLikes', 'Cargando tus vídeos con Me gusta…')}
       </p>
     );
   }
@@ -26,30 +27,38 @@ function LikedCatalog() {
   if (data === undefined) {
     return (
       <p className="catalog-loading" role="status">
-        Cargando tus vídeos con Me gusta…
+        {partyText('party.loadingLikes', 'Cargando tus vídeos con Me gusta…')}
       </p>
     );
   }
   if (data === null) {
     return (
       <div className="catalog-error">
-        <p role="alert">No se han podido cargar los vídeos que te gustan.</p>
+        <p role="alert">{partyText('party.likesError', 'No se han podido cargar los vídeos que te gustan.')}</p>
         <button type="button" className="catalog-retry" onClick={retry}>
-          Reintentar
+          {partyText('party.retry', 'Reintentar')}
         </button>
       </div>
     );
   }
   if (data.content.length === 0) {
-    return <p className="empty-search-message">Aún no has dado Me gusta a ningún vídeo.</p>;
+    return (
+      <p className="empty-search-message">
+        {partyText('party.likesEmpty', 'Aún no has dado Me gusta a ningún vídeo.')}
+      </p>
+    );
   }
 
   return (
-    <section className="catalog" aria-label="Vídeos que me gustan">
+    <section className="catalog" aria-label={partyText('party.likedVideos', 'Vídeos que me gustan')}>
       <p className="visually-hidden" role="status">
-        {`${data.totalElements} ${data.totalElements === 1 ? 'video' : 'videos'} con Me gusta`}
+        {partyText(
+          'party.likedCount',
+          `${data.totalElements} ${data.totalElements === 1 ? 'video' : 'videos'} con Me gusta`,
+          { count: data.totalElements }
+        )}
       </p>
-      <h2 className="catalog-heading">Vídeos que me gustan</h2>
+      <h2 className="catalog-heading">{partyText('party.likedVideos', 'Vídeos que me gustan')}</h2>
       <ul className="video-grid">
         {data.content.map((video) => (
           <VideoCard

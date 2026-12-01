@@ -1,3 +1,4 @@
+import { partyText, partyMessage } from '../i18n/locale';
 import { formatDate, formatNumber, localizeMessage, t, useLocale } from '../i18n/locale';
 import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
@@ -108,7 +109,9 @@ function BannerControls({ hasBanner }: { hasBanner: boolean }) {
         disabled={busy}
       />
       <button type="button" className="profile-action" disabled={busy} onClick={() => input.current?.click()}>
-        {busy ? 'Guardando fondo…' : 'Cambiar fondo'}
+        {busy
+          ? partyText('party.savingBackground', 'Guardando fondo…')
+          : partyText('party.changeBackground', 'Cambiar fondo')}
       </button>
       {hasBanner && (
         <button
@@ -117,10 +120,10 @@ function BannerControls({ hasBanner }: { hasBanner: boolean }) {
           disabled={busy}
           onClick={() => void run(() => userClient.removeBanner())}
         >
-          Quitar fondo
+          {partyText('party.removeBackground', 'Quitar fondo')}
         </button>
       )}
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{partyMessage(error)}</p>}
     </div>
   );
 }
@@ -518,7 +521,7 @@ function ProfileActivity({ userId }: { userId: number }) {
                   {formatNumber(video.viewsCount)} {t('profile.viewsMessage')} {formatNumber(video.likesCount)}{' '}
                   {t('profile.likesMessage')}{' '}
                 </span>
-                <Link to={`/videos/${video.videoId}/edit`}>Editar</Link>
+                <Link to={`/videos/${video.videoId}/edit`}>{partyText('party.edit', 'Editar')}</Link>
                 <button
                   type="button"
                   onClick={(event) => {
@@ -526,7 +529,7 @@ function ProfileActivity({ userId }: { userId: number }) {
                     setPendingDelete({ videoId: video.videoId, title: video.title });
                   }}
                 >
-                  Eliminar
+                  {partyText('party.delete', 'Eliminar')}
                 </button>
               </li>
             ))}
@@ -534,13 +537,15 @@ function ProfileActivity({ userId }: { userId: number }) {
         )}
         <ConfirmDialog
           open={pendingDelete !== null}
-          title={`¿Eliminar "${pendingDelete?.title ?? ''}"?`}
-          description="El archivo del almacén se conservará."
-          confirmLabel="Eliminar"
-          cancelLabel="Cancelar"
+          title={partyText('party.deleteTitle', `¿Eliminar "${pendingDelete?.title ?? ''}"?`, {
+            title: pendingDelete?.title ?? '',
+          })}
+          description={partyText('party.keepMediaFile', 'El archivo del almacén se conservará.')}
+          confirmLabel={partyText('party.delete', 'Eliminar')}
+          cancelLabel={partyText('party.cancel', 'Cancelar')}
           busy={deleting}
-          busyLabel="Eliminando…"
-          error={deleteError}
+          busyLabel={partyText('party.deleting', 'Eliminando…')}
+          error={partyMessage(deleteError)}
           onConfirm={confirmDelete}
           onCancel={cancelDelete}
         />
@@ -566,7 +571,12 @@ function RecentHistory({ entries }: { entries: WatchHistoryEntry[] }) {
   const { track, scrollBy } = useCarousel<HTMLUListElement>();
   return (
     <>
-      <ul ref={track} className="carousel-track carousel-track--small" tabIndex={0} aria-label="Historial reciente">
+      <ul
+        ref={track}
+        className="carousel-track carousel-track--small"
+        tabIndex={0}
+        aria-label={partyText('party.recentHistory', 'Historial reciente')}
+      >
         {entries.map((entry) => (
           <li key={entry.id}>
             <Link to={`/videos/${entry.videoId}`} className="carousel-card">
@@ -588,7 +598,10 @@ function RecentHistory({ entries }: { entries: WatchHistoryEntry[] }) {
       <CarouselNav
         onPrevious={() => scrollBy(-1)}
         onNext={() => scrollBy(1)}
-        labels={{ previous: 'Ver los anteriores vídeos vistos', next: 'Ver los siguientes vídeos vistos' }}
+        labels={{
+          previous: partyText('party.previousVideos', 'Ver los anteriores vídeos vistos'),
+          next: partyText('party.nextVideos', 'Ver los siguientes vídeos vistos'),
+        }}
       />
     </>
   );

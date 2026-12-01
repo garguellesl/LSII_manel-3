@@ -1,3 +1,4 @@
+import { partyText } from '../i18n/locale';
 import { useCallback, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
@@ -13,22 +14,26 @@ export function HomeSidebar() {
   const auth = useAuth();
 
   return (
-    <aside className="home-sidebar" aria-label="Accesos rápidos">
+    <aside className="home-sidebar" aria-label={partyText('party.quickAccess', 'Accesos rápidos')}>
       {auth.status === 'authenticated' && auth.user && (
         <>
           <SubscriptionsRail />
-          <nav className="rail-group" aria-label="Tu cuenta">
-            <RailLink to="/profile#profile-stats" label="Tu canal" icon={<ChannelIcon />} />
-            <RailLink to="/history" label="Historial" icon={<HistoryIcon />} />
-            <RailLink to="/liked" label="Vídeos que me gustan" icon={<LikeIcon />} />
-            <RailLink to="/upload" label="Subir vídeo" icon={<UploadIcon />} />
+          <nav className="rail-group" aria-label={partyText('party.yourAccount', 'Tu cuenta')}>
+            <RailLink
+              to="/profile#profile-stats"
+              label={partyText('party.yourChannel', 'Tu canal')}
+              icon={<ChannelIcon />}
+            />
+            <RailLink to="/history" label={partyText('party.history', 'Historial')} icon={<HistoryIcon />} />
+            <RailLink to="/liked" label={partyText('party.likedVideos', 'Vídeos que me gustan')} icon={<LikeIcon />} />
+            <RailLink to="/upload" label={partyText('party.uploadVideo', 'Subir vídeo')} icon={<UploadIcon />} />
           </nav>
         </>
       )}
       {auth.status === 'anonymous' && <ExploreRail />}
       {auth.status === 'loading' && (
         <span className="visually-hidden" role="status">
-          Cargando tu cuenta
+          {partyText('party.loadingAccount', 'Cargando tu cuenta')}
         </span>
       )}
     </aside>
@@ -42,7 +47,7 @@ function SubscriptionsRail() {
   if (result.status === 'loading') {
     return (
       <span className="visually-hidden" role="status">
-        Cargando suscripciones
+        {partyText('party.loadingSubscriptions', 'Cargando suscripciones')}
       </span>
     );
   }
@@ -51,8 +56,8 @@ function SubscriptionsRail() {
       <button
         type="button"
         className="rail-icon"
-        aria-label="Reintentar suscripciones"
-        title="Reintentar"
+        aria-label={partyText('party.retrySubscriptions', 'Reintentar suscripciones')}
+        title={partyText('party.retry', 'Reintentar')}
         onClick={result.retry}
       >
         <RefreshIcon />
@@ -64,12 +69,16 @@ function SubscriptionsRail() {
 
   const shown = result.data.content.slice(0, AVATAR_LIMIT);
   return (
-    <nav className="rail-group" aria-label="Suscripciones">
+    <nav className="rail-group" aria-label={partyText('party.subscriptions', 'Suscripciones')}>
       {shown.map((creator) => (
         <CreatorAvatar key={creator.id} creator={creator} />
       ))}
       {result.data.content.length > AVATAR_LIMIT || result.data.hasNext ? (
-        <RailLink to="/subscriptions" label="Todas las suscripciones" icon={<MoreIcon />} />
+        <RailLink
+          to="/subscriptions"
+          label={partyText('party.allSubscriptions', 'Todas las suscripciones')}
+          icon={<MoreIcon />}
+        />
       ) : null}
     </nav>
   );
@@ -81,7 +90,7 @@ function ExploreRail() {
 
   if (result.status !== 'success' || result.data.content.length === 0) return null;
   return (
-    <nav className="rail-group" aria-label="Explorar creadores">
+    <nav className="rail-group" aria-label={partyText('party.exploreCreators', 'Explorar creadores')}>
       {result.data.content.map((creator) => (
         <CreatorAvatar key={creator.id} creator={creator} />
       ))}

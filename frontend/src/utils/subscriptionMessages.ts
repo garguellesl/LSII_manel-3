@@ -25,7 +25,10 @@ const keys = [
 ] as const;
 
 export function subscriptionMessages(languages: readonly string[] = [getLocale()]) {
-  const locale = languages.map((language) => language.toLowerCase().split('-')[0]).find(isLocale) ?? 'es';
+  const locale =
+    languages
+      .map((language) => (isLocale(language) ? language : language.toLowerCase().split('-')[0]))
+      .find(isLocale) ?? 'es';
   return Object.fromEntries(keys.map((key) => [key, translate(`library.subscription.${key}`, locale)])) as Record<
     (typeof keys)[number],
     string

@@ -1,3 +1,4 @@
+import { partyText } from '../i18n/locale';
 import { useEffect, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
@@ -17,7 +18,7 @@ export function HistoryPage() {
   if (auth.status !== 'authenticated' || !auth.user) {
     return (
       <p className="catalog-loading" role="status">
-        Cargando tu historial…
+        {partyText('party.loadingHistory', 'Cargando tu historial…')}
       </p>
     );
   }
@@ -47,16 +48,16 @@ function HistoryCatalog() {
   if (data === undefined) {
     return (
       <p className="catalog-loading" role="status">
-        Cargando tu historial…
+        {partyText('party.loadingHistory', 'Cargando tu historial…')}
       </p>
     );
   }
   if (data === null) {
     return (
       <div className="catalog-error">
-        <p role="alert">No se pudo cargar tu historial.</p>
+        <p role="alert">{partyText('party.historyError', 'No se pudo cargar tu historial.')}</p>
         <button type="button" className="catalog-retry" onClick={retry}>
-          Reintentar
+          {partyText('party.retry', 'Reintentar')}
         </button>
       </div>
     );
@@ -84,16 +85,20 @@ function HistoryCatalog() {
   };
 
   if (data.content.length === 0) {
-    return <p className="empty-search-message">Todavía no has visto ningún vídeo.</p>;
+    return <p className="empty-search-message">{partyText('party.historyEmpty', 'Todavía no has visto ningún vídeo.')}</p>;
   }
 
   return (
-    <section className="catalog" aria-label="Historial de vídeos">
+    <section className="catalog" aria-label={partyText('party.videoHistory', 'Historial de vídeos')}>
       <p className="visually-hidden" role="status">
-        {`${data.totalElements} ${data.totalElements === 1 ? 'video' : 'videos'} en tu historial`}
+        {partyText(
+          'party.historyCount',
+          `${data.totalElements} ${data.totalElements === 1 ? 'video' : 'videos'} en tu historial`,
+          { count: data.totalElements }
+        )}
       </p>
       <h2 className="catalog-heading" ref={heading} tabIndex={-1}>
-        Historial
+        {partyText('party.history', 'Historial')}
       </h2>
       <ul className="video-grid">
         {data.content.map((entry) => (
