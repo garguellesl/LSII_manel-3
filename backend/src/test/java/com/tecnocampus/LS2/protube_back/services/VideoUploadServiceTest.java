@@ -31,7 +31,7 @@ class VideoUploadServiceTest {
     @Mock PlatformTransactionManager transactions;
     VideoUploadService service;
     UUID id = UUID.randomUUID();
-    UploadVideoRequest request = new UploadVideoRequest(" Title ", " desc ", "Music", List.of());
+    UploadVideoRequest request = new UploadVideoRequest(" Title ", " desc ", "Music", List.of(), "NOT_CHILDREN");
     VideoDetail detail = new VideoDetail(1L, "Title", "owner", "desc", 2, null, "/media/video", List.of(), 0, 0, 0, 0, "Music", "UPLOAD");
 
     @BeforeEach void setup() {
@@ -62,10 +62,21 @@ class VideoUploadServiceTest {
         assertEquals("Title", entity.getValue().getTitle());
         assertEquals("desc", entity.getValue().getDescription());
         assertEquals("UPLOAD", entity.getValue().getSource());
+        assertEquals("NOT_CHILDREN", entity.getValue().getAudience());
         var ordered = inOrder(storage, transactions);
         ordered.verify(storage).publish(id);
         ordered.verify(transactions).commit(any());
         ordered.verify(storage).finish(id);
+    }
+
+    @Test void requiresCreatorAudienceBeforeStaging() {
+        for (String audience : new String[] {null, "", "UNCLASSIFIED", "ALL", "children"}) {
+            var exception = assertThrows(UploadException.class, () -> service.upload(
+                    new UploadVideoRequest("Title", "", "Music", List.of(), audience),
+                    UploadFixtures.video(), null, 3L));
+            assertEquals(400, exception.getStatus());
+        }
+        verifyNoInteractions(storage, videos);
     }
 
     @Test void validatesThumbnailAndNormalizesExistingTags() throws Exception {
@@ -74,18 +85,18 @@ class VideoUploadServiceTest {
         when(storage.write(id, thumbnail, true)).thenReturn(Path.of("thumb"));
         when(validator.imageExtension(any())).thenReturn("png");
         when(tags.findByNameIgnoreCase("rock")).thenReturn(Optional.of(new com.tecnocampus.LS2.protube_back.entities.Tag("rock")));
-        service.upload(new UploadVideoRequest("Title", null, "Music", List.of(" Rock ", "rock")), UploadFixtures.video(), thumbnail, 3L);
+        service.upload(new UploadVideoRequest("Title", null, "Music", List.of(" Rock ", "rock"), "NOT_CHILDREN"), UploadFixtures.video(), thumbnail, 3L);
         verify(storage).nameThumbnail(id, "png");
         verify(storage).thumbnailPath(id, "png");
     }
 
     @Test void rejectsInvalidTitleCategoryTagsOwnerAndUnknownTagsBeforeStaging() throws Exception {
-        assertThrows(UploadException.class, () -> service.upload(new UploadVideoRequest(" ", "", "Music", List.of()), UploadFixtures.video(), null, 3L));
-        assertThrows(UploadException.class, () -> service.upload(new UploadVideoRequest("Title", "", "Unknown", List.of()), UploadFixtures.video(), null, 3L));
-        assertThrows(InvalidTagsException.class, () -> service.upload(new UploadVideoRequest("Title", "", "Music", List.of("")), UploadFixtures.video(), null, 3L));
+        assertThrows(UploadException.class, () -> service.upload(new UploadVideoRequest(" ", "", "Music", List.of(), "NOT_CHILDREN"), UploadFixtures.video(), null, 3L));
+        assertThrows(UploadException.class, () -> service.upload(new UploadVideoRequest("Title", "", "Unknown", List.of(), "NOT_CHILDREN"), UploadFixtures.video(), null, 3L));
+        assertThrows(InvalidTagsException.class, () -> service.upload(new UploadVideoRequest("Title", "", "Music", List.of(""), "NOT_CHILDREN"), UploadFixtures.video(), null, 3L));
         assertThrows(ResourceNotFoundException.class, () -> service.upload(request, UploadFixtures.video(), null, 3L));
         when(users.existsById(3L)).thenReturn(true);
-        assertThrows(InvalidTagsException.class, () -> service.upload(new UploadVideoRequest("Title", "", "Music", List.of("unknown")), UploadFixtures.video(), null, 3L));
+        assertThrows(InvalidTagsException.class, () -> service.upload(new UploadVideoRequest("Title", "", "Music", List.of("unknown"), "NOT_CHILDREN"), UploadFixtures.video(), null, 3L));
         verifyNoInteractions(storage, videos);
     }
 

@@ -143,11 +143,17 @@ public class VideoService {
     public VideoDetail updateVideo(Long id, UpdateVideoRequest request, Long actorId) {
         Video video = findDetailedVideo(id);
         requireSameUser(video.getOwner().getId(), actorId);
+        if (request.audience() != null && !Video.CREATOR_AUDIENCES.contains(request.audience())) {
+            throw new IllegalArgumentException("Invalid audience");
+        }
         video.updateMetadata(
                 blankToNull(request.title()),
                 request.description() == null ? null : request.description().trim(),
                 request.tags() == null ? null : resolveTags(request.tags())
         );
+        if (request.audience() != null) {
+            video.setAudience(request.audience());
+        }
         return toDetail(video);
     }
 
@@ -315,7 +321,8 @@ public class VideoService {
                 video.getCategory(),
                 video.getSource(),
                 PublicAuthor.of(video.getOwner().getId(), video.getOwner().getPublicName(),
-                        video.getOwner().getAvatarPath())
+                        video.getOwner().getAvatarPath()),
+                video.getAudience()
         );
     }
 

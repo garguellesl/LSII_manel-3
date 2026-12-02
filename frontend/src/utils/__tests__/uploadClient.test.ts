@@ -3,7 +3,7 @@ import { uploadClient, validateUpload, VIDEO_LIMIT, THUMBNAIL_LIMIT } from '../u
 
 jest.mock('axios');
 const http = axios as jest.Mocked<typeof axios>;
-const metadata = { title: 'Title', description: '', category: 'Music', tags: [] };
+const metadata = { title: 'Title', description: '', category: 'Music', audience: 'NOT_CHILDREN', tags: [] };
 const video = new File(['data'], 'video.mp4', { type: 'video/mp4' });
 
 describe('uploadClient', () => {
@@ -62,6 +62,8 @@ describe('uploadClient', () => {
     expect(validateUpload(metadata, video, sized(image, THUMBNAIL_LIMIT + 1))).toMatch('5 MiB');
     expect(validateUpload({ ...metadata, title: ' ' }, video)).toMatch('título');
     expect(validateUpload({ ...metadata, category: '' }, video)).toMatch('categoría');
+    expect(validateUpload({ ...metadata, audience: '' }, video)).toMatch('público');
+    expect(validateUpload({ ...metadata, audience: 'UNCLASSIFIED' }, video)).toMatch('público');
     expect(validateUpload(metadata)).toMatch('vacío');
     expect(validateUpload(metadata, new File(['x'], 'x.avi', { type: 'video/avi' }))).toMatch('MP4');
     expect(validateUpload(metadata, video, new File(['x'], 'x.gif', { type: 'image/gif' }))).toMatch('JPG o PNG');

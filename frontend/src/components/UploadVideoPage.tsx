@@ -57,6 +57,7 @@ function UploadForm({ checkingSession }: { checkingSession: boolean }) {
       title: String(form.get('title') || '').trim(),
       description: String(form.get('description') || ''),
       category: String(form.get('category') || ''),
+      audience: String(form.get('audience') || ''),
       tags: selectedTags,
     };
     const invalid = validateUpload(metadata, video, thumbnail);
@@ -149,6 +150,23 @@ function UploadForm({ checkingSession }: { checkingSession: boolean }) {
                   {categoryLabel(category)}
                 </option>
               ))}
+            </select>
+          </div>
+          <div className="auth-field">
+            <label htmlFor="upload-audience">{t('upload.audience')}</label>
+            <select
+              id="upload-audience"
+              name="audience"
+              required
+              defaultValue=""
+              aria-invalid={Boolean(fields.audience)}
+            >
+              <option value="" disabled>
+                {' '}
+                {t('upload.selectAnAudience')}{' '}
+              </option>
+              <option value="CHILDREN">{t('upload.audienceChildren')}</option>
+              <option value="NOT_CHILDREN">{t('upload.audienceNotChildren')}</option>
             </select>
           </div>
           <fieldset className="upload-tags">

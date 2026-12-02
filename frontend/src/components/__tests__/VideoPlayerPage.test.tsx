@@ -98,6 +98,29 @@ const renderPlayer = (path = '/videos/7', auth: AuthValue = buildAuth()) =>
 const httpError = (status: number) =>
   Object.assign(new Error(`Request failed with status code ${status}`), { response: { status } });
 
+it('shows the creator audience label only for classified videos', async () => {
+  mockedAxios.get.mockImplementation((url: string) =>
+    Promise.resolve({
+      data: url.endsWith('/reaction') ? { liked: false, disliked: false } : { ...videoDetail, audience: 'CHILDREN' },
+    })
+  );
+  const { unmount } = renderPlayer('/videos/7');
+  expect(await screen.findByText('Hecho para niños')).toBeInTheDocument();
+  unmount();
+
+  mockedAxios.get.mockImplementation((url: string) =>
+    Promise.resolve({
+      data: url.endsWith('/reaction')
+        ? { liked: false, disliked: false }
+        : { ...videoDetail, audience: 'UNCLASSIFIED' },
+    })
+  );
+  renderPlayer('/videos/7');
+  await screen.findByRole('heading', { name: 'Uptown Funk' });
+  expect(screen.queryByText('Hecho para niños')).not.toBeInTheDocument();
+  expect(screen.queryByText('No hecho para niños')).not.toBeInTheDocument();
+});
+
 it('keeps the player video in the page by disabling browser picture-in-picture', async () => {
   mockedAxios.get.mockImplementation((url: string) =>
     Promise.resolve({ data: url.endsWith('/reaction') ? { liked: false, disliked: false } : videoDetail })

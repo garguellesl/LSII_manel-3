@@ -17,13 +17,14 @@ public record VideoDetail(
         long dislikesCount,
         String category,
         String source,
-        PublicAuthor author
+        PublicAuthor author,
+        String audience
 ) {
     public VideoDetail(Long id, String title, String user, String description, double duration,
                        String thumbnailUrl, String videoUrl, List<String> tags,
                        long likesCount, long commentsCount, long viewsCount) {
         this(id, title, user, description, duration, thumbnailUrl, videoUrl, tags,
-                likesCount, commentsCount, viewsCount, 0, null, "LEGACY");
+                likesCount, commentsCount, viewsCount, 0, null, "LEGACY", null, "UNCLASSIFIED");
     }
 
     public VideoDetail(Long id, String title, String user, String description, double duration,
@@ -31,6 +32,14 @@ public record VideoDetail(
                        long likesCount, long commentsCount, long viewsCount, long dislikesCount,
                        String category, String source) {
         this(id, title, user, description, duration, thumbnailUrl, videoUrl, tags,
-                likesCount, commentsCount, viewsCount, dislikesCount, category, source, null);
+                likesCount, commentsCount, viewsCount, dislikesCount, category, source, null, "UNCLASSIFIED");
+    }
+
+    public VideoDetail(Long id, String title, String user, String description, double duration,
+                       String thumbnailUrl, String videoUrl, List<String> tags,
+                       long likesCount, long commentsCount, long viewsCount, long dislikesCount,
+                       String category, String source, PublicAuthor author) {
+        this(id, title, user, description, duration, thumbnailUrl, videoUrl, tags,
+                likesCount, commentsCount, viewsCount, dislikesCount, category, source, author, "UNCLASSIFIED");
     }
 }

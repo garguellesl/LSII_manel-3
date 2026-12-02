@@ -240,6 +240,36 @@ class VideoServiceTest extends PostgreSqlIntegrationTest {
     }
 
     @Test
+    void ownerCanChangeAudienceAndNullKeepsIt() {
+        Long userId = registerUser("audience-owner@example.com", "audience-owner").id();
+        Long videoId = createVideo(userId, "audience-owner.mp4").id();
+        assertEquals("UNCLASSIFIED", videoService.getVideo(videoId).orElseThrow().audience());
+
+        var children = videoService.updateVideo(videoId, new UpdateVideoRequest(null, null, null, "CHILDREN"), userId);
+        assertEquals("CHILDREN", children.audience());
+        assertEquals("CHILDREN", videoService.getVideo(videoId).orElseThrow().audience());
+
+        var unchanged = videoService.updateVideo(videoId, new UpdateVideoRequest("Renamed", null, null), userId);
+        assertEquals("CHILDREN", unchanged.audience());
+    }
+
+    @Test
+    void rejectsInvalidAudienceAndNonOwnerChanges() {
+        Long ownerId = registerUser("audience-a@example.com", "audience-a").id();
+        Long otherId = registerUser("audience-b@example.com", "audience-b").id();
+        Long videoId = createVideo(ownerId, "audience-guard.mp4").id();
+
+        assertThrows(IllegalArgumentException.class, () -> videoService.updateVideo(
+                videoId, new UpdateVideoRequest(null, null, null, "UNCLASSIFIED"), ownerId));
+        assertThrows(IllegalArgumentException.class, () -> videoService.updateVideo(
+                videoId, new UpdateVideoRequest(null, null, null, "ALL"), ownerId));
+        assertEquals("UNCLASSIFIED", videoService.getVideo(videoId).orElseThrow().audience());
+        assertThrows(RuntimeException.class, () -> videoService.updateVideo(
+                videoId, new UpdateVideoRequest(null, null, null, "CHILDREN"), otherId));
+        assertEquals("UNCLASSIFIED", videoService.getVideo(videoId).orElseThrow().audience());
+    }
+
+    @Test
     void createsVideoWithoutTagsWhenTagsFieldIsAbsentOrNull() {
         Long userId = registerUser("tags-absent@example.com", "tags-absent").id();
 

@@ -62,6 +62,7 @@ const fill = async () => {
   await screen.findByRole('option', { name: 'Música' });
   fireEvent.change(screen.getByLabelText('Título'), { target: { value: ' Title ' } });
   fireEvent.change(screen.getByLabelText('Categoría'), { target: { value: 'Music' } });
+  fireEvent.change(screen.getByLabelText('Público'), { target: { value: 'NOT_CHILDREN' } });
   fireEvent.change(screen.getByLabelText('Archivo de vídeo'), { target: { files: [video] } });
 };
 
@@ -125,7 +126,7 @@ describe('UploadVideoPage', () => {
     fireEvent.submit(screen.getByRole('form', { name: 'Subir vídeo' }));
     await screen.findByRole('alert');
     expect(client.upload).toHaveBeenCalledWith(
-      { title: 'Title', description: 'My description', category: 'Music', tags: ['rock'] },
+      { title: 'Title', description: 'My description', category: 'Music', audience: 'NOT_CHILDREN', tags: ['rock'] },
       video,
       image,
       expect.any(Function)
@@ -212,7 +213,7 @@ describe('UploadVideoPage', () => {
     );
     expect(screen.getByRole('link', { name: 'Ver vídeo: Title' })).toHaveAttribute('href', '/videos/7');
     expect(client.upload).toHaveBeenCalledWith(
-      { title: 'Title', description: '', category: 'Music', tags: [] },
+      { title: 'Title', description: '', category: 'Music', audience: 'NOT_CHILDREN', tags: [] },
       video,
       undefined,
       expect.any(Function)

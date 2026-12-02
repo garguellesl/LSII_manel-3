@@ -7,11 +7,19 @@ import type { VideoDetail } from '../useVideo';
 
 export const VIDEO_LIMIT = 100 * 1024 * 1024;
 export const THUMBNAIL_LIMIT = 5 * 1024 * 1024;
-export type UploadMetadata = { title: string; description: string; category: string; tags: string[] };
+export const CREATOR_AUDIENCES = ['CHILDREN', 'NOT_CHILDREN'] as const;
+export type UploadMetadata = {
+  title: string;
+  description: string;
+  category: string;
+  audience: string;
+  tags: string[];
+};
 
 export function validateUpload(metadata: UploadMetadata, video?: File, thumbnail?: File): string | null {
   if (!metadata.title.trim() || metadata.title.trim().length > 255) return t('upload.enterATitleOfUpTo255Characters');
   if (!metadata.category) return t('upload.selectACategoryMessage');
+  if (!(CREATOR_AUDIENCES as readonly string[]).includes(metadata.audience)) return t('upload.selectAnAudience');
   if (metadata.tags.length > 40) return t('upload.selectUpTo40Tags');
   if (!video || video.size === 0) return t('upload.selectANonemptyMp4Video');
   if (video.size > VIDEO_LIMIT) return t('upload.theVideoExceedsThe100MibLimit');

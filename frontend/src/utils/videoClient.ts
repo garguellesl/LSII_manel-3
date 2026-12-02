@@ -55,7 +55,7 @@ export const videoClient = {
   },
   async updateMetadata(
     videoId: number,
-    input: { title: string; description: string; tags: string[] }
+    input: { title: string; description: string; tags: string[]; audience?: string }
   ): Promise<VideoDetail> {
     try {
       return await mutate<VideoDetail>(`/videos/${videoId}`, input, 'patch');

@@ -53,6 +53,9 @@ public class VideoUploadService implements ApplicationRunner {
             throw new UploadException(400, "Title is required (maximum 255 characters)");
         }
         if (!CATEGORIES.contains(metadata.category())) throw new UploadException(400, "Select a valid category");
+        if (metadata.audience() == null || !Video.CREATOR_AUDIENCES.contains(metadata.audience())) {
+            throw new UploadException(400, "Select an audience");
+        }
         TagNormalizer.Result normalized = TagNormalizer.normalizeAndValidate(metadata.tags() == null ? List.of() : metadata.tags());
         if (!normalized.isValid()) throw new InvalidTagsException(normalized.fieldErrors());
         validator.validateUpload(video, false);
@@ -83,6 +86,7 @@ public class VideoUploadService implements ApplicationRunner {
                 Video entity = new Video(metadata.title().trim(), metadata.description() == null ? "" : metadata.description().trim(),
                         mediaPath, thumbnailPath, duration, owner, selectedTags);
                 entity.markUploaded(metadata.category());
+                entity.setAudience(metadata.audience());
                 Video saved = videos.saveAndFlush(entity);
                 return videoService.getVideo(saved.getId()).orElseThrow(() -> new ResourceNotFoundException("Video not found"));
             });
