@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { WatchLaterCatalog } from '../WatchLaterCatalog';
+import { QueueProvider } from '../QueueProvider';
 import { useAuth } from '../../auth/AuthContext';
 import { watchLaterClient } from '../../utils/watchLaterClient';
 
@@ -107,5 +108,52 @@ describe('WatchLaterCatalog', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No se ha podido quitar el vídeo. Inténtalo de nuevo.');
     expect(screen.getByRole('button', { name: 'Quitar "Falla" de ver más tarde' })).toBeInTheDocument();
+  });
+
+  describe('playback queue', () => {
+    beforeEach(() => {
+      window.sessionStorage.clear();
+      mockedAuth.mockReturnValue({ status: 'authenticated', user: { id: 7 } });
+      list.mockResolvedValue(
+        page([
+          { videoId: 30, videoTitle: 'Primero', thumbnailUrl: null },
+          { videoId: 20, videoTitle: 'Segundo', thumbnailUrl: null },
+        ])
+      );
+    });
+
+    function renderWithQueue() {
+      return render(
+        <MemoryRouter>
+          <QueueProvider>
+            <WatchLaterCatalog />
+          </QueueProvider>
+        </MemoryRouter>
+      );
+    }
+
+    const queuedTitles = () => {
+      const queue = screen.getByRole('region', { name: 'Cola de reproducción' });
+      return within(queue)
+        .queryAllByRole('link')
+        .map((link) => link.textContent);
+    };
+
+    it('adds one saved video to the queue without removing it from Watch Later', async () => {
+      renderWithQueue();
+      fireEvent.click(await screen.findByRole('button', { name: 'Añadir a la cola: Segundo' }));
+
+      expect(queuedTitles()).toEqual(['Segundo']);
+      expect(remove).not.toHaveBeenCalled();
+      expect(screen.getByRole('button', { name: 'Quitar "Segundo" de ver más tarde' })).toBeInTheDocument();
+    });
+
+    it('adds the whole current page to the queue once, in list order', async () => {
+      renderWithQueue();
+      fireEvent.click(await screen.findByRole('button', { name: 'Añadir esta página a la cola' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Añadir esta página a la cola' }));
+
+      expect(queuedTitles()).toEqual(['Primero', 'Segundo']);
+    });
   });
 });

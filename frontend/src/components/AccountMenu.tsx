@@ -63,6 +63,9 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
                 <Link to="/profile" onClick={close}>
                   {t('catalogue.myProfile')}
                 </Link>
+                <Link to="/watch-later" onClick={close}>
+                  {t('catalogue.watchLater')}
+                </Link>
                 <Link to="/subscriptions" onClick={close}>
                   {subscriptionMessages().subscriptions}
                 </Link>
