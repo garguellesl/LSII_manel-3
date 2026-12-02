@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import App from '../../App';
 import { AuthError, authClient } from '../../utils/authClient';
 import { userClient } from '../../utils/userClient';
+import { googleAuthClient } from '../../utils/googleAuthClient';
 
 jest.mock('../../utils/authClient', () => ({
   ...jest.requireActual('../../utils/authClient'),
@@ -58,6 +59,23 @@ describe('Authentication navigation and pages', () => {
     users.analytics.mockResolvedValue([]);
     users.watchHistory.mockResolvedValue([]);
     users.likedVideos.mockResolvedValue({ content: [], page: 0, size: 24, hasNext: false, totalElements: 0 });
+  });
+
+  it('keeps password login available alongside Google', async () => {
+    const availability = jest.spyOn(googleAuthClient, 'available').mockResolvedValue(true);
+    try {
+      renderPage('/login');
+      expect(await screen.findByRole('link', { name: 'Continuar con Google' })).toHaveAttribute(
+        'href',
+        '/oauth2/authorization/google'
+      );
+      fillLogin();
+      fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
+      await waitFor(() => expect(screen.queryByLabelText('Contraseña')).not.toBeInTheDocument());
+      expect(client.login).toHaveBeenCalledWith({ email: user.email, password: 'password123' });
+    } finally {
+      availability.mockRestore();
+    }
   });
 
   it('returns to upload after login or registration', async () => {
@@ -188,7 +206,7 @@ describe('Authentication navigation and pages', () => {
     client.currentUser.mockResolvedValue(user);
     fillLogin();
     fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
-    expect(await screen.findByRole('heading', { name: 'Mi perfil' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Mi perfil' })).toBeInTheDocument());
   });
 
   it('hides the profile when the session expires and is rechecked on focus', async () => {

@@ -48,6 +48,8 @@ python3 main.py --store=/absolute/path/to/videos --id=10 --videos=../../resource
 | `ENV_PROTUBE_STORE_DIR`            | always                  | Absolute path of the video store folder. **End it with a path separator** (`/` or `\`) — it is used as a `file:` prefix to serve `/media/**`. |
 | `ENV_PROTUBE_GOOGLE_CLIENT_ID`     | Google OAuth login      | Google OAuth client id                                                                           |
 | `ENV_PROTUBE_GOOGLE_CLIENT_SECRET` | Google OAuth login      | Google OAuth client secret                                                                       |
+| `ENV_PROTUBE_GOOGLE_ENABLED` | optional, dev/prod | Defaults to false; true enables Google OIDC and requires both Google credentials. |
+| `ENV_PROTUBE_GOOGLE_REDIRECT_URI` | optional, Google login | Registered callback URI; empty uses the request origin plus `/login/oauth2/code/google`. See [Google setup](docs/GOOGLE_LOGIN.md). |
 | `ENV_PROTUBE_DB_HOST`              | `dev` and `prod`        | PostgreSQL hostname reachable from the backend; `localhost` when using Compose and running Java on the host |
 | `ENV_PROTUBE_DB_PORT`              | optional               | PostgreSQL host port; defaults to 5432. Compose publishes the same port |
 | `ENV_PROTUBE_DB_USER`              | `dev` and `prod`        | PostgreSQL application user |

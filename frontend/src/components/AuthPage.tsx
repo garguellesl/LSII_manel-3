@@ -5,6 +5,7 @@ import type { FormEvent } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { AuthError } from '../utils/authClient';
+import { GoogleSignIn } from './GoogleSignIn';
 
 const PLACEHOLDERS: Record<string, string> = {
   firstName: 'Ana',
@@ -134,6 +135,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         <p className="auth-subtitle">
           {registering ? t('account.saveYourProfileAndJoinInOnProtube') : t('account.signInToAccessYourProfile')}
         </p>
+        <GoogleSignIn disabled={pending || auth.status === 'loading'} />
         <form onSubmit={(event) => void submit(event)} aria-busy={pending}>
           {field('email', t('account.email'), 'email', 'email')}
           {registering && field('accountName', t('account.username'), 'username')}

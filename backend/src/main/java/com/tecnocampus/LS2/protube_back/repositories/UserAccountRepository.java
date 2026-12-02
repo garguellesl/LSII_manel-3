@@ -16,6 +16,8 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
 
     Optional<UserAccount> findByEmailIgnoreCase(String email);
 
+    Optional<UserAccount> findByGoogleSubject(String subject);
+
     Optional<UserAccount> findByAccountNameIgnoreCase(String accountName);
 
     // Public creators are accounts that own at least one video, in a stable order for paging.

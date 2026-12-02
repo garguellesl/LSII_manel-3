@@ -1,5 +1,13 @@
 // Static UI translations. User-authored content is never translated.
 export const es = {
+  'account.continueWithGoogle': 'Continuar con Google',
+  'account.googleExistingAccount':
+    'Ya existe una cuenta con ese correo. Usa su método de acceso original; no se ha vinculado con Google.',
+  'account.googleInvalidIdentity': 'No se ha podido validar tu cuenta de Google. Prueba con otra cuenta.',
+  'account.googleFailed': 'No se ha completado el acceso con Google. Puedes intentarlo de nuevo.',
+  'account.googleLoading': 'Comprobando acceso con Google…',
+  'account.googleUnavailable': 'No se ha podido consultar el acceso con Google. Puedes entrar con email y contraseña.',
+  'account.googleRetry': 'Reintentar Google',
   'party.savingBackground': 'Guardando fondo…',
   'party.changeBackground': 'Cambiar fondo',
   'party.backgroundError': 'No se ha podido actualizar el fondo.',
@@ -481,6 +489,14 @@ export const es = {
 };
 export type TranslationKey = keyof typeof es;
 export const ca: Record<TranslationKey, string> = {
+  'account.continueWithGoogle': 'Continua amb Google',
+  'account.googleExistingAccount':
+    'Ja existeix un compte amb aquest correu. Fes servir el seu mètode d’accés original; no s’ha vinculat amb Google.',
+  'account.googleInvalidIdentity': 'No s’ha pogut validar el teu compte de Google. Prova amb un altre compte.',
+  'account.googleFailed': 'No s’ha completat l’accés amb Google. Pots tornar-ho a provar.',
+  'account.googleLoading': 'Comprovant l’accés amb Google…',
+  'account.googleUnavailable': 'No s’ha pogut consultar l’accés amb Google. Pots entrar amb correu i contrasenya.',
+  'account.googleRetry': 'Torna a provar Google',
   'party.savingBackground': 'Desant el fons…',
   'party.changeBackground': 'Canvia el fons',
   'party.backgroundError': 'No s’ha pogut actualitzar el fons.',
@@ -961,6 +977,14 @@ export const ca: Record<TranslationKey, string> = {
   'party.editVideoData': 'Editar dades del vídeo',
 };
 export const en: Record<TranslationKey, string> = {
+  'account.continueWithGoogle': 'Continue with Google',
+  'account.googleExistingAccount':
+    'An account already uses this email. Use its original sign-in method; it has not been linked to Google.',
+  'account.googleInvalidIdentity': 'Your Google account could not be verified. Try another account.',
+  'account.googleFailed': 'Google sign-in was not completed. You can try again.',
+  'account.googleLoading': 'Checking Google sign-in…',
+  'account.googleUnavailable': 'Google sign-in availability could not be checked. You can use email and password.',
+  'account.googleRetry': 'Retry Google',
   'party.savingBackground': 'Saving background…',
   'party.changeBackground': 'Change background',
   'party.backgroundError': 'Could not update the background.',

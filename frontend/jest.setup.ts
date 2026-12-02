@@ -14,3 +14,11 @@ jest.mock('./src/utils/Env', () => ({
 }));
 
 fetchMock.enableMocks();
+
+// App tests keep the optional provider unavailable unless the test enables it explicitly.
+jest.mock('./src/utils/googleAuthClient', () => ({
+  googleAuthClient: {
+    available: async () => false,
+    startUrl: () => '/oauth2/authorization/google',
+  },
+}));

@@ -166,6 +166,9 @@ Video player example
 
 
 Authentication example
+
+Optional Google sign-in for new accounts is implemented alongside password login. It is disabled until configured; existing accounts are never linked automatically. See [Google setup and verification](docs/GOOGLE_LOGIN.md).
+
 <img src="resources/user-loggin.png"  width="600" />
 <img src="resources/user-menu.png"  width="400" />
 
