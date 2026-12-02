@@ -5,10 +5,12 @@ import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.web.authentication.session.ChangeSessionIdAuthenticationStrategy;
 import org.springframework.security.web.authentication.session.CompositeSessionAuthenticationStrategy;
 import org.springframework.security.web.authentication.session.SessionAuthenticationStrategy;
@@ -49,7 +51,10 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityContextRepository contexts,
-                                            CsrfTokenRepository csrfTokens, ObjectMapper mapper) throws Exception {
+                                            CsrfTokenRepository csrfTokens, ObjectMapper mapper,
+                                            ObjectProvider<ClientRegistrationRepository> google,
+                                            ObjectProvider<GoogleOidcUserService> googleUsers,
+                                            ObjectProvider<GoogleLoginHandlers> googleHandlers) throws Exception {
         http.cors(cors -> {})
                 .csrf(csrf -> csrf.csrfTokenRepository(csrfTokens))
                 .securityContext(context -> context.securityContextRepository(contexts).requireExplicitSave(true))
@@ -58,7 +63,7 @@ public class SecurityConfig {
                 .httpBasic(basic -> basic.disable())
                 .authorizeHttpRequests(authorize -> authorize
                         .dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/auth/csrf", "/api/categories", "/api/videos", "/api/videos/*",
+                        .requestMatchers(HttpMethod.GET, "/api/auth/csrf", "/api/auth/providers", "/api/categories", "/api/videos", "/api/videos/*",
                                 "/api/videos/*/recommendations", "/api/videos/*/comments", "/api/creators", "/api/creators/*", "/api/creators/*/videos").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                         // Visitors also generate plays (RF-7); the session CSRF token is still required.
@@ -77,6 +82,11 @@ public class SecurityConfig {
                                 new AntPathRequestMatcher("/logout", "POST")))
                         .deleteCookies("JSESSIONID")
                         .logoutSuccessHandler((request, response, auth) -> response.setStatus(204)));
+        if (google.getIfAvailable() != null) {
+            http.oauth2Login(oauth -> oauth.clientRegistrationRepository(google.getObject())
+                    .userInfoEndpoint(info -> info.oidcUserService(googleUsers.getObject()))
+                    .successHandler(googleHandlers.getObject()).failureHandler(googleHandlers.getObject()));
+        }
         return http.build();
     }
 

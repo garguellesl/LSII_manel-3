@@ -84,6 +84,7 @@ public class UserService {
                 .orElseThrow(() -> new InvalidCredentialsException("Invalid email or password"));
         if (user.getEmail().equalsIgnoreCase(VideoImportService.IMPORT_USER_EMAIL)
                 || user.getAccountName().equalsIgnoreCase(VideoImportService.IMPORT_USER_ACCOUNT)
+                || user.getPasswordHash() == null
                 || request.password().getBytes(StandardCharsets.UTF_8).length > 72
                 || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new InvalidCredentialsException("Invalid email or password");

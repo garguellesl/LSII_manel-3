@@ -45,7 +45,7 @@ docker-compose
 
 | Feature                                           | Done | Comments |
 |---------------------------------------------------|:----:|----------|
-| Authentication with OAuth or other similar system |  ❌   |          |
+| Authentication with OAuth or other similar system |  ⚠️   | Implemented for new Google accounts; configure credentials and verify real Google login before delivery. See docs/GOOGLE_LOGIN.md. |
 | Rating videos                                     |  ✅   |          |
 | Mobile/Responsiveness                             |  ✅   |          |
 | Favorite videos                                   |  ✅   |          |

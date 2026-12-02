@@ -30,8 +30,11 @@ public class UserAccount {
     @Column(name = "last_name", nullable = false)
     private String lastName;
 
-    @Column(name = "password_hash", nullable = false)
+    @Column(name = "password_hash")
     private String passwordHash;
+
+    @Column(name = "google_subject", unique = true)
+    private String googleSubject;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
@@ -110,6 +113,18 @@ public class UserAccount {
 
     public String getPasswordHash() {
         return passwordHash;
+    }
+
+    public String getGoogleSubject() {
+        return googleSubject;
+    }
+
+    public static UserAccount fromGoogle(String subject, String email, String accountName,
+                                         String firstName, String lastName, String displayName) {
+        UserAccount user = new UserAccount(email, accountName, firstName, lastName, null);
+        user.googleSubject = subject;
+        user.displayName = displayName;
+        return user;
     }
 
     public LocalDateTime getCreatedAt() {

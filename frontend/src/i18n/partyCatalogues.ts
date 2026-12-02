@@ -1,6 +1,14 @@
 import type { TranslationKey } from './catalogues';
 // Static translation drafts; review regional wording with native speakers.
 export const ru: Record<TranslationKey, string> = {
+  'account.continueWithGoogle': 'Продолжить с Google',
+  'account.googleExistingAccount':
+    'Аккаунт с этой почтой уже существует. Используйте прежний способ входа; связь с Google не создана.',
+  'account.googleInvalidIdentity': 'Не удалось проверить аккаунт Google. Попробуйте другой аккаунт.',
+  'account.googleFailed': 'Вход через Google не завершён. Попробуйте ещё раз.',
+  'account.googleLoading': 'Проверяем вход через Google…',
+  'account.googleUnavailable': 'Не удалось проверить доступность Google. Можно войти с почтой и паролем.',
+  'account.googleRetry': 'Повторить вход через Google',
   'catalogue.skipToContent': 'Перейти к содержимому',
   'catalogue.sortBy': 'Сортировать по',
   'catalogue.sortRelevance': 'Релевантность',
@@ -477,6 +485,14 @@ export const ru: Record<TranslationKey, string> = {
   'party.editVideoData': 'Редактировать видеоданные',
 };
 export const eu: Record<TranslationKey, string> = {
+  'account.continueWithGoogle': 'Jarraitu Google-rekin',
+  'account.googleExistingAccount':
+    'Helbide horrekin kontu bat dago jada. Erabili jatorrizko sarbidea; ez da Google-rekin lotu.',
+  'account.googleInvalidIdentity': 'Ezin izan da Google kontua egiaztatu. Saiatu beste kontu batekin.',
+  'account.googleFailed': 'Google bidezko saioa ez da osatu. Saiatu berriro.',
+  'account.googleLoading': 'Google bidezko sarbidea egiaztatzen…',
+  'account.googleUnavailable': 'Ezin izan da Google sarbidea kontsultatu. Erabili posta eta pasahitza.',
+  'account.googleRetry': 'Saiatu berriro Google-rekin',
   'catalogue.skipToContent': 'Edukira joan',
   'catalogue.sortBy': 'Ordenatu honen arabera',
   'catalogue.sortRelevance': 'Garrantzia',
@@ -956,6 +972,14 @@ export const eu: Record<TranslationKey, string> = {
   'party.editVideoData': 'Editatu bideo datuak',
 };
 export const gl: Record<TranslationKey, string> = {
+  'account.continueWithGoogle': 'Continuar con Google',
+  'account.googleExistingAccount':
+    'Xa existe unha conta con ese correo. Usa o método de acceso orixinal; non se vinculou con Google.',
+  'account.googleInvalidIdentity': 'Non se puido validar a túa conta de Google. Proba con outra conta.',
+  'account.googleFailed': 'Non se completou o acceso con Google. Podes tentalo de novo.',
+  'account.googleLoading': 'Comprobando o acceso con Google…',
+  'account.googleUnavailable': 'Non se puido consultar o acceso con Google. Podes usar correo e contrasinal.',
+  'account.googleRetry': 'Tentar Google de novo',
   'catalogue.skipToContent': 'Saltar ao contido',
   'catalogue.sortBy': 'Ordenar por',
   'catalogue.sortRelevance': 'Relevancia',
@@ -1436,6 +1460,14 @@ export const gl: Record<TranslationKey, string> = {
   'party.editVideoData': 'Editar datos de vídeo',
 };
 export const pt: Record<TranslationKey, string> = {
+  'account.continueWithGoogle': 'Continuar com Google',
+  'account.googleExistingAccount':
+    'Já existe uma conta com este email. Use o método de acesso original; não foi associada ao Google.',
+  'account.googleInvalidIdentity': 'Não foi possível validar a conta Google. Tente outra conta.',
+  'account.googleFailed': 'O acesso com Google não foi concluído. Pode tentar novamente.',
+  'account.googleLoading': 'A verificar o acesso com Google…',
+  'account.googleUnavailable': 'Não foi possível consultar o acesso com Google. Pode usar email e palavra-passe.',
+  'account.googleRetry': 'Tentar Google novamente',
   'catalogue.skipToContent': 'Saltar para o conteúdo',
   'catalogue.sortBy': 'Ordenar por',
   'catalogue.sortRelevance': 'Relevância',
@@ -1914,6 +1946,14 @@ export const pt: Record<TranslationKey, string> = {
   'party.editVideoData': 'Editar dados de vídeo',
 };
 export const andaluz: Record<TranslationKey, string> = {
+  'account.continueWithGoogle': 'Continuar con Google',
+  'account.googleExistingAccount':
+    'Ya existe una cuenta con ese correo. Usa su acceso original; no se ha vinculado con Google.',
+  'account.googleInvalidIdentity': 'No se ha podido validar tu cuenta de Google. Prueba con otra cuenta.',
+  'account.googleFailed': 'No se ha completado el acceso con Google. Puedes intentarlo de nuevo.',
+  'account.googleLoading': 'Comprobando acceso con Google…',
+  'account.googleUnavailable': 'No se ha podido consultar Google. Puedes entrar con email y contraseña.',
+  'account.googleRetry': 'Reintentar Google',
   'catalogue.skipToContent': 'Saltá al conteníu',
   'catalogue.sortBy': 'Ordená por',
   'catalogue.sortRelevance': 'Relevancia',
@@ -2394,6 +2434,14 @@ export const andaluz: Record<TranslationKey, string> = {
   'party.editVideoData': 'Editar datos del vídeo',
 };
 export const argentino: Record<TranslationKey, string> = {
+  'account.continueWithGoogle': 'Continuar con Google',
+  'account.googleExistingAccount':
+    'Ya existe una cuenta con ese correo. Usá su acceso original; no se vinculó con Google.',
+  'account.googleInvalidIdentity': 'No se pudo validar tu cuenta de Google. Probá con otra cuenta.',
+  'account.googleFailed': 'No se completó el acceso con Google. Podés intentarlo de nuevo.',
+  'account.googleLoading': 'Comprobando acceso con Google…',
+  'account.googleUnavailable': 'No se pudo consultar Google. Podés entrar con email y contraseña.',
+  'account.googleRetry': 'Reintentar Google',
   'catalogue.skipToContent': 'Saltar al contenido',
   'catalogue.sortBy': 'Ordenar por',
   'catalogue.sortRelevance': 'Relevancia',
