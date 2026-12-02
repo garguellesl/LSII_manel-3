@@ -153,3 +153,14 @@ Rama feature/modo-fiesta-xmas ya activa al comenzar. Cambio previo de DELIVERY.t
 240 copos continuos (triple), dos árboles iluminados a ambos lados con 30 luces en total y cuatro gnomos recorriendo pantalla mediante translate3d (dos en móvil). Ciclos de 13/15/17/19s con fases y direcciones distintas; pasos acelerados. Movimiento reducido los deja quietos en los bordes. Encabezados sobre superficie clara para no perder contraste con los árboles.
 
 Build y lint correctos; 55 suites, 461 pruebas y 1 snapshot correctos con cobertura y --maxWorkers=2. Chromium aislado desktop 1365px/móvil 390px comprueba 240 copos, dos árboles, desplazamiento horizontal de gnomos superior al 60% del viewport, loops, movimiento reducido, no captura de clics, limpieza y cero errores JS/desbordamiento. Capturas revisadas. DELIVERY.txt conservado; sin commit/push.
+
+
+## Corrección de Rick Roll en los idiomas de fiesta (2026-12-02)
+
+- [x] Reproducción antes del fix: prueba focalizada de segundo inicio en ruso falla con TypeError: Cannot read properties of undefined (reading 'title'). partyMessages solo contenía es/ca/en.
+- [x] Completados ru/eu/gl/es-x-andaluz/pt/es-AR; diccionario tipado Record<Locale, InterludeMessages> para exigir todas las claves y campos. Sin cambiar contador, resolución del recurso, reproducción normal o efectos.
+- [x] Regresión parametrizada sobre los ocho idiomas: primer inicio sin broma, segundo con Rick Roll, salto/continuación, tercer inicio sin broma y cuarto con Rick Roll, final/continuación y contador reiniciado.
+- [x] Build y lint correctos (build mantiene aviso de bundle >500kB); 55 suites, 469 pruebas y 1 snapshot correctos con cobertura y --maxWorkers=2.
+- [x] Chromium aislado con API y eventos de medios simulados verifica inicios 2/4 en ocho idiomas, cambios de idioma durante interludio, saltar/terminar y regreso al vídeo seleccionado, sin errores JS. No equivale a verificar entrega o reproducción del MP4 real desde backend.
+
+Rama feature/modo-fiesta-xmas; árbol limpio al comenzar. Consulta GitHub sin PR abiertas al verificar. Sin commit/push; revisión del equipo pendiente.

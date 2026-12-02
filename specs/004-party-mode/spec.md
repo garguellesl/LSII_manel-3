@@ -80,3 +80,8 @@ RF-14: escribir navidad en fiesta, fuera de campos editables y sin distinguir ma
 ### Más nieve, gnomos correteando y dos árboles
 
 Ampliación autorizada: triple nieve (240 copos), un árbol iluminado a cada lado y gnomos recorriendo continuamente la pantalla, manteniendo animación de brazos/pies. Dos gnomos en móvil para reducir oclusión, cuatro en escritorio. Decoración no interactiva y movimiento reducido estático.
+
+
+## Corrección Rick Roll e idiomas (2026-12-02)
+
+Corrección de integración: el interludio de cada dos inicios debe funcionar en los ocho idiomas de fiesta, también al cambiar idioma durante la broma. Saltar o terminar continúa el mismo vídeo y permite el siguiente par. No se altera la regla de contar primer play por apertura.

@@ -165,3 +165,6 @@ Navidad (feature/modo-fiesta-xmas, 2026-12-02): llave navidad fuera de campos ed
 
 
 Decoración navideña ampliada: 240 copos, árboles a izquierda/derecha y gnomos que cruzan el viewport con trayectos/duraciones independientes; cuatro escritorio/dos móvil. Títulos de secciones sobre fondo claro ante los árboles. Movimiento reducido estático.
+
+
+Rick Roll: corregida integración con los ocho idiomas de fiesta. partyMessages ahora cubre todo Locale; la versión es/ca/en anterior provocaba TypeError al segundo inicio en ru/eu/gl/es-x-andaluz/pt/es-AR. Contador sin cambios, regresión sobre dos pares en todos los idiomas. Evidencia en spec 004/tasks.md.

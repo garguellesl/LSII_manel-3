@@ -9,7 +9,7 @@ import { useParty } from '../../partyContext';
 import { VideoPlayerPage } from '../VideoPlayerPage';
 import { PARTY_VIDEO_TITLE } from '../../utils/partyVideoClient';
 import { videoClient } from '../../utils/videoClient';
-import { setLocale } from '../../i18n/locale';
+import { setLocale, setPartyLocaleMode } from '../../i18n/locale';
 
 jest.mock('axios');
 jest.mock('../Recommendations', () => ({ Recommendations: () => null }));
@@ -129,6 +129,7 @@ describe('Party playback flow', () => {
   afterEach(() => {
     cleanup();
     jest.restoreAllMocks();
+    setPartyLocaleMode(false);
     setLocale('es');
   });
 
@@ -347,4 +348,36 @@ describe('Party playback flow', () => {
     await completePair();
     expect(await screen.findByRole('button', { name: label })).toBeInTheDocument();
   });
+
+  it.each([
+    ['ru', 'Пропустить шутку'],
+    ['eu', 'Saltatu txantxa'],
+    ['gl', 'Saltar a broma'],
+    ['es-x-andaluz', 'Saltarse la broma'],
+    ['ca', 'Salta la broma'],
+    ['pt', 'Saltar a brincadeira'],
+    ['es-AR', 'Saltá la broma'],
+    ['en', 'Skip prank'],
+  ] as const)(
+    'plays the Rick Roll after every two starts in party language %s without crashing',
+    async (locale, skipLabel) => {
+      setPartyLocaleMode(true);
+      setLocale(locale);
+      render(<Root />);
+      await enable();
+      fireEvent.play(await open(1));
+      expect(screen.queryByRole('button', { name: skipLabel })).not.toBeInTheDocument();
+      fireEvent.play(await open(2));
+      fireEvent.click(await screen.findByRole('button', { name: skipLabel }));
+      expect(screen.getByRole('heading', { name: 'Normal 2' })).toBeInTheDocument();
+      expect(screen.getByLabelText('Iniciados')).toHaveTextContent('0');
+      fireEvent.play(await open(3));
+      expect(screen.queryByRole('button', { name: skipLabel })).not.toBeInTheDocument();
+      fireEvent.play(await open(4));
+      await screen.findByRole('button', { name: skipLabel });
+      fireEvent.ended(screen.getByLabelText(PARTY_VIDEO_TITLE));
+      expect(screen.getByRole('heading', { name: 'Normal 4' })).toBeInTheDocument();
+      expect(screen.getByLabelText('Iniciados')).toHaveTextContent('0');
+    }
+  );
 });

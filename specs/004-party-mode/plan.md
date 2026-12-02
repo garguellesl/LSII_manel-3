@@ -71,3 +71,8 @@ PartyChristmas renderiza SVG propios para gnomos/árbol y 80 copos CSS con fases
 ### Más nieve, gnomos correteando y dos árboles
 
 ChristmasTree recibe side left/right. Nieve mantiene un conjunto fijo de 240 nodos CSS. Recorridos de gnomos mediante transform translate3d en bucle, diferentes duraciones/fases/direcciones; dimensiones de viewport adaptan el trayecto. Árboles detrás del contenido en ambos bordes. Sin timers ni dependencias nuevos.
+
+
+## Corrección Rick Roll e idiomas (2026-12-02)
+
+Fallo reproducido con prueba en ruso: partyMessages solo contenía es/ca/en; Interlude accedía a messages.title sobre undefined. Completar seis idiomas ausentes y tipar el diccionario como Record<Locale, InterludeMessages> para exigir cobertura al añadir idiomas. Prueba parametrizada de dos pares en todos los idiomas. No cambios de contador, recursos, API o efectos.
