@@ -42,6 +42,9 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   const [rect, setRect] = useState<Rect | null>(null);
 
   const media = useRef<HTMLVideoElement>(null);
+  const miniPlayButton = useRef<HTMLButtonElement>(null);
+  // Minimise and restore unmount the control that was focused, so focus moves to the control that replaces it.
+  const focusRequest = useRef<'mini' | 'page' | null>(null);
   // Mirrors the open video id so open() can detect a repeated open synchronously (StrictMode
   // double effects, restore navigation) without waiting for a render.
   const openedId = useRef<number | null>(null);
@@ -64,6 +67,17 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     setMediaFailed(false);
     setVideo(next);
   }, []);
+
+  const restore = useCallback(() => {
+    focusRequest.current = 'page';
+    setMinimised(false);
+  }, []);
+
+  const minimise = useCallback(() => {
+    if (!video) return;
+    focusRequest.current = 'mini';
+    setMinimised(true);
+  }, [video]);
 
   const attachSlot = useCallback((element: HTMLElement | null) => {
     setSlot(element);
@@ -120,6 +134,18 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       element.removeEventListener('leavepictureinpicture', onLeave);
     };
   }, []);
+
+  useEffect(() => {
+    const request = focusRequest.current;
+    if (!request) return;
+    if (request === 'mini' && mode === 'mini') {
+      focusRequest.current = null;
+      miniPlayButton.current?.focus();
+    } else if (request === 'page' && mode === 'docked') {
+      focusRequest.current = null;
+      slot?.closest('.video-player')?.querySelector<HTMLElement>('.video-player-title')?.focus();
+    }
+  }, [mode, slot]);
 
   // Tracks the slot's position while docked; scrolling and resizing move the fixed element.
   useLayoutEffect(() => {
@@ -217,10 +243,8 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     pipSupported,
     open,
     attachSlot,
-    minimise: () => {
-      if (video) setMinimised(true);
-    },
-    restore: () => setMinimised(false),
+    minimise,
+    restore,
     togglePlay,
     playManually,
     retry,
@@ -274,13 +298,14 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
             <span className="playback-mini-title">{video.title}</span>
             <div className="playback-mini-actions">
               <button
+                ref={miniPlayButton}
                 type="button"
                 onClick={togglePlay}
                 aria-label={playing ? t('player.miniPause') : t('player.miniPlay')}
               >
                 <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
               </button>
-              <Link to={`/videos/${video.id}`} onClick={() => setMinimised(false)} className="playback-mini-restore">
+              <Link to={`/videos/${video.id}`} onClick={restore} className="playback-mini-restore">
                 {t('player.restorePlayer')}
               </Link>
               {pipSupported && (

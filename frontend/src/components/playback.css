@@ -1,7 +1,8 @@
 /* One persistent playback shell: fixed to the viewport, docked over the page slot or floating as the mini-player. */
 .playback-shell {
   position: fixed;
-  z-index: 1000;
+  /* Above page content, below the header dropdowns (.account-dropdown-panel uses 40) and the skip link. */
+  z-index: 35;
   background: #000;
 }
 

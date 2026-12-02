@@ -2114,7 +2114,8 @@
 }
 .App--home .search-input {
   min-height: 44px;
-  padding: 0.8rem 3rem 0.8rem 1.25rem;
+  /* Reserves room for the clear button and the voice button on the right (see below). */
+  padding: 0.8rem 5.5rem 0.8rem 1.25rem;
   font-size: 1rem;
   border: 2px solid var(--pt-border);
   border-radius: 999px;
@@ -2128,7 +2129,9 @@
   box-shadow: none;
 }
 .App--home .search-clear-button {
-  right: 0.25rem;
+  /* Sits left of the voice button (right: 12px, 30px wide); at 0.25rem both overlapped and
+     intercepted each other's clicks. */
+  right: 2.75rem;
   width: 44px;
   height: 44px;
   font-size: 1.5rem;

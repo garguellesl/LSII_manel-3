@@ -49,6 +49,7 @@ function renderApp(path: string) {
         <PlaybackProvider>
           <div id="main-content" tabIndex={-1}>
             <Link to="/">Inicio</Link>
+            <Link to="/videos/8">Siguiente</Link>
             <Routes>
               <Route path="/" element={<p>Catálogo</p>} />
               <Route path="/videos/:id" element={<VideoPlayerPage />} />
@@ -64,9 +65,11 @@ beforeEach(() => {
   jest.mocked(videoClient.recordPlay).mockClear();
   jest.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
   jest.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
-  mockedAxios.get.mockImplementation((url: string) =>
-    Promise.resolve({ data: url.endsWith('/reaction') ? { liked: false, disliked: false } : video(7, 'Uptown Funk') })
-  );
+  mockedAxios.get.mockImplementation((url: string) => {
+    if (url.endsWith('/reaction')) return Promise.resolve({ data: { liked: false, disliked: false } });
+    if (url.endsWith('/videos/8')) return Promise.resolve({ data: video(8, 'Siguiente vídeo') });
+    return Promise.resolve({ data: video(7, 'Uptown Funk') });
+  });
 });
 
 afterEach(() => {
@@ -170,5 +173,74 @@ describe('PlaybackProvider', () => {
     await waitFor(() => expect(mini).toBeInTheDocument());
 
     expect(within(mini).queryByRole('button', { name: 'Imagen en imagen' })).not.toBeInTheDocument();
+  });
+
+  it('moves focus to the mini-player when minimised, so it is not lost with the unmounted button', async () => {
+    renderApp('/videos/7');
+    await screen.findByRole('heading', { name: 'Uptown Funk' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Minimizar reproductor' }));
+
+    const mini = await screen.findByRole('group', { name: 'Minirreproductor' });
+    expect(within(mini).getByRole('button', { name: 'Reproducir' })).toHaveFocus();
+  });
+
+  it('moves focus to the page title when restored from the mini-player', async () => {
+    renderApp('/videos/7');
+    await screen.findByRole('heading', { name: 'Uptown Funk' });
+    fireEvent.click(screen.getByRole('button', { name: 'Minimizar reproductor' }));
+    const mini = await screen.findByRole('group', { name: 'Minirreproductor' });
+
+    fireEvent.click(within(mini).getByRole('link', { name: 'Volver al reproductor' }));
+
+    const title = await screen.findByRole('heading', { name: 'Uptown Funk' });
+    await waitFor(() => expect(title).toHaveFocus());
+  });
+
+  it('plays and pauses from the mini-player controls', async () => {
+    const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    const { container } = renderApp('/videos/7');
+    await screen.findByRole('heading', { name: 'Uptown Funk' });
+    const element = container.querySelector('video')!;
+    fireEvent.click(screen.getByRole('link', { name: 'Inicio' }));
+    const mini = await screen.findByRole('group', { name: 'Minirreproductor' });
+
+    fireEvent.click(within(mini).getByRole('button', { name: 'Reproducir' }));
+    expect(play).toHaveBeenCalledTimes(1);
+    fireEvent.playing(element);
+    expect(within(mini).getByRole('button', { name: 'Pausar' })).toBeInTheDocument();
+
+    fireEvent.pause(element);
+    expect(within(mini).getByRole('button', { name: 'Reproducir' })).toBeInTheDocument();
+  });
+
+  it('follows native picture-in-picture enter and leave events', async () => {
+    Object.defineProperty(document, 'pictureInPictureEnabled', { configurable: true, value: true });
+    const { container } = renderApp('/videos/7');
+    await screen.findByRole('heading', { name: 'Uptown Funk' });
+    const element = container.querySelector('video')!;
+    fireEvent.click(screen.getByRole('link', { name: 'Inicio' }));
+    const mini = await screen.findByRole('group', { name: 'Minirreproductor' });
+
+    fireEvent(element, new Event('enterpictureinpicture'));
+    expect(within(mini).getByRole('button', { name: 'Salir de imagen en imagen' })).toBeInTheDocument();
+
+    fireEvent(element, new Event('leavepictureinpicture'));
+    expect(within(mini).getByRole('button', { name: 'Imagen en imagen' })).toBeInTheDocument();
+  });
+
+  it('replaces the mini-player source when another video opens and docks it on the page', async () => {
+    const { container } = renderApp('/videos/7');
+    await screen.findByRole('heading', { name: 'Uptown Funk' });
+    const element = container.querySelector('video')!;
+    fireEvent.click(screen.getByRole('link', { name: 'Inicio' }));
+    await screen.findByRole('group', { name: 'Minirreproductor' });
+
+    fireEvent.click(screen.getByRole('link', { name: 'Siguiente' }));
+
+    await screen.findByRole('heading', { name: 'Siguiente vídeo' });
+    expect(screen.queryByRole('group', { name: 'Minirreproductor' })).not.toBeInTheDocument();
+    expect(container.querySelector('video')).toBe(element);
+    expect(element.getAttribute('src')).toContain('/8.mp4');
   });
 });

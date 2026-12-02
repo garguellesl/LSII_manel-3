@@ -248,7 +248,10 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
             </button>
           </div>
         )}
-        <h1 className="video-player-title">{value.title}</h1>
+        {/* tabIndex -1: receives focus when the player is restored from the mini-player. */}
+        <h1 className="video-player-title" tabIndex={-1}>
+          {value.title}
+        </h1>
         <VideoMetaRow video={value} />
         {value.user && (
           // The public author carries the editable name and avatar; value.user remains the
