@@ -289,4 +289,66 @@ describe('PartyEffects', () => {
     act(() => jest.advanceTimersByTime(900));
     expect(document.querySelectorAll('.party-burst')).toHaveLength(0);
   });
+
+  it('toggles Navidad with bounded snow, side gnomes and an illuminated tree', () => {
+    const { unmount } = render(
+      <StrictMode>
+        <PartyEffects />
+      </StrictMode>
+    );
+    expect(document.querySelector('.party-snow')).toBeNull();
+    typeSecret(document.body, 'NaViDaD');
+    expect(document.querySelectorAll('.party-snow span')).toHaveLength(240);
+    expect(document.querySelectorAll('.party-gnome')).toHaveLength(4);
+    expect(document.querySelectorAll('.party-tree-light')).toHaveLength(30);
+    expect(document.querySelectorAll('.party-christmas-tree')).toHaveLength(2);
+    expect(document.querySelector('.party-christmas-tree--left')).not.toBeNull();
+    expect(document.querySelector('.party-christmas-tree--right')).not.toBeNull();
+    expect(document.querySelector('.party-christmas-tree')).toHaveAttribute('aria-hidden', 'true');
+    expect(jest.getTimerCount()).toBe(0);
+    act(() => jest.advanceTimersByTime(120000));
+    expect(document.querySelectorAll('.party-snow span')).toHaveLength(240);
+    typeSecret(document.body, 'navidad');
+    expect(document.querySelector('.party-snow')).toBeNull();
+    expect(document.querySelector('.party-gnome')).toBeNull();
+    typeSecret(document.body, 'navidad');
+    unmount();
+    expect(document.querySelector('.party-christmas-tree')).toBeNull();
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('combines Christmas with the other secrets and Escape clears all effects', () => {
+    render(<PartyEffects />);
+    typeSecret(document.body, 'navidad');
+    typeSecret(document.body, 'ProTube');
+    expect(document.querySelector('.party-snow')).not.toBeNull();
+    expect(document.documentElement).toHaveAttribute('data-party-extreme', 'true');
+    typeSecret(document.body, 'navidad');
+    expect(document.querySelector('.party-snow')).toBeNull();
+    expect(document.documentElement).toHaveAttribute('data-party-extreme', 'true');
+    typeSecret(document.body, 'navidad');
+    typeSecret();
+    expect(document.querySelector('.party-snow')).not.toBeNull();
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(document.querySelector('.party-snow')).toBeNull();
+    expect(document.documentElement).not.toHaveAttribute('data-party-turbo');
+  });
+
+  it('ignores Navidad in editable fields and interrupted sequences', () => {
+    render(<PartyEffects />);
+    for (const tag of ['input', 'textarea', 'select', 'div']) {
+      const field = document.createElement(tag);
+      if (tag === 'div') field.setAttribute('contenteditable', 'true');
+      document.body.append(field);
+      typeSecret(field, 'navidad');
+      expect(document.querySelector('.party-snow')).toBeNull();
+      field.remove();
+    }
+    typeSecret(document.body, 'navi');
+    act(() => jest.advanceTimersByTime(2100));
+    typeSecret(document.body, 'dad');
+    expect(document.querySelector('.party-snow')).toBeNull();
+    for (const key of 'navidad') fireEvent.keyDown(document.body, { key, ctrlKey: true });
+    expect(document.querySelector('.party-snow')).toBeNull();
+  });
 });

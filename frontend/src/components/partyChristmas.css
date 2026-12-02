@@ -1,0 +1,210 @@
+.party-christmas-tree,
+.party-christmas-gnomes,
+.party-snow {
+  position: fixed;
+  pointer-events: none;
+  user-select: none;
+}
+.party-christmas-tree {
+  z-index: 0;
+  bottom: -1vh;
+  height: 94vh;
+  width: min(45vw, 46vh);
+  filter: drop-shadow(0 0 18px rgb(255 235 151 / 50%));
+}
+.party-christmas-tree--left {
+  left: 0;
+}
+.party-christmas-tree--right {
+  right: 0;
+}
+.party-christmas-tree svg {
+  height: 100%;
+  width: 100%;
+}
+.party-tree-star {
+  filter: drop-shadow(0 0 8px #fff3a4);
+}
+.party-tree-light {
+  animation: party-christmas-glow 2.4s ease-in-out var(--light-delay) infinite alternate;
+}
+@keyframes party-christmas-glow {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.party-christmas-gnomes {
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+}
+.party-gnome {
+  --gnome-size: clamp(70px, 9vw, 140px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--gnome-size);
+  filter: drop-shadow(0 5px 5px rgb(48 46 69 / 20%));
+  animation: party-gnome-run 13s linear infinite;
+}
+.party-gnome--1 {
+  animation-duration: 17s;
+  animation-delay: -8s;
+  animation-direction: reverse;
+}
+.party-gnome--2 {
+  animation-duration: 15s;
+  animation-delay: -4s;
+}
+.party-gnome--3 {
+  animation-duration: 19s;
+  animation-delay: -12s;
+  animation-direction: reverse;
+}
+.party-gnome svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.party-gnome-dancer {
+  transform-origin: 60px 160px;
+  animation: party-gnome-dance 450ms ease-in-out var(--gnome-delay) infinite;
+}
+.party-gnome-left-arm {
+  transform-origin: 34px 103px;
+  animation: party-gnome-wave 650ms ease-in-out var(--gnome-delay) infinite alternate;
+}
+.party-gnome-right-arm {
+  transform-origin: 86px 103px;
+  animation: party-gnome-wave 650ms ease-in-out var(--gnome-delay) infinite alternate-reverse;
+}
+.party-gnome-left-foot {
+  transform-origin: 50px 150px;
+  animation: party-gnome-step 180ms ease-in-out var(--gnome-delay) infinite alternate;
+}
+.party-gnome-right-foot {
+  transform-origin: 70px 150px;
+  animation: party-gnome-step 180ms ease-in-out var(--gnome-delay) infinite alternate-reverse;
+}
+@keyframes party-gnome-run {
+  0%,
+  100% {
+    transform: translate3d(0, 65vh, 0);
+  }
+  25% {
+    transform: translate3d(calc(100vw - var(--gnome-size)), 42vh, 0);
+  }
+  50% {
+    transform: translate3d(46vw, 8vh, 0);
+  }
+  75% {
+    transform: translate3d(5vw, 38vh, 0);
+  }
+}
+@keyframes party-gnome-dance {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(7deg);
+  }
+}
+@keyframes party-gnome-wave {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(25deg);
+  }
+}
+@keyframes party-gnome-step {
+  to {
+    transform: rotate(16deg) translateY(-4px);
+  }
+}
+.party-snow {
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+}
+.party-snow span {
+  position: absolute;
+  top: -12px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+  box-shadow: 0 0 3px rgb(255 255 255 / 55%);
+  animation: party-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+@keyframes party-snow-fall {
+  from {
+    transform: translate3d(0, -2vh, 0);
+  }
+  to {
+    transform: translate3d(var(--snow-drift), 105vh, 0);
+  }
+}
+@media (max-width: 650px) {
+  .party-gnome {
+    --gnome-size: 62px;
+  }
+  .party-gnome--2,
+  .party-gnome--3 {
+    display: none;
+  }
+  .party-christmas-tree {
+    width: 65vw;
+    height: 85vh;
+  }
+  .party-christmas-tree--left {
+    left: -18vw;
+  }
+  .party-christmas-tree--right {
+    right: -18vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .party-gnome,
+  .party-gnome *,
+  .party-tree-light,
+  .party-snow span {
+    animation: none;
+  }
+  .party-gnome--0 {
+    top: auto;
+    bottom: 8px;
+  }
+  .party-gnome--1 {
+    left: auto;
+    right: 0;
+    top: auto;
+    bottom: 8px;
+  }
+  .party-gnome--2 {
+    top: 26vh;
+  }
+  .party-gnome--3 {
+    left: auto;
+    right: 0;
+    top: 26vh;
+  }
+  .party-snow span {
+    top: var(--snow-rest);
+    opacity: 0.55;
+  }
+}
+
+/* Keep section titles readable when a tree sits behind them. */
+body:has(.party-christmas-tree) .App--party .catalog-heading {
+  width: fit-content;
+  max-width: 100%;
+  background: #fffaf6;
+  border-radius: 8px;
+  padding: 5px 9px;
+}

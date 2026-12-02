@@ -84,7 +84,7 @@ We introduced a high coverage in the project...
 | Use of Gitflow or other similar branching model                        |  ✅   |          |    |
 | Use of Jira, Trello or other similar tool to manage the project        |  ✅   |          |    |
 | Use of Confluence or other similar tool to document the project        |  ❌   |          |    |
-| Use of Slack or other similar tool to communicate with the team        |  ❌   |          |    |
+| Use of Slack or other similar tool to communicate with the team        |  ✅   |          |    |
 | Use of Miro or other similar tool to create diagrams, flowcharts, etc. |  ❌   |          |    |
 | Use of Figma or other similar tool to create mockups, wireframes, etc. |  ❌   |          |    |
 | Creating a good backlog with user stories, tasks, etc.                 |  ✅   |          |    |

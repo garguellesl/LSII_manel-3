@@ -61,3 +61,13 @@ Nivel extremo dentro de PartyEffects, sin alterar API/idiomas/búsqueda. Confeti
 ### Confeti Tecnocampus ×5
 
 El listener de clic lee particleCount de una ref actualizada junto al nivel (20/100/200), conservando los temporizadores de las ráfagas existentes al cambiar de llave.
+
+
+## Navidad (2026-12-02)
+
+PartyChristmas renderiza SVG propios para gnomos/árbol y 80 copos CSS con fases, tamaños y velocidades diferentes, ciclos infinitos sin generar nodos/timers por fotograma. Árbol detrás del contenido; gnomos y nieve en capas transparentes sin pointer events, aria-hidden. Boolean christmas independiente del nivel turbo en PartyEffects; mismo detector de teclado y limpieza por desmontaje. CSS responsive para laterales móviles. Sin dependencias ni medios externos.
+
+
+### Más nieve, gnomos correteando y dos árboles
+
+ChristmasTree recibe side left/right. Nieve mantiene un conjunto fijo de 240 nodos CSS. Recorridos de gnomos mediante transform translate3d en bucle, diferentes duraciones/fases/direcciones; dimensiones de viewport adaptan el trayecto. Árboles detrás del contenido en ambos bordes. Sin timers ni dependencias nuevos.

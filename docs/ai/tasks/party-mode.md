@@ -42,3 +42,14 @@
 - Siguiente paso: revisión visual del usuario. No commit/push.
 
 Ajuste autorizado Tecnocampus x5: 100 partículas por clic, fiesta básica 20 y ProTube 200. Ref de conteo conserva expiraciones al cambiar de nivel. Build/lint correctos y 401 pruebas pasan. Prompt 47, revisión de equipo pendiente. Misma rama y cambios anteriores conservados.
+
+
+## Navidad (2026-12-02, Europe/Madrid)
+
+- Rama feature/modo-fiesta-xmas, ya activa. Responsable local Codex; estado review. DELIVERY.txt modificado previamente por el usuario, conservado intacto.
+- PartyEffects incorpora llave navidad y estado independiente; nuevo PartyChristmas.tsx/partyChristmas.css con árbol SVG iluminado, gnomos animados y 80 copos continuos. Esc/repetición/salida limpian decoración. Compatible con las otras llaves; movimiento reducido estático. Sin backend, búsqueda, traducciones o medios nuevos.
+- Pruebas añadidas a PartyEffects; build/lint correctos, 461 pruebas y verificación Chromium desktop/móvil. Evidencia en specs/004-party-mode/tasks.md. PR abiertas 58/57/50 sin solapamiento publicado en estos archivos, sin garantía sobre trabajo no publicado.
+- Prompt 48 pendiente de revisión de equipo. Siguiente paso: revisión visual del usuario. No commit/push.
+
+
+Ampliación autorizada posterior: triple nieve (240), árbol a cada lado y gnomos correteando en bucles independientes, manteniendo baile de extremidades. Rama feature/modo-fiesta-xmas; DELIVERY.txt previo conservado. Build/lint, 461 pruebas y Chromium desktop/móvil correctos; detalle en spec 004. Prompt 49 pendiente de revisión de equipo. Sin commit/push.
