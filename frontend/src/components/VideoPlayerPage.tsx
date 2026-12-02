@@ -13,13 +13,13 @@ import { CommentSection } from './CommentSection';
 import { ConfirmDialog } from './ConfirmDialog';
 import { UserAvatar } from './UserAvatar';
 import { CreatorSubscription } from './CreatorSubscription';
-import { newPlayId, videoClient } from '../utils/videoClient';
+import { videoClient } from '../utils/videoClient';
 import { watchLaterClient } from '../utils/watchLaterClient';
 import axios from 'axios';
 import { mutate } from '../apiClient';
 import { getEnv } from '../utils/Env';
 import { PartyVideoGate } from './PartyVideoGate';
-import { useParty, usePartyStart } from '../partyContext';
+import { usePlayback } from '../playbackContext';
 import { useQueue } from '../queueContext';
 import { QueuePanel } from './QueuePanel';
 
@@ -88,9 +88,7 @@ function PlayerSkeleton() {
 
 function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable: boolean }) {
   useLocale();
-  const startPartyVideo = usePartyStart();
-  const party = useParty();
-  const interrupted = party.enabled && party.started === 2 && party.video !== null;
+  const playback = usePlayback();
   const [tags, setTags] = useState(value.tags);
   const auth = useAuth();
   const queue = useQueue();
@@ -99,7 +97,6 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
   // Captured once at mount: this component remounts per video (key={value.id} on the parent),
   // so the flag arriving via navigation state is only ever relevant for this one opening.
   const [arrivedViaAutoAdvance] = useState(() => Boolean((location.state as NavigationState)?.autoAdvance));
-  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [reaction, setReaction] = useState<'LIKE' | 'DISLIKE' | null>(null);
   const [counts, setCounts] = useState({ likes: value.likesCount ?? 0, dislikes: value.dislikesCount ?? 0 });
   const [saving, setSaving] = useState(false);
@@ -115,40 +112,7 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
   const [deleteError, setDeleteError] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
-  const [mediaFailed, setMediaFailed] = useState(false);
-  const media = useRef<HTMLVideoElement>(null);
-  const resumeAfterInterlude = useRef(false);
-  useLayoutEffect(() => {
-    const element = media.current;
-    if (!element) return;
-    if (interrupted) {
-      resumeAfterInterlude.current = !element.paused;
-      element.pause();
-    } else if (resumeAfterInterlude.current) {
-      resumeAfterInterlude.current = false;
-      // Native controls remain available if the browser rejects resuming playback.
-      void element.play().catch(() => {});
-    }
-  }, [interrupted]);
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
-  // One id per opening of this page (the player is keyed by video). The first time playback
-  // really starts it is reported once; pause/resume, seeking and replays reuse the same
-  // opening, and a failed request is retried with the same id on the next playing event.
-  const play = useRef<{ id: string; state: 'idle' | 'sending' | 'sent' }>({ id: '', state: 'idle' });
-  const reportPlay = () => {
-    const current = play.current;
-    if (current.state !== 'idle') return;
-    if (!current.id) current.id = newPlayId();
-    current.state = 'sending';
-    videoClient
-      .recordPlay(value.id, current.id)
-      .then(() => {
-        current.state = 'sent';
-      })
-      .catch(() => {
-        current.state = 'idle';
-      });
-  };
   useEffect(() => {
     if (auth.status === 'authenticated')
       axios
@@ -190,32 +154,24 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
       setWatchLaterPending(false);
     }
   };
+  const { open } = playback;
   useEffect(() => {
-    if (!arrivedViaAutoAdvance) return;
-    // Consume the flag immediately: reloading this same video must not repeat this effect.
-    navigate(location.pathname, { replace: true, state: {} });
-    const element = media.current;
-    if (!element) return;
-    // The autoPlay attribute alone cannot report a rejection; attempt an explicit play so a
-    // blocked browser gets a visible manual fallback instead of silently staying paused.
-    void element.play().catch(() => setAutoplayBlocked(true));
-    // arrivedViaAutoAdvance is captured once at mount and location.pathname/navigate are stable
-    // for the life of this instance (it remounts per video via key={value.id} on the parent),
-    // so this effectively still runs only once per opening.
-  }, [arrivedViaAutoAdvance, location.pathname, navigate]);
-  const playManually = () => {
-    setAutoplayBlocked(false);
-    void media.current?.play().catch(() => setAutoplayBlocked(true));
-  };
-  // A native "ended" event firing twice for the same completion is a real browser quirk, not
-  // hypothetical: guard so the same opening never advances the queue more than once.
-  const endedHandled = useRef(false);
-  const handleEnded = () => {
-    if (endedHandled.current) return;
-    endedHandled.current = true;
-    const next = queue.advance();
-    if (next) navigate(`/videos/${next.videoId}`, { state: { autoAdvance: true } });
-  };
+    // Consume the flag immediately: reloading this same video must not repeat the autoplay request.
+    if (arrivedViaAutoAdvance) navigate(location.pathname, { replace: true, state: {} });
+    open(
+      { id: value.id, title: value.title, src: toMediaUrl(value.videoUrl), poster: toMediaUrl(value.thumbnailUrl) },
+      { autoplay: arrivedViaAutoAdvance }
+    );
+  }, [
+    arrivedViaAutoAdvance,
+    location.pathname,
+    navigate,
+    open,
+    value.id,
+    value.title,
+    value.videoUrl,
+    value.thumbnailUrl,
+  ]);
   const react = async (kind: 'likes' | 'dislikes') => {
     const targetReaction = kind === 'likes' ? 'LIKE' : 'DISLIKE';
     setSaving(true);
@@ -235,12 +191,6 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
     }
   };
 
-  const retryPlayback = () => {
-    setMediaFailed(false);
-    // Reload the same source: a transient media failure must not need a page reload.
-    media.current?.load();
-  };
-
   const handleDeleteVideo = () => {
     setDeleting(true);
     setDeleteError('');
@@ -254,47 +204,54 @@ function VideoPlayer({ video: value, editable }: { video: VideoDetail; editable:
   return (
     <article className="video-player">
       <div className="video-player-main">
-        <video
-          key={value.id}
-          ref={media}
-          className="video-player-media"
-          controls
-          playsInline
-          /* Keeps the video in this page: no floating picture-in-picture window that cannot be brought back. */
-          disablePictureInPicture
-          autoPlay={!interrupted}
-          poster={toMediaUrl(value.thumbnailUrl)}
-          src={toMediaUrl(value.videoUrl)}
-          aria-label={value.title}
-          onError={() => setMediaFailed(true)}
-          onPlaying={reportPlay}
-          onPlay={() => {
-            if (interrupted) media.current?.pause();
-            else startPartyVideo();
-          }}
-          onEnded={handleEnded}
-        >
-          {' '}
-          {t('player.yourBrowserDoesNotSupportVideoPlayback')}{' '}
-        </video>
-        {mediaFailed && (
+        <div ref={playback.attachSlot} className="playback-slot">
+          {playback.mode === 'mini' && (
+            <>
+              <p>{t('player.playingInMiniPlayer')}</p>
+              <button type="button" onClick={playback.restore}>
+                {t('player.restorePlayer')}
+              </button>
+            </>
+          )}
+        </div>
+        <div className="playback-slot-actions">
+          {playback.mode === 'docked' && (
+            <button type="button" onClick={playback.minimise}>
+              {t('player.minimisePlayer')}
+            </button>
+          )}
+          {playback.pipSupported && playback.mode !== 'idle' && (
+            <button type="button" onClick={playback.togglePip}>
+              {playback.pip === 'active' ? t('player.pipExit') : t('player.pipEnter')}
+            </button>
+          )}
+        </div>
+        {playback.pip === 'failed' && (
+          <p role="alert" className="video-pip-error">
+            {t('player.pipFailed')}
+          </p>
+        )}
+        {playback.mediaFailed && (
           <div className="video-media-error" role="alert">
             <p>{t('player.thisVideoCouldNotBePlayedTheFileMayBe')}</p>
-            <button type="button" onClick={retryPlayback}>
+            <button type="button" onClick={playback.retry}>
               {' '}
               {t('player.retryPlayback')}{' '}
             </button>
           </div>
         )}
-        {autoplayBlocked && (
+        {playback.autoplayBlocked && (
           <div className="video-autoplay-blocked" role="status">
             <p>{t('player.autoplayBlocked')}</p>
-            <button type="button" onClick={playManually}>
+            <button type="button" onClick={playback.playManually}>
               {t('player.playManually')}
             </button>
           </div>
         )}
-        <h1 className="video-player-title">{value.title}</h1>
+        {/* tabIndex -1: receives focus when the player is restored from the mini-player. */}
+        <h1 className="video-player-title" tabIndex={-1}>
+          {value.title}
+        </h1>
         <VideoMetaRow video={value} />
         {value.user && (
           // The public author carries the editable name and avatar; value.user remains the

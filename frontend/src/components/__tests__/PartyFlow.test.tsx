@@ -7,6 +7,7 @@ import type { AuthValue } from '../../auth/AuthContext';
 import { PartyProvider } from '../PartyProvider';
 import { useParty } from '../../partyContext';
 import { VideoPlayerPage } from '../VideoPlayerPage';
+import { PlaybackProvider } from '../PlaybackProvider';
 import { PARTY_VIDEO_TITLE } from '../../utils/partyVideoClient';
 import { videoClient } from '../../utils/videoClient';
 import { setLocale } from '../../i18n/locale';
@@ -73,10 +74,12 @@ function Root({ auth = guest }: { auth?: AuthValue }) {
         <MemoryRouter>
           <PartyProvider>
             <Controls />
-            <Routes>
-              <Route path="/" element={<p>Catálogo</p>} />
-              <Route path="/videos/:id" element={<VideoPlayerPage />} />
-            </Routes>
+            <PlaybackProvider>
+              <Routes>
+                <Route path="/" element={<p>Catálogo</p>} />
+                <Route path="/videos/:id" element={<VideoPlayerPage />} />
+              </Routes>
+            </PlaybackProvider>
           </PartyProvider>
         </MemoryRouter>
       </AuthContext.Provider>
@@ -191,12 +194,19 @@ describe('Party playback flow', () => {
     expect(screen.getByLabelText('Iniciados')).toHaveTextContent('0');
   });
 
-  it('counts started videos even when abandoned and allows reopening the same video', async () => {
+  it('keeps one opening while navigating away and restoring, and counts a new opening after closing', async () => {
     render(<Root />);
     await enable();
     fireEvent.play(await open(1));
     fireEvent.click(screen.getByRole('link', { name: 'Inicio' }));
     expect(screen.getByLabelText('Iniciados')).toHaveTextContent('1');
+    // Reopening the same playing video restores it: the same opening is not counted again.
+    fireEvent.play(await open(1));
+    expect(screen.getByLabelText('Iniciados')).toHaveTextContent('1');
+    expect(screen.queryByRole('button', { name: 'Saltar broma' })).not.toBeInTheDocument();
+    // Closing the mini-player ends the opening, so opening the video again is a new reproduction.
+    fireEvent.click(screen.getByRole('link', { name: 'Inicio' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar minirreproductor' }));
     fireEvent.play(await open(1));
     await interlude();
   });

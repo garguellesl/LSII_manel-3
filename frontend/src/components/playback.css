@@ -1,0 +1,109 @@
+/* One persistent playback shell: fixed to the viewport, docked over the page slot or floating as the mini-player. */
+.playback-shell {
+  position: fixed;
+  /* Above page content, below the header dropdowns (.account-dropdown-panel uses 40) and the skip link. */
+  z-index: 35;
+  background: #000;
+}
+
+.playback-shell--idle {
+  display: none;
+}
+
+.playback-shell--hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.playback-shell--docked {
+  /* Top, left, width and height are set inline from the slot's position. */
+  border-radius: 0;
+}
+
+.playback-shell--mini {
+  right: 16px;
+  bottom: 16px;
+  width: min(320px, calc(100vw - 32px));
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.playback-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.playback-mini-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  background: var(--pt-surface, #1b1b1b);
+  color: var(--pt-text, #fff);
+  font-size: 0.85rem;
+}
+
+.playback-mini-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.playback-mini-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.playback-mini-actions button,
+.playback-mini-restore {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.playback-mini-actions button:focus-visible,
+.playback-mini-restore:focus-visible {
+  outline: 3px solid var(--pt-accent, #3b82f6);
+  outline-offset: 2px;
+}
+
+.playback-mini-error {
+  margin: 0;
+  color: inherit;
+}
+
+.playback-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.playback-slot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.playback-slot-actions button {
+  min-height: 44px;
+}
