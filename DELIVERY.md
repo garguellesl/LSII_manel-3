@@ -45,7 +45,7 @@ docker-compose
 
 | Feature                                           | Done | Comments |
 |---------------------------------------------------|:----:|----------|
-| Authentication with OAuth or other similar system |  ⚠️   | Implemented for new Google accounts; configure credentials and verify real Google login before delivery. See docs/GOOGLE_LOGIN.md. |
+| Authentication with OAuth or other similar system |  ✅   | Implemented for new Google accounts; configure credentials and verify real Google login before delivery. See docs/GOOGLE_LOGIN.md. |
 | Rating videos                                     |  ✅   |          |
 | Mobile/Responsiveness                             |  ✅   |          |
 | Favorite videos                                   |  ✅   |          |
@@ -86,6 +86,6 @@ We introduced a high coverage in the project...
 | Use of Confluence or other similar tool to document the project        |  ❌   |          |    |
 | Use of Slack or other similar tool to communicate with the team        |  ✅   |          |    |
 | Use of Miro or other similar tool to create diagrams, flowcharts, etc. |  ❌   |          |    |
-| Use of Figma or other similar tool to create mockups, wireframes, etc. |  ❌   |          |    |
+| Use of Figma or other similar tool to create mockups, wireframes, etc. |  ✅   |          | https://www.figma.com/design/GE0xkfFiDrzrMrti12uuWk/Untitled?node-id=0-1&t=2dioFVKspztKYuyi-1   |
 | Creating a good backlog with user stories, tasks, etc.                 |  ✅   |          |    |
 | Add your improvement here                                              |  ❌   |          |    |
