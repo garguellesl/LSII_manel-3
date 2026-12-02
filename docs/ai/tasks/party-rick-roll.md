@@ -17,3 +17,10 @@
 - Implementación reconstruida: primer play por apertura, interludio inmediato en segundo inicio y continuación del mismo vídeo al saltar/terminar/error, conservando posición y sin volver a contarlo. Incluye autoplay/controles, recurso tardío y navegación pendiente, sin filtro de título al contar.
 - Contrato y evidencia en [spec](../../../specs/004-party-mode/spec.md) y [T8-T10/matriz RF](../../../specs/004-party-mode/tasks.md). Build, 364 pruebas/cobertura y lint pasan. No se repite navegador: no hay servidores escuchando en 5174/8080 en este checkout.
 - Entrega prevista mediante commit local con trazabilidad a prompt 44; comprobar hash/árbol limpio al concluir. Siguiente paso de equipo: revisar e integrar mediante PR, comprobar separación con PR #50 y ejecutar CI remota. Sin publicación o merge en main.
+
+
+## Corrección de integración con idiomas (2026-12-02)
+
+Responsable local Codex; rama feature/modo-fiesta-xmas; estado review. Árbol limpio al iniciar. Causa confirmada mediante prueba fallida: diccionario partyMessages solo soportaba tres idiomas; seis idiomas de fiesta devolvían undefined y el interludio rompía React al leer title. Se completan los seis idiomas y se exige cobertura con Record<Locale, InterludeMessages>. No cambia la regla de primer play por apertura ni el contador de dos inicios.
+
+Prueba anterior falla en ruso; tras el fix 469 pruebas pasan, build/lint correctos. Chromium aislado verifica dos pares por idioma y cambio de idioma dentro de la broma; medios/API simulados, sin verificar MP4 real. Detalle en spec 004/tasks.md. Prompt 50 pendiente de revisión de equipo. Sin PR abiertas al consultar; sin commit/push. Siguiente paso: revisión del usuario.

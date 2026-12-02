@@ -70,3 +70,18 @@ RF-13: ProTube activa un nivel extremo solo en fiesta y fuera de campos editable
 ### Confeti Tecnocampus ×5
 
 Ajuste autorizado: Tecnocampus genera 100 partículas por clic (×5 sobre fiesta básica: 20). ProTube mantiene 200 (×10 sobre básica, ahora ×2 sobre Tecnocampus). Esc restaura 20. No cambia el confeti del modo normal, que no tiene este efecto.
+
+
+## Navidad (2026-12-02)
+
+RF-14: escribir navidad en fiesta, fuera de campos editables y sin distinguir mayúsculas, alterna decoración navideña. Nieve blanca continua de arriba abajo, gnomos laterales bailando continuamente y árbol gigante iluminado. Compatible con las otras llaves. Esc y salir de fiesta retiran todo. Adornos no interceptan clics ni bloquean lectura. Movimiento reducido ofrece decoración estática.
+
+
+### Más nieve, gnomos correteando y dos árboles
+
+Ampliación autorizada: triple nieve (240 copos), un árbol iluminado a cada lado y gnomos recorriendo continuamente la pantalla, manteniendo animación de brazos/pies. Dos gnomos en móvil para reducir oclusión, cuatro en escritorio. Decoración no interactiva y movimiento reducido estático.
+
+
+## Corrección Rick Roll e idiomas (2026-12-02)
+
+Corrección de integración: el interludio de cada dos inicios debe funcionar en los ocho idiomas de fiesta, también al cambiar idioma durante la broma. Saltar o terminar continúa el mismo vídeo y permite el siguiente par. No se altera la regla de contar primer play por apertura.

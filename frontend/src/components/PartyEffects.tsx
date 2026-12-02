@@ -1,3 +1,4 @@
+import { PartyChristmas } from './PartyChristmas';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -27,6 +28,7 @@ function fireworkStyle(): CSSProperties {
 
 export function PartyEffects() {
   const lava = useRef<HTMLDivElement>(null);
+  const [christmas, setChristmas] = useState(false);
   const [level, setLevel] = useState<'off' | 'turbo' | 'extreme'>('off');
   const turbo = level !== 'off';
   const extreme = level === 'extreme';
@@ -54,6 +56,7 @@ export function PartyEffects() {
       if (event.key === 'Escape') {
         sequence = '';
         setLevel('off');
+        setChristmas(false);
         return;
       }
       if (event.repeat || event.key === 'Shift') return;
@@ -65,7 +68,10 @@ export function PartyEffects() {
       if (now - lastKey > 2000) sequence = '';
       lastKey = now;
       sequence = (sequence + event.key.toLowerCase()).slice(-SECRET.length);
-      if (sequence.endsWith(EXTREME_SECRET)) {
+      if (sequence.endsWith('navidad')) {
+        setChristmas((value) => !value);
+        sequence = '';
+      } else if (sequence.endsWith(EXTREME_SECRET)) {
         setLevel((value) => (value === 'extreme' ? 'off' : 'extreme'));
         sequence = '';
       } else if (sequence === SECRET) {
@@ -289,6 +295,7 @@ export function PartyEffects() {
           </div>
         ))}
       </div>
+      {christmas && <PartyChristmas />}
       <div className="party-confetti" aria-hidden="true">
         {bursts.map((item) => (
           <div key={item.id} className="party-burst" style={{ left: item.x, top: item.y }}>

@@ -159,3 +159,12 @@ Mejora visual de fiesta (2026-12-01, feature/upgrade-modo-fiesta): PartyEffects 
 Llave adicional ProTube en fiesta: estado extremo temporal en PartyEffects, 200 partículas por clic, 60 emisores de fondo y colores independientes de toda la superficie de cada tarjeta mediante WAAPI. MutationObserver incorpora tarjetas nuevas y cancela las retiradas. Títulos/contadores mantienen fondo claro; movimiento reducido deja colores estáticos. Esc, repetición, salida y cambio a Tecnocampus restauran el nivel correspondiente. Evidencia en spec 004.
 
 Conteo de confeti actualizado: fiesta básica 20, Tecnocampus 100 (x5), ProTube 200 (x10 sobre básica).
+
+
+Navidad (feature/modo-fiesta-xmas, 2026-12-02): llave navidad fuera de campos editables activa PartyChristmas, decoración independiente compatible con turbo/extremo. Árbol SVG gigante iluminado detrás del contenido, cuatro gnomos laterales bailando (dos en móvil), 80 copos CSS continuos sin crecimiento de nodos. Repetir/Esc/salir limpian; movimiento reducido estático. Evidencia en spec 004.
+
+
+Decoración navideña ampliada: 240 copos, árboles a izquierda/derecha y gnomos que cruzan el viewport con trayectos/duraciones independientes; cuatro escritorio/dos móvil. Títulos de secciones sobre fondo claro ante los árboles. Movimiento reducido estático.
+
+
+Rick Roll: corregida integración con los ocho idiomas de fiesta. partyMessages ahora cubre todo Locale; la versión es/ca/en anterior provocaba TypeError al segundo inicio en ru/eu/gl/es-x-andaluz/pt/es-AR. Contador sin cambios, regresión sobre dos pares en todos los idiomas. Evidencia en spec 004/tasks.md.
