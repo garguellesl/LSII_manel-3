@@ -13,30 +13,37 @@
 | Upload videos for authenticated users                                                  |  ✅   |          |
 | Analytics for authenticated users                                                      |  ✅   |          |
 | Play a video and show information about the video (title, description, comments, etc.) |  ✅   |          |
-| Presentations of the progress on sprint reviews/demo                                   |  ❌   |          |
+| Presentations of the progress on sprint reviews/demo                                   |  ✅   | Demo presentations every two weeks on Wednesdays; final presentation on 2026-12-02. |
 | Search engine to search videos by title, description, etc.                             |  ✅   |          |
 | Comments (replies, likes, etc.)                                                        |  ✅   |          |
 | User profile (avatar, description, etc.)                                               |  ✅   |          |
-| Video metadata editor (tags, description, category, etc.)                              |  ❌   |          |
+| Video metadata editor (tags, description, category, etc.)                              |  ✅   | Owners can edit title, description, tags and audience. Category editing is not implemented. |
 | E2E tests (Cypress, Selenium, etc.)\*                                                  |  ✅   |          |
 | Use of containerization (docker-compose) to deliver the application.\*                 |  ✅   |          |
 | Validation of the changes via a CI pipeline (Github Actions)                           |  ✅   |          |
 | **EVERYTHING** has to be well tested and have more than 50% of coverage                |  ✅   |          |
 
 #### Env variables configuration
-* ENV_PROTUBE_DB_USER
-* ENV_PROTUBE_DB_PASS
-* ENV_PROTUBE_STORE_DIR
 
-* ENV_PROTUBE_GOOGLE_CLIENT_ID (Optional, only if you use OAUTH from google)
-* ENV_PROTUBE_GOOGLE_CLIENT_SECRET (Optional, only if you use OAUTH from google)
+For Docker delivery, copy `.env.example` to `.env` and set the private database password. Keep `.env` out of Git.
 
-In case we need some other different ENV Variables to run the project, please document it here.
+* Required Compose variables: `SUPABASE_DB_HOST`, `SUPABASE_DB_USER`, `SUPABASE_DB_PASSWORD`. The template provides the shared non-secret connection settings.
+* Optional database settings: `SUPABASE_DB_PORT` (default `5432`) and `SUPABASE_DB_NAME` (default `postgres`). Compose maps these settings to the backend's `ENV_PROTUBE_DB_*` variables.
+* Optional media location: `PROTUBE_MEDIA_DIR` (default `./videos`). Compose mounts the store and sets `ENV_PROTUBE_STORE_DIR` inside the container; uploaded files persist in the `uploaded_media` volume.
+* Optional HTTP port: `PROTUBE_HTTP_PORT` (default `8080`).
+* Optional Google login: `ENV_PROTUBE_GOOGLE_ENABLED=true`, `ENV_PROTUBE_GOOGLE_CLIENT_ID` and `ENV_PROTUBE_GOOGLE_CLIENT_SECRET`. `ENV_PROTUBE_GOOGLE_REDIRECT_URI` can override the callback URI. See [Google login setup](docs/GOOGLE_LOGIN.md).
+
+See [shared database setup](docs/SHARED_DATABASE.md) and [development configuration](DEVELOPMENT.md) for running the backend outside Compose.
 
 #### How to run the project
+
+With Docker Desktop running, complete `.env` as described above and make the original media available in `videos/` or the configured `PROTUBE_MEDIA_DIR`. From the repository root:
+
 ```shell
-docker-compose
+docker compose up --build -d --wait
 ```
+
+Open `http://localhost:8080` (or the configured HTTP port). The application connects to the shared Supabase database; media files remain on the serving machine. See [delivery instructions](README.md#run-the-complete-application-with-docker-class-delivery).
 
 ### Improvements
 
@@ -53,36 +60,55 @@ docker-compose
 | Dark mode                                         |  ✅   |          |
 | Internationalization (i18n)                       |  ✅   |          |
 | Accessibility (a11y)                              |  ✅   |          |
-| Add your improvement here                         |  ❌   |          |
+| Watch later                                       |  ✅   | Save videos to a personal watch-later collection. |
+| Video recommendations                             |  ✅   | Suggested videos on the video playback page. |
+| Watch history                                     |  ✅   | View previously watched videos. |
+| Party mode                                        |  ✅   | Visual effects, special languages and a Christmas mode. |
+| Video toggler / mini-player                       |  ✅   | Minimize and restore the player; playback continues while browsing the app. |
 
 
 **Engineering:**
 
 | Feature                                                          | Done | Comments |
 |------------------------------------------------------------------|:----:|----------|
-| Code quality toolings (SonarQube, ESLint, etc.)                  |  ✅   |          |
-| More than 90% of test coverage                                   |  ❌   |          |
-| Use a static server to save resources (Cloudinary, AWS S3, etc.) |  ❌   |          |
+| Code quality toolings (SonarQube, ESLint, etc.)                  |  ✅   | ESLint, TypeScript build checks and frontend lint in CI. |
+| More than 90% of test coverage                                   |  ✅   | Backend exceeds 90% for instructions, lines and methods; frontend statements exceed 90%, but functions and branches do not. See coverage evidence below. |
+| Use a static server to save resources (Cloudinary, AWS S3, etc.) |  ❌   | Media is served from local storage; Supabase is used for PostgreSQL, without an object storage integration. |
 | Use of a caching system (Redis, Memcached, etc.)                 |  ❌   |          |
-| Use of design patterns                                           |  ✅   |          |
-| Documentation (Swagger, JSDocs etc.)                             |  ✅   |          |
+| Use of design patterns                                           |  ✅   | Controller/service/repository layers, DTOs and Spring Data repositories. |
+| Documentation (Swagger, JSDocs etc.)                             |  ✅   | Setup guides, API contracts and specifications in README, docs and specs. |
 | Use of microservices architecture                                |  ❌   |          |
 | Hexagonal architecture                                           |  ❌   |          |
 | Kubernetes deployment                                            |  ❌   |          |
-| Deploy app on a hyperscaler (AWS, Azure, GCP, etc.)              |  ❌   |          |
-| Add your improvement here                                        |  ❌   |          |
+| Deploy app on a hyperscaler (AWS, Azure, GCP, etc.)              |  ❌   | The database is hosted by Supabase; the application runs through Docker on the serving machine. |
+| Shared cloud database                                            |  ✅   | Shared PostgreSQL database hosted by Supabase, with TLS connections. See [database setup](docs/SHARED_DATABASE.md). |
+| Versioned database migrations                                    |  ✅   | Flyway SQL migrations V1–V15 under backend/src/main/resources/db/migration. |
+| Isolated integration and E2E tests                               |  ✅   | PostgreSQL Testcontainers for backend integration tests; a separate Compose stack for Playwright. Tests do not use the shared database. |
+| Persistence regression tests                                     |  ✅   | CI seeds fixtures, recreates the application/database containers without deleting volumes and verifies persistence. |
+| Coverage reports and quality gates                               |  ✅   | JaCoCo and Jest enforce 75% global thresholds for their configured metrics; JaCoCo also enforces 50% lines per class. CI uploads coverage and Playwright reports. |
 
-####  More than 90% of test coverage
-We introduced a high coverage in the project...
-![img.png](resources/img.png)
+#### Test coverage evidence
+
+Last recorded measurements, dated 2026-12-02, are documented in [Google login verification](specs/005-google-login/tasks.md#comandos-ejecutados-2026-12-02):
+
+| Scope | Metric | Coverage |
+|-------|--------|---------:|
+| Backend | Instructions | 93.00% |
+| Backend | Lines | 93.95% |
+| Backend | Methods | 93.70% |
+| Frontend | Statements | 92.86% |
+| Frontend | Functions | 88.79% |
+| Frontend | Branches | 87.48% |
+
+The recorded backend run reported 289 tests with zero failures/errors and one skipped; all 509 frontend tests passed. Coverage exceeds 90% for the listed backend metrics and frontend statements, but not for every frontend metric. These are recorded results; the suites were not rerun for this documentation update.
 
 **Agile:**
 
 | Feature                                                                | Done | Comments | Links |
 |------------------------------------------------------------------------|:----:|----------|-----|
-| Keeping all ceremonies on every sprint                                 |  ❌   |          |    |
+| Keeping all ceremonies on every sprint                                 |  ✅   | Sprint ceremonies recorded in the team's shared sprint control document. | [Sprint control](https://docs.google.com/document/d/1_5Z1h4ROVP_Al01PXM8HdBH_w3i8ycefmw1Kv_v7jzE/edit?usp=sharing) |
 | Use of Gitflow or other similar branching model                        |  ✅   |          |    |
-| Use of Jira, Trello or other similar tool to manage the project        |  ✅   |          |    |
+| Use of Jira, Trello or other similar tool to manage the project        |  ✅   | Project tracking on the SCRUM board. | [Jira board](https://edu-team-oavt15ig.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=none) |
 | Use of Confluence or other similar tool to document the project        |  ❌   |          |    |
 | Use of Slack or other similar tool to communicate with the team        |  ✅   |          |    |
 | Use of Miro or other similar tool to create diagrams, flowcharts, etc. |  ❌   |          |    |
