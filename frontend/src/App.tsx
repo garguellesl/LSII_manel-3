@@ -28,6 +28,7 @@ import { HistoryPage } from './components/HistoryPage';
 import { LikedVideosCatalog } from './components/LikedVideosCatalog';
 import { WatchLaterCatalog } from './components/WatchLaterCatalog';
 import { QueueProvider } from './components/QueueProvider';
+import { PlaybackProvider } from './components/PlaybackProvider';
 import {
   readSearchCriteria,
   writeSearchCriteria,
@@ -42,7 +43,10 @@ function App() {
     <AuthProvider>
       <PartyProvider>
         <QueueProvider>
-          <AppRoutes />
+          {/* Outside the routes so the single playback instance survives internal navigation. */}
+          <PlaybackProvider>
+            <AppRoutes />
+          </PlaybackProvider>
         </QueueProvider>
       </PartyProvider>
     </AuthProvider>

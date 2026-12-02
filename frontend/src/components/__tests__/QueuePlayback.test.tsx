@@ -6,6 +6,7 @@ import type { AuthValue } from '../../auth/AuthContext';
 import { QueueProvider } from '../QueueProvider';
 import { useQueue } from '../../queueContext';
 import { VideoPlayerPage } from '../VideoPlayerPage';
+import { PlaybackProvider } from '../PlaybackProvider';
 import { videoClient } from '../../utils/videoClient';
 
 jest.mock('axios');
@@ -60,9 +61,11 @@ function Root({ auth = guest, path = '/videos/1' }: { auth?: AuthValue; path?: s
       <MemoryRouter initialEntries={[path]}>
         <QueueProvider>
           <Controls />
-          <Routes>
-            <Route path="/videos/:id" element={<VideoPlayerPage />} />
-          </Routes>
+          <PlaybackProvider>
+            <Routes>
+              <Route path="/videos/:id" element={<VideoPlayerPage />} />
+            </Routes>
+          </PlaybackProvider>
         </QueueProvider>
       </MemoryRouter>
     </AuthContext.Provider>

@@ -2,6 +2,7 @@ import { act, render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import axios from 'axios';
 import { VideoPlayerPage } from '../VideoPlayerPage';
+import { PlaybackProvider } from '../PlaybackProvider';
 import { AuthContext } from '../../auth/AuthContext';
 import type { AuthValue } from '../../auth/AuthContext';
 import { videoClient } from '../../utils/videoClient';
@@ -87,10 +88,12 @@ const renderPlayer = (path = '/videos/7', auth: AuthValue = buildAuth()) =>
   render(
     <AuthContext.Provider value={auth}>
       <MemoryRouter initialEntries={[path]}>
-        <Routes>
-          <Route path="/" element={<p>Home page</p>} />
-          <Route path="/videos/:id" element={<VideoPlayerPage />} />
-        </Routes>
+        <PlaybackProvider>
+          <Routes>
+            <Route path="/" element={<p>Home page</p>} />
+            <Route path="/videos/:id" element={<VideoPlayerPage />} />
+          </Routes>
+        </PlaybackProvider>
       </MemoryRouter>
     </AuthContext.Provider>
   );
@@ -121,13 +124,25 @@ it('shows the creator audience label only for classified videos', async () => {
   expect(screen.queryByText('No hecho para niños')).not.toBeInTheDocument();
 });
 
-it('keeps the player video in the page by disabling browser picture-in-picture', async () => {
+it('docks the persistent player outside the page slot and offers picture-in-picture only when supported', async () => {
   mockedAxios.get.mockImplementation((url: string) =>
     Promise.resolve({ data: url.endsWith('/reaction') ? { liked: false, disliked: false } : videoDetail })
   );
   const { container } = renderPlayer('/videos/7', buildAuth({ status: 'authenticated', user: otherUser }));
-  await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
-  expect(container.querySelector('video')).toHaveAttribute('disablepictureinpicture');
+  await screen.findByRole('heading', { name: 'Uptown Funk' });
+  const video = container.querySelector('video')!;
+  // The element belongs to the provider's shell; the page only reserves the slot it docks into.
+  expect(video).not.toHaveAttribute('disablepictureinpicture');
+  expect(container.querySelector('.playback-slot')).not.toContainElement(video);
+  expect(screen.queryByRole('button', { name: 'Imagen en imagen' })).not.toBeInTheDocument();
+
+  Object.defineProperty(document, 'pictureInPictureEnabled', { configurable: true, value: true });
+  try {
+    fireEvent.play(video);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Imagen en imagen' })).toBeInTheDocument());
+  } finally {
+    Reflect.deleteProperty(document, 'pictureInPictureEnabled');
+  }
 });
 
 describe('VideoPlayerPage', () => {
@@ -369,9 +384,11 @@ describe('VideoPlayerPage', () => {
         <MemoryRouter initialEntries={['/videos/7']}>
           <Link to="/videos/7">First video</Link>
           <Link to="/videos/8">Second video link</Link>
-          <Routes>
-            <Route path="/videos/:id" element={<VideoPlayerPage />} />
-          </Routes>
+          <PlaybackProvider>
+            <Routes>
+              <Route path="/videos/:id" element={<VideoPlayerPage />} />
+            </Routes>
+          </PlaybackProvider>
         </MemoryRouter>
       </AuthContext.Provider>
     );

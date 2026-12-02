@@ -938,30 +938,30 @@ Requirement: RF-14 (all AC). Design: [P14](plan.md#p14). Integration dependencie
   - Estimate: 15–20 min. Depends on: T00.07 and the group contract dependencies.
   - Done when: Current video, playId, position and ownership have one source.
   - Evidence: pending.
-- [ ] T14.02 — Create shared playback-state context.
+- [x] T14.02 — Create shared playback-state context.
   - Estimate: 15–20 min. Depends on: T14.01.
   - Done when: State outlives route components without starting a second player.
-  - Evidence: pending.
-- [ ] T14.03 — Move the existing video element into the persistent shell.
+  - Evidence: PlaybackProvider (App level) owns the single element and state; PlaybackProvider.test.tsx passes.
+- [x] T14.03 — Move the existing video element into the persistent shell.
   - Estimate: 15–20 min. Depends on: T14.02.
   - Done when: Internal route changes do not unmount that element.
-  - Evidence: pending.
-- [ ] T14.04 — Connect detail-page metadata to the shared player.
+  - Evidence: The <video> lives in PlaybackProvider outside the routes; PlaybackProvider.test.tsx "keeps one playback element" checks the same node across navigation.
+- [x] T14.04 — Connect detail-page metadata to the shared player.
   - Estimate: 15–20 min. Depends on: T14.03.
   - Done when: Opening a new video updates source and playId once.
-  - Evidence: pending.
-- [ ] T14.05 — Implement minimise/restore state transitions.
+  - Evidence: open() starts one opening per video id; PlaybackProvider.test.tsx checks the source is unchanged on restore. Full frontend Jest (57 suites, 480 tests) passes.
+- [x] T14.05 — Implement minimise/restore state transitions.
   - Estimate: 15–20 min. Depends on: T14.04.
   - Done when: Same element and playback position are retained.
-  - Evidence: pending.
+  - Evidence: PlaybackProvider.test.tsx "minimises from the page and restores" checks the same element and no reload.
 - [ ] T14.06 — Render mini-player play/pause controls.
   - Estimate: 15–20 min. Depends on: T14.05.
   - Done when: Accessible controls operate the current element.
   - Evidence: pending.
-- [ ] T14.07 — Implement close and focus restoration.
+- [x] T14.07 — Implement close and focus restoration.
   - Estimate: 15–20 min. Depends on: T14.06.
   - Done when: Audio stops and focus moves to a valid control.
-  - Evidence: pending.
+  - Evidence: PlaybackProvider.test.tsx "closes the mini-player" checks pause, cleared source and focus on #main-content.
 - [ ] T14.08 — Preserve volume and paused state when restoring.
   - Estimate: 15–20 min. Depends on: T14.07.
   - Done when: Restored presentation matches previous playback state.
@@ -970,10 +970,10 @@ Requirement: RF-14 (all AC). Design: [P14](plan.md#p14). Integration dependencie
   - Estimate: 15–20 min. Depends on: T14.08.
   - Done when: One active source changes when selecting next.
   - Evidence: pending.
-- [ ] T14.10 — Detect native PiP support.
+- [x] T14.10 — Detect native PiP support.
   - Estimate: 15–20 min. Depends on: T14.09.
   - Done when: Unsupported browsers retain internal mini-player controls.
-  - Evidence: pending.
+  - Evidence: PiP is offered only when document.pictureInPictureEnabled is true; VideoPlayerPage.test.tsx and PlaybackProvider.test.tsx cover both cases.
 - [ ] T14.11 — Handle PiP enter/exit/rejection events.
   - Estimate: 15–20 min. Depends on: T14.10.
   - Done when: UI state matches actual browser PiP state.
@@ -982,14 +982,14 @@ Requirement: RF-14 (all AC). Design: [P14](plan.md#p14). Integration dependencie
   - Estimate: 15–20 min. Depends on: T14.11.
   - Done when: Primary navigation remains reachable.
   - Evidence: pending.
-- [ ] T14.13 — Test search navigation during playback.
+- [x] T14.13 — Test search navigation during playback.
   - Estimate: 15–20 min. Depends on: T14.12.
   - Done when: Position and active player identity are preserved.
-  - Evidence: pending.
-- [ ] T14.14 — Test one play event across minimise/restore.
+  - Evidence: PlaybackProvider.test.tsx keeps the same element and title while navigating from the player to the catalogue.
+- [x] T14.14 — Test one play event across minimise/restore.
   - Estimate: 15–20 min. Depends on: T14.13.
   - Done when: No duplicate reproduction request is emitted.
-  - Evidence: pending.
+  - Evidence: PlaybackProvider.test.tsx "records one reproduction across navigation, minimise and restore" expects one recordPlay call. Browser checks not run.
 
 ## P15 — Improve Screen-Reader Accessibility and Add Voice Search
 
