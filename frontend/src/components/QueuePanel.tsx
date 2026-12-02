@@ -1,21 +1,34 @@
 import { t, useLocale } from '../i18n/locale';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQueue } from '../queueContext';
+import './queuePanel.css';
 
 // Tab-session playback queue panel. No account requirement: the queue works for anonymous
 // visitors too, since it never calls the server (see specs/sprint-4/watch.md).
 export function QueuePanel() {
   useLocale();
   const queue = useQueue();
+  const navigate = useNavigate();
+
+  // Same hand-off as the automatic advance: the front item leaves the queue and plays with autoplay.
+  const playQueue = () => {
+    const next = queue.advance();
+    if (next) navigate(`/videos/${next.videoId}`, { state: { autoAdvance: true } });
+  };
 
   return (
     <section className="queue-panel" aria-label={t('player.queueHeading')}>
       <div className="queue-panel-heading">
         <h2>{t('player.queueHeading')}</h2>
         {queue.items.length > 0 && (
-          <button type="button" onClick={queue.clear}>
-            {t('player.clearQueue')}
-          </button>
+          <div className="queue-panel-buttons">
+            <button type="button" className="queue-play" onClick={playQueue}>
+              {t('player.playQueue')}
+            </button>
+            <button type="button" onClick={queue.clear}>
+              {t('player.clearQueue')}
+            </button>
+          </div>
         )}
       </div>
       {queue.items.length === 0 ? (

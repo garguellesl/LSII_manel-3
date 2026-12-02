@@ -107,6 +107,9 @@ export function AccountChip() {
             <Link to="/upload" onClick={() => setOpen(false)}>
               {t('catalogue.uploadVideo')}
             </Link>
+            <Link to="/watch-later" onClick={() => setOpen(false)}>
+              {t('catalogue.watchLater')}
+            </Link>
             <Link to="/subscriptions" onClick={() => setOpen(false)}>
               {subscriptionMessages().subscriptions}
             </Link>

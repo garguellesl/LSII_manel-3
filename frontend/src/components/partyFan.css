@@ -1,0 +1,66 @@
+/* Party-mode fan overlay (see PartyFan.tsx). Decorative: never receives pointer events. */
+.party-fan {
+  position: fixed;
+  z-index: 1000;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.party-fan-blades {
+  position: absolute;
+  left: -36px;
+  top: -36px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #df4384 0 25%,
+    transparent 0 50%,
+    #386fe0 0 75%,
+    transparent 0 100%
+  );
+  opacity: 0.85;
+  animation: party-fan-spin 0.35s linear infinite, party-fan-fade 1.8s ease-in forwards;
+}
+
+.party-fan-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  fill: #302e45;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  animation: party-fan-blow 1.8s ease-in forwards;
+}
+
+@keyframes party-fan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes party-fan-fade {
+  60% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes party-fan-blow {
+  to {
+    transform: translate(var(--fan-dx), var(--fan-dy)) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .party-fan {
+    display: none;
+  }
+}

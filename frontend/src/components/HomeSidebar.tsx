@@ -25,6 +25,11 @@ export function HomeSidebar() {
               icon={<ChannelIcon />}
             />
             <RailLink to="/history" label={partyText('party.history', 'Historial')} icon={<HistoryIcon />} />
+            <RailLink
+              to="/watch-later"
+              label={partyText('catalogue.watchLater', 'Ver más tarde')}
+              icon={<WatchLaterIcon />}
+            />
             <RailLink to="/liked" label={partyText('party.likedVideos', 'Vídeos que me gustan')} icon={<LikeIcon />} />
             <RailLink to="/upload" label={partyText('party.uploadVideo', 'Subir vídeo')} icon={<UploadIcon />} />
           </nav>
@@ -147,6 +152,14 @@ function HistoryIcon() {
     <svg {...iconProps}>
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+
+function WatchLaterIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M7 4h10v16l-5-3.5L7 20V4Z" />
     </svg>
   );
 }

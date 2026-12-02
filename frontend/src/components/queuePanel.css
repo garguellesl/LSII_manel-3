@@ -1,0 +1,58 @@
+/* Playback queue panel (QueuePanel.tsx) and the Watch Later toolbar that feeds it. */
+.queue-panel {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+}
+
+.queue-panel-heading,
+.queue-panel-buttons,
+.queue-item,
+.queue-item-actions,
+.watch-later-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.queue-panel-heading {
+  justify-content: space-between;
+}
+
+.queue-panel-heading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.queue-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.queue-item {
+  justify-content: space-between;
+}
+
+.queue-item-link {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.queue-panel button,
+.watch-later-toolbar button {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+}
+
+.queue-play {
+  font-weight: 600;
+}
+
+.watch-later-toolbar {
+  margin: 0.5rem 0 1rem;
+}
