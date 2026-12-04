@@ -61,11 +61,20 @@ public class MediaStorageService {
     }
 
     public String mediaPath(UUID id) {
-        return "uploads/" + id + "/video.mp4";
+        return VideoObjectKey.video(id);
     }
 
     public String thumbnailPath(UUID id, String extension) {
         return extension == null ? null : "uploads/" + id + "/thumbnail." + extension;
+    }
+
+    public void markSharedPublication(UUID id) throws IOException {
+        Files.writeString(marker(id), "shared");
+    }
+
+    public boolean hasSharedPublication(UUID id) throws IOException {
+        Path marker = marker(id);
+        return Files.exists(marker) && Files.size(marker) > 0;
     }
 
     public void finish(UUID id) throws IOException {

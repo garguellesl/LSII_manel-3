@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { uploadClient } from './utils/uploadClient';
+import { uploadClient, VIDEO_LIMIT, type UploadOptions } from './utils/uploadClient';
 
 export function useUploadOptions() {
   const [attempt, setAttempt] = useState(0);
-  const [options, setOptions] = useState<{ categories: string[]; tags: string[] }>({ categories: [], tags: [] });
+  const [options, setOptions] = useState<UploadOptions>({ categories: [], tags: [], videoLimitBytes: VIDEO_LIMIT });
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
 
   useEffect(() => {

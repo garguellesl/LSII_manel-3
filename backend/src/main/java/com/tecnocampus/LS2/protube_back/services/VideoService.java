@@ -41,6 +41,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.Locale;
 import java.util.Optional;
+import org.springframework.beans.factory.annotation.Value;
 import java.util.Objects;
 import org.springframework.security.access.AccessDeniedException;
 import java.util.Set;
@@ -58,12 +59,15 @@ public class VideoService {
     private final WatchHistoryRepository watchHistoryRepository;
     private final VideoPlayRepository videoPlayRepository;
     private final DeletedMediaPathRepository deletedMediaPathRepository;
+    private final boolean sharedStorage;
 
     public VideoService(VideoRepository videoRepository, UserAccountRepository userAccountRepository,
                         TagRepository tagRepository, CommentRepository commentRepository,
                         VideoLikeRepository videoLikeRepository, WatchHistoryRepository watchHistoryRepository,
                         VideoPlayRepository videoPlayRepository, DeletedMediaPathRepository deletedMediaPathRepository,
-                        CatalogueMetricsRepository catalogueMetrics) {
+                        CatalogueMetricsRepository catalogueMetrics,
+                        @Value("${pro_tube.shared-storage.enabled:false}") boolean sharedStorage) {
+        this.sharedStorage = sharedStorage;
         this.catalogueMetrics = catalogueMetrics;
         this.videoPlayRepository = videoPlayRepository;
         this.videoRepository = videoRepository;
@@ -166,7 +170,7 @@ public class VideoService {
         // reintroduced by the startup importer from the read-only import directory.
         boolean reimportable = !"UPLOAD".equals(video.getSource());
         videoRepository.delete(video);
-        if (reimportable) {
+        if (reimportable || (sharedStorage && VideoObjectKey.valid(mediaPath))) {
             deletedMediaPathRepository.insertIfAbsent(mediaPath);
         }
     }

@@ -10,8 +10,14 @@ describe('uploadClient', () => {
   beforeEach(() => jest.resetAllMocks());
 
   it('loads categories and existing tags through the public API', async () => {
-    http.get.mockResolvedValueOnce({ data: { categories: ['Music'] } }).mockResolvedValueOnce({ data: ['rock'] });
-    expect(await uploadClient.options(new AbortController().signal)).toEqual({ categories: ['Music'], tags: ['rock'] });
+    http.get
+      .mockResolvedValueOnce({ data: { categories: ['Music'], videoLimitBytes: 50_000_000 } })
+      .mockResolvedValueOnce({ data: ['rock'] });
+    expect(await uploadClient.options(new AbortController().signal)).toEqual({
+      categories: ['Music'],
+      tags: ['rock'],
+      videoLimitBytes: 50_000_000,
+    });
   });
 
   it('sends multipart with cookies, CSRF and progress without setting a multipart boundary', async () => {
@@ -56,6 +62,8 @@ describe('uploadClient', () => {
     };
     expect(validateUpload(metadata, sized(video, VIDEO_LIMIT))).toBeNull();
     expect(validateUpload(metadata, sized(video, VIDEO_LIMIT + 1))).toMatch('100 MiB');
+    expect(validateUpload(metadata, sized(video, 50_000_000), undefined, 50_000_000)).toBeNull();
+    expect(validateUpload(metadata, sized(video, 50_000_001), undefined, 50_000_000)).toMatch('50 MB');
     sized(video, 4);
     const image = new File(['x'], 'x.png', { type: 'image/png' });
     expect(validateUpload(metadata, video, sized(image, THUMBNAIL_LIMIT))).toBeNull();

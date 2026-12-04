@@ -52,7 +52,8 @@ class SupabaseLauncherTest(unittest.TestCase):
 
     def write_connection(self, password=""):
         text = ("SUPABASE_DB_HOST=pooler.example.test\nSUPABASE_DB_PORT=5432\n"
-                "SUPABASE_DB_NAME=postgres\nSUPABASE_DB_USER=postgres.example\n"
+                "SUPABASE_DB_NAME=postgres\nSUPABASE_DB_USER=postgres.abcdefghijklmnopqrst\n"
+                "SUPABASE_PUBLISHABLE_KEY=synthetic-key\nSUPABASE_STORAGE_PASSWORD=synthetic-storage-password\n"
                 "SUPABASE_DB_PASSWORD='" + password + "'\n")
         (self.project / ".env").write_text(text, encoding="utf-8")
         return text

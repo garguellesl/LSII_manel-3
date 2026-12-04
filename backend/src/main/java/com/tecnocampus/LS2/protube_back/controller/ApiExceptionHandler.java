@@ -30,7 +30,7 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
     ResponseEntity<Map<String, String>> uploadTooLarge() {
-        return ResponseEntity.status(413).body(Map.of("error", "Upload exceeds the allowed size (video 100 MiB, thumbnail 5 MiB)"));
+        return ResponseEntity.status(413).body(Map.of("error", "Upload exceeds the allowed size"));
     }
 
     @ExceptionHandler(org.springframework.web.multipart.support.MissingServletRequestPartException.class)

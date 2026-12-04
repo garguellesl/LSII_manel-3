@@ -201,7 +201,7 @@ To only preview the production frontend bundle, without the backend: `cd fronten
 
 ### Using PostgreSQL
 
-For a shared hosted database, follow [Shared PostgreSQL with Supabase](docs/SHARED_DATABASE.md).
+For shared PostgreSQL and uploaded media, see [Shared PostgreSQL with Supabase](docs/SHARED_DATABASE.md) and the [shared video settings](docs/SHARED_VIDEO_STORAGE.md).
 The default `compose.yaml` and **Production** configuration now use that shared destination, loading credentials automatically from a local `.env`. The professor uses the same Compose file and can restart the created project from Docker Desktop. See `.env.example` for setup. **Production [Supabase]** remains an optional hidden-input configuration helper; it imports an existing `.env.supabase` only if `.env` is absent.
 
 Development and automated tests explicitly select `compose.local.yaml`, preserving their isolated PostgreSQL database and volumes.

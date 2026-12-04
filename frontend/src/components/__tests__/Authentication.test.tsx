@@ -14,7 +14,13 @@ jest.mock('../../utils/userClient', () => ({
   userClient: { analytics: jest.fn(), watchHistory: jest.fn(), updateProfile: jest.fn(), likedVideos: jest.fn() },
 }));
 jest.mock('../../useUploadOptions', () => ({
-  useUploadOptions: () => ({ status: 'success', categories: ['Music'], tags: [], retry: jest.fn() }),
+  useUploadOptions: () => ({
+    status: 'success',
+    categories: ['Music'],
+    videoLimitBytes: 50_000_000,
+    tags: [],
+    retry: jest.fn(),
+  }),
 }));
 jest.mock('../../useAllVideos', () => ({ useAllVideos: () => ({ loading: 'success', value: [], message: '' }) }));
 

@@ -9,11 +9,14 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-REQUIRED = ("SUPABASE_DB_HOST", "SUPABASE_DB_USER", "SUPABASE_DB_PASSWORD")
+REQUIRED = ("SUPABASE_DB_HOST", "SUPABASE_DB_USER", "SUPABASE_DB_PASSWORD",
+            "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_STORAGE_PASSWORD")
 FIXTURE = {
     "SUPABASE_DB_HOST": "pooler.example.test",
-    "SUPABASE_DB_USER": "postgres.test-project",
+    "SUPABASE_DB_USER": "postgres.abcdefghijklmnopqrst",
     "SUPABASE_DB_PASSWORD": "synthetic-only-$-password",
+    "SUPABASE_PUBLISHABLE_KEY": "synthetic-publishable-key",
+    "SUPABASE_STORAGE_PASSWORD": "synthetic-storage-password",
 }
 
 
@@ -50,6 +53,10 @@ class SharedDatabaseConfigTest(unittest.TestCase):
         self.assertEqual(set(config["services"]), {"app"})
         self.assertFalse(config["services"]["app"].get("depends_on"))
         self.assertNotIn("postgres_data", config.get("volumes", {}))
+        env = config["services"]["app"]["environment"]
+        self.assertEqual(env["PRO_TUBE_SHARED_STORAGE_ENABLED"], "true")
+        for key in ("SUPABASE_PUBLISHABLE_KEY", "SUPABASE_STORAGE_PASSWORD"):
+            self.assertEqual(env[key], FIXTURE[key])
 
     def test_missing_or_empty_destination_is_an_error(self):
         for key in REQUIRED:

@@ -25,8 +25,8 @@ public class VideoUploadController {
     }
 
     @GetMapping("/categories")
-    public Map<String, List<String>> categories() {
-        return Map.of("categories", VideoUploadService.CATEGORIES);
+    public Map<String, Object> categories() {
+        return Map.of("categories", VideoUploadService.CATEGORIES, "videoLimitBytes", uploads.videoLimitBytes());
     }
 
     @PostMapping(value = "/videos", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

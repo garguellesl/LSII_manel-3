@@ -22,7 +22,7 @@ docker compose logs --tail=100 app
 docker compose stop
 ```
 
-Media remains on the serving PC: original MP4/WebP files are mounted from `videos/` (override with `PROTUBE_MEDIA_DIR`); uploads persist in the `uploaded_media` volume. Supabase shares database rows, not media files between PCs. Keep the original media and any uploaded files available for the professor. See [shared database setup](docs/SHARED_DATABASE.md) and [delivery configuration](DEVELOPMENT.md#docker-delivery).
+Production serves uploaded videos and their thumbnails through Supabase Storage. Keep the original MP4/WebP samples in `videos/` (override with `PROTUBE_MEDIA_DIR`). Configure the two Storage variables in `.env` and copy earlier uploads before the first shared run. See [shared video setup](docs/SHARED_VIDEO_STORAGE.md) and [delivery configuration](DEVELOPMENT.md#docker-delivery).
 
 Development and automated tests use the separate, isolated `compose.local.yaml` configuration; they never use the shared Supabase database. Do not use `down -v` to restart a deployment: it deletes local uploaded media or, in local mode, database data.
 

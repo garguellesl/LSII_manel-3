@@ -39,6 +39,8 @@ public interface VideoRepository extends JpaRepository<Video, Long>, VideoSearch
 
     boolean existsByMediaPath(String mediaPath);
 
+    boolean existsByMediaPathAndThumbnailPath(String mediaPath, String thumbnailPath);
+
     Optional<Video> findByMediaPath(String mediaPath);
 
     // No collection fetch join: Pageable must limit rows in SQL, never in memory.

@@ -23,6 +23,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.Optional;
+import java.nio.file.Path;
 
 @Service
 public class VideoUploadService implements ApplicationRunner {
@@ -35,10 +37,11 @@ public class VideoUploadService implements ApplicationRunner {
     private final TagRepository tags;
     private final VideoService videoService;
     private final TransactionTemplate transaction;
+    private final SharedVideoStorage shared;
 
     public VideoUploadService(MediaStorageService storage, MediaFileValidator validator, VideoRepository videos,
                               UserAccountRepository users, TagRepository tags, VideoService videoService,
-                              PlatformTransactionManager transactions) {
+                              PlatformTransactionManager transactions, Optional<SharedVideoStorage> shared) {
         this.storage = storage;
         this.validator = validator;
         this.videos = videos;
@@ -46,6 +49,11 @@ public class VideoUploadService implements ApplicationRunner {
         this.tags = tags;
         this.videoService = videoService;
         this.transaction = new TransactionTemplate(transactions);
+        this.shared = shared.orElse(null);
+    }
+
+    public long videoLimitBytes() {
+        return shared == null ? MediaFileValidator.VIDEO_LIMIT : SharedVideoStorage.VIDEO_LIMIT;
     }
 
     public VideoDetail upload(UploadVideoRequest metadata, MultipartFile video, MultipartFile thumbnail, Long actorId) {
@@ -58,26 +66,38 @@ public class VideoUploadService implements ApplicationRunner {
         }
         TagNormalizer.Result normalized = TagNormalizer.normalizeAndValidate(metadata.tags() == null ? List.of() : metadata.tags());
         if (!normalized.isValid()) throw new InvalidTagsException(normalized.fieldErrors());
-        validator.validateUpload(video, false);
+        if (shared == null) validator.validateUpload(video, false);
+        else validator.validateUpload(video, false, videoLimitBytes());
         if (thumbnail != null) validator.validateUpload(thumbnail, true);
         UUID id = null;
+        boolean committingSharedUpload = false;
         try {
             // Reject unavailable owners and unknown tags before transferring files to the store.
             if (!users.existsById(actorId)) throw new ResourceNotFoundException("User not found");
             for (String name : normalized.normalizedTags()) tags.findByNameIgnoreCase(name)
                     .orElseThrow(() -> new InvalidTagsException(Map.of("tags", "Select existing tags")));
             id = storage.begin();
-            double duration = validator.videoDuration(storage.write(id, video, false));
+            Path stagedVideo = storage.write(id, video, false);
+            double duration = validator.videoDuration(stagedVideo);
             String extension = null;
+            Path stagedThumbnail = null;
             if (thumbnail != null) {
-                extension = validator.imageExtension(storage.write(id, thumbnail, true));
+                stagedThumbnail = storage.write(id, thumbnail, true);
+                extension = validator.imageExtension(stagedThumbnail);
                 String expectedMime = extension.equals("png") ? "image/png" : "image/jpeg";
                 if (!expectedMime.equals(thumbnail.getContentType())) throw new UploadException(415, "Thumbnail content does not match its format");
-                storage.nameThumbnail(id, extension);
             }
-            storage.publish(id);
             String mediaPath = storage.mediaPath(id);
             String thumbnailPath = storage.thumbnailPath(id, extension);
+            if (shared == null) {
+                if (thumbnail != null) storage.nameThumbnail(id, extension);
+                storage.publish(id);
+            } else {
+                storage.markSharedPublication(id);
+                shared.put(mediaPath, stagedVideo, "video/mp4");
+                if (thumbnail != null) shared.put(thumbnailPath, stagedThumbnail, thumbnail.getContentType());
+            }
+            committingSharedUpload = shared != null;
             VideoDetail result = transaction.execute(status -> {
                 var owner = users.findById(actorId).orElseThrow(() -> new ResourceNotFoundException("User not found"));
                 var selectedTags = new LinkedHashSet<Tag>();
@@ -93,7 +113,9 @@ public class VideoUploadService implements ApplicationRunner {
             try { storage.finish(id); } catch (IOException exception) { LOG.warn("Upload committed; recovery will finish its manifest", exception); }
             return result;
         } catch (IOException | RuntimeException exception) {
-            if (id != null) compensate(id);
+            // If PostgreSQL loses the connection during commit, it may still be finishing
+            // the transaction. Preserve the manifest so recovery can check the final result.
+            if (id != null && !committingSharedUpload) compensate(id);
             if (exception instanceof UploadException upload) throw upload;
             if (exception instanceof ResourceNotFoundException missing) throw missing;
             if (exception instanceof InvalidTagsException invalid) throw invalid;
@@ -114,17 +136,24 @@ public class VideoUploadService implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) throws IOException {
-        for (UUID id : storage.pendingIds()) recover(id);
+        for (UUID id : storage.pendingIds()) compensate(id);
     }
 
     private void recover(UUID id) throws IOException {
-        if (videos.existsByMediaPath(storage.mediaPath(id))) storage.finish(id);
-        else storage.discard(id);
+        if (videos.existsByMediaPath(storage.mediaPath(id))) {
+            storage.finish(id);
+        } else {
+            if (storage.hasSharedPublication(id)) {
+                if (shared == null) throw new IOException("Pending shared upload requires shared storage for recovery");
+                shared.delete(id);
+            }
+            storage.discard(id);
+        }
     }
 
     private void compensate(UUID id) {
         try {
-            // A lost commit acknowledgement is ambiguous: retain files if the row exists.
+            // Retain committed media and clean files from interrupted uploads.
             recover(id);
         } catch (IOException | DataAccessException exception) {
             LOG.warn("Upload recovery deferred; manifest retained", exception);
