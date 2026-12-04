@@ -24,3 +24,13 @@
 Responsable local Codex; rama feature/modo-fiesta-xmas; estado review. Árbol limpio al iniciar. Causa confirmada mediante prueba fallida: diccionario partyMessages solo soportaba tres idiomas; seis idiomas de fiesta devolvían undefined y el interludio rompía React al leer title. Se completan los seis idiomas y se exige cobertura con Record<Locale, InterludeMessages>. No cambia la regla de primer play por apertura ni el contador de dos inicios.
 
 Prueba anterior falla en ruso; tras el fix 469 pruebas pasan, build/lint correctos. Chromium aislado verifica dos pares por idioma y cambio de idioma dentro de la broma; medios/API simulados, sin verificar MP4 real. Detalle en spec 004/tasks.md. Prompt 50 pendiente de revisión de equipo. Sin PR abiertas al consultar; sin commit/push. Siguiente paso: revisión del usuario.
+
+## Verificación del despliegue local (2026-12-02)
+
+El puerto 8080 seguía sirviendo el bundle anterior index-BALkwLEV.js, sin las traducciones corregidas. El recurso Rick Roll (vídeo 16, /media/23.mp4) respondía con HTTP 206. Las migraciones locales coinciden con las del jar anterior. Primera reconstrucción fallida por ERR_SOCKET_TIMEOUT de npm; reintento tras arrancar Docker Desktop correcto. Ejecutado docker compose build app y docker compose up -d --no-deps app; contenedor saludable.
+
+Chromium aislado contra el backend y MP4 reales en localhost:8080 verifica gallego y andaluz: primer vídeo sin interludio, segundo inicio con Rick Roll, reproducción con fotogramas decodificados (2560x1440, 27 y 23 fotogramas respectivamente), sin error multimedia ni errores JavaScript, salto restaura el vídeo elegido. Capturas revisadas visualmente. Escrituras de actividad interceptadas en la prueba para no alterar la BD. Sin cambios adicionales de código ni commit/push. El usuario debe recargar su pestaña para cargar el bundle actualizado. Sigue pendiente la subida de los tres destacados gallegos; no se ha utilizado la sesión personal de Chrome ni subido ningún archivo.
+
+## Recuperación de CI, 2026-12-04
+
+El job 144967949821 pasó build y las 520 pruebas frontend; falló al generar Maven Wrapper porque Maven Central devolvió HTTP 429 al resolver `spring-boot-starter-parent:3.3.3`. Se configuran cinco reintentos HTTP acotados (espera inicial de 5 s, máximo 60 s) en `MAVEN_OPTS` para las invocaciones Maven del job, incluyendo generación y verificación. Pendiente validar en CI remota.
