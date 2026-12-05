@@ -164,3 +164,24 @@ Build y lint correctos; 55 suites, 461 pruebas y 1 snapshot correctos con cobert
 - [x] Chromium aislado con API y eventos de medios simulados verifica inicios 2/4 en ocho idiomas, cambios de idioma durante interludio, saltar/terminar y regreso al vídeo seleccionado, sin errores JS. No equivale a verificar entrega o reproducción del MP4 real desde backend.
 
 Rama feature/modo-fiesta-xmas; árbol limpio al comenzar. Consulta GitHub sin PR abiertas al verificar. Sin commit/push; revisión del equipo pendiente.
+
+## Jordi bailando (2026-12-04)
+- [x] T-Jordi / RF-15: assets originales, muñecos, detector y limpieza; verificar tests, build, lint y navegador.
+
+
+Evidencia RF-15: npm run build correcto (aviso de bundle >500 kB); npm run test -- --coverage --watchAll=false --ci --maxWorkers=2: 61 suites, 522 pruebas y 1 snapshot pasan; npm run lint sin errores. Chromium aislado con build real y API simulada: modo normal sin muñecos, exclusión de buscador, clave mixta, desplazamiento real, assets HTTP 200, pointer-events none, movimiento reducido cancela todas las animaciones, dos figuras en móvil, repetición/Escape/salida limpian y sin errores JS. Capturas escritorio/móvil revisadas visualmente. git diff --check correcto. Backend real no verificado: proxy de previsualización devuelve HTTP 500 al consultar catálogo. No despliegue Docker, commit o push.
+
+- [x] T-Jordi-portatil / RF-16: interacción, secuencia, paleta, exclusión mutua y limpieza; tests/build/lint y navegador.
+
+
+Evidencia RF-16 (2026-12-04): npm run build pasa (aviso previo bundle >500kB); npm run test -- --coverage --watchAll=false --ci --maxWorkers=2 pasa: 61 suites/524 pruebas/1 snapshot; npm run lint pasa. Nuevas regresiones: un único portátil, transición a 2500ms, paletas diferentes entre ejecuciones, final a 3500ms, Escape restablece fondo, repetir clave/desmontar cancela timers. Chromium aislado con build real/API simulada verifica Enter/Space/clic, posición congelada y animación WAAPI pausada, segundo Jordi bloqueado, cambio de paleta y reanudación, movimiento reducido sin animaciones, control de idioma utilizable, Escape y salida durante secuencia, móvil. Capturas revisadas. git diff --check pasa. Sin pruebas de backend ni despliegue Docker.
+
+- [x] T-Jordi-global / RF-16 ampliado: pausa global, enfado y burbuja de pantalla completa, fondo oscuro, pruebas y revisión visual.
+
+
+Evidencia RF-16 ampliado: build y lint pasan; 61 suites/524 pruebas/1 snapshot con cobertura pasan. Regresión actualizada: cuatro portátiles/enfados, una sola burbuja, paleta intacta antes de 2500ms, cambio/restauración de data-party-hacked y cancelación de timers. Chromium aislado con build real/API simulada verifica todas las trayectorias pausadas, todos programando, exclusión de secuencia duplicada, burbuja cubriendo geométricamente todo el viewport cerca del final de inflación, paleta oscura, reanudación, teclado/clic, móvil, movimiento reducido y cancelación. Capturas de enfado/burbuja/paleta oscura revisadas. Build mantiene aviso previo de tamaño de bundle. Sin backend real ni despliegue Docker.
+
+- [x] T-Jordi-alternancia: dos ciclos oscuro/claro, cabecera izquierda y tamaño x1,30; regresión y navegador.
+
+
+Evidencia alternancia/cabecera/tamaño: build y lint pasan; 61 suites/524 pruebas/1 snapshot con cobertura pasan. Regresión verifica retorno exacto a colores originales, burbuja clara conservada al estallar, tercer ciclo oscuro y Escape. Chromium aislado con build real/API simulada verifica dos ciclos, retorno de paleta, cabecera x<65px escritorio y <=20px móvil, ancho de Jordi 166,4px a viewport 1280 y 117px móvil (x1,30), sin scroll horizontal. Capturas revisadas. Sin despliegue Docker ni backend real.

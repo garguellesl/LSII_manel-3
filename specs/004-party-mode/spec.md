@@ -85,3 +85,15 @@ Ampliación autorizada: triple nieve (240 copos), un árbol iluminado a cada lad
 ## Corrección Rick Roll e idiomas (2026-12-02)
 
 Corrección de integración: el interludio de cada dos inicios debe funcionar en los ocho idiomas de fiesta, también al cambiar idioma durante la broma. Saltar o terminar continúa el mismo vídeo y permite el siguiente par. No se altera la regla de contar primer play por apertura.
+
+## Jordi bailando (2026-12-04)
+
+RF-15: en fiesta, escribir Jordi fuera de campos editables alterna muñecos con la foto de perfil proporcionada y ambos logos originales en su camiseta. Ignora mayúsculas, atajos y composición; pausa de más de dos segundos reinicia la clave. Los muñecos bailan y recorren posiciones aleatorias continuamente, sin interceptar controles. Repetir, Escape o salir de fiesta los elimina. Compatible con las otras claves; movimiento reducido estático y menos muñecos en móvil. El modo normal no cambia.
+
+### RF-16: Jordi programa (2026-12-04)
+Al pulsar/tocar un Jordi en fiesta, se detiene, saca un portátil y teclea con líneas de código decorativas durante 2,5 segundos. Después una explosión de color cambia por completo la paleta de lava; al segundo siguiente guarda el portátil y retoma su recorrido. Solo una secuencia simultánea. Solo las figuras capturan clics, con activación por teclado accesible. Repetir clave/Escape/salir cancela temporizadores y efectos; apagar Jordi restaura paleta base. Movimiento reducido conserva secuencia y cambio de paleta sin animación. Resto de modos y controles sin cambios.
+
+### Ampliación RF-16: todos enfadados y burbuja global
+Al pulsar cualquier Jordi, todos se detienen y programan juntos con marcas rojas de enfado sobre sus cabezas. Una sola secuencia global: a 1500ms nace una burbuja en el Jordi pulsado; crece hasta cubrir todo el viewport a 2500ms y explota, dejando paletas pastel oscuras y base oscura claramente diferentes. Todos reanudan a 3500ms. Mantener controles legibles, Escape/repetir/salir limpian; movimiento reducido sin expansión. Sustituye la secuencia individual y explosión pequeña anteriores.
+
+RF-16 ajuste autorizado: clics sucesivos alternan fondo oscuro y paleta original clara; al volver, burbuja clara durante toda la secuencia. Cabecera de fiesta (logo/modo/idioma) arriba a la izquierda sin alterar modo normal. Jordis 1,30 veces su tamaño anterior en escritorio/móvil.
