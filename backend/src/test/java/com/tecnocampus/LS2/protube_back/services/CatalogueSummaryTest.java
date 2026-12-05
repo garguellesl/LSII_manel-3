@@ -21,7 +21,7 @@ class CatalogueSummaryTest {
     private final VideoService service = new VideoService(repository, mock(UserAccountRepository.class),
             mock(TagRepository.class), mock(CommentRepository.class), mock(VideoLikeRepository.class),
             mock(WatchHistoryRepository.class), mock(VideoPlayRepository.class),
-            mock(DeletedMediaPathRepository.class), metrics);
+            mock(DeletedMediaPathRepository.class), metrics, false);
 
     @Test
     void attachesRowsByIdAndPreservesSearchOrderAndJavaTagOrdering() {

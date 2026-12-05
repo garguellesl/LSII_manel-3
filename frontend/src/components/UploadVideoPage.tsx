@@ -5,7 +5,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { useUploadOptions } from '../useUploadOptions';
 import { AuthError } from '../utils/authClient';
-import { uploadClient, validateUpload } from '../utils/uploadClient';
+import { uploadClient, validateUpload, videoLimitLabel } from '../utils/uploadClient';
 import type { VideoDetail } from '../useVideo';
 
 export function UploadVideoPage() {
@@ -43,7 +43,7 @@ function UploadForm({ checkingSession }: { checkingSession: boolean }) {
   const [pending, setPending] = useState(false);
   const submitting = useRef(false);
   const [progress, setProgress] = useState(0);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<{ message: string; validation?: boolean }>();
   const [fields, setFields] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState<VideoDetail | null>(null);
 
@@ -60,9 +60,9 @@ function UploadForm({ checkingSession }: { checkingSession: boolean }) {
       audience: String(form.get('audience') || ''),
       tags: selectedTags,
     };
-    const invalid = validateUpload(metadata, video, thumbnail);
+    const invalid = validateUpload(metadata, video, thumbnail, options.videoLimitBytes);
     setFields({});
-    setError(invalid || '');
+    setError(invalid ? { message: invalid, validation: true } : undefined);
     if (invalid || !video) return;
     submitting.current = true;
     setPending(true);
@@ -70,7 +70,9 @@ function UploadForm({ checkingSession }: { checkingSession: boolean }) {
     try {
       setSaved(await uploadClient.upload(metadata, video, thumbnail, setProgress));
     } catch (failure) {
-      setError(failure instanceof AuthError ? failure.message : t('upload.couldNotUploadTheVideoTryAgain'));
+      setError({
+        message: failure instanceof AuthError ? failure.message : t('upload.couldNotUploadTheVideoTryAgain'),
+      });
       if (failure instanceof AuthError) setFields(failure.fields);
     } finally {
       submitting.current = false;
@@ -106,7 +108,9 @@ function UploadForm({ checkingSession }: { checkingSession: boolean }) {
   return (
     <main className="upload-page auth-card">
       <h1>{t('catalogue.uploadVideo')}</h1>
-      <p>{t('upload.mp4VideoUpTo100MibOptionalJpgOrPng')}</p>
+      {options.status === 'success' && (
+        <p>{t('upload.videoAndThumbnailLimits', { limit: videoLimitLabel(options.videoLimitBytes) })}</p>
+      )}
       {options.status === 'loading' && <p role="status">{t('upload.loadingCategoriesAndTags')}</p>}
       {options.status === 'error' && (
         <div>
@@ -246,7 +250,7 @@ function UploadForm({ checkingSession }: { checkingSession: boolean }) {
             <progress id="upload-progress" max={100} value={progress} />
           </div>
         )}
-        {error && <p role="alert">{localizeMessage(error)}</p>}
+        {error && <p role="alert">{error.validation ? error.message : localizeMessage(error.message)}</p>}
         {Object.entries(fields).map(([field, message]) => (
           <p role="alert" key={field}>
             {field}: {localizeMessage(message)}

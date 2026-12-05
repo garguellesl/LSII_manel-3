@@ -24,11 +24,15 @@ public class MediaFileValidator {
     private static final Set<String> MP4_BRANDS = Set.of("isom", "iso2", "iso4", "iso5", "iso6", "mp41", "mp42", "avc1", "M4V ", "dash");
 
     public void validateUpload(MultipartFile file, boolean thumbnail) {
+        validateUpload(file, thumbnail, VIDEO_LIMIT);
+    }
+
+    public void validateUpload(MultipartFile file, boolean thumbnail, long videoLimit) {
         if (file == null || file.isEmpty()) {
             throw new UploadException(400, thumbnail ? "Thumbnail must not be empty" : "Video must not be empty");
         }
-        if (file.getSize() > (thumbnail ? THUMBNAIL_LIMIT : VIDEO_LIMIT)) {
-            throw new UploadException(413, thumbnail ? "Thumbnail exceeds 5 MiB" : "Video exceeds 100 MiB");
+        if (file.getSize() > (thumbnail ? THUMBNAIL_LIMIT : videoLimit)) {
+            throw new UploadException(413, thumbnail ? "Thumbnail exceeds 5 MiB" : "Video exceeds the upload limit");
         }
         String name = file.getOriginalFilename() == null ? "" : file.getOriginalFilename().toLowerCase(Locale.ROOT);
         String mime = file.getContentType();

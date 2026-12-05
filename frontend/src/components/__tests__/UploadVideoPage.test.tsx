@@ -69,8 +69,20 @@ const fill = async () => {
 describe('UploadVideoPage', () => {
   beforeEach(() => {
     jest.resetAllMocks();
-    client.options.mockResolvedValue({ categories: ['Music'], tags: [] });
+    client.options.mockResolvedValue({ categories: ['Music'], videoLimitBytes: 50_000_000, tags: [] });
     session.currentUser.mockResolvedValue(user);
+  });
+
+  it('shows the shared limit and prevents submitting a larger MP4', async () => {
+    renderPage();
+    await fill();
+    expect(screen.getByText(/Vídeo MP4 hasta 50 MB/)).toBeInTheDocument();
+    const oversized = new File(['video'], 'large.mp4', { type: 'video/mp4' });
+    Object.defineProperty(oversized, 'size', { value: 50_000_001 });
+    fireEvent.change(screen.getByLabelText('Archivo de vídeo'), { target: { files: [oversized] } });
+    fireEvent.submit(screen.getByRole('form', { name: 'Subir vídeo' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('50 MB');
+    expect(client.upload).not.toHaveBeenCalled();
   });
 
   it('protects the route and distinguishes session checking and errors', () => {
@@ -87,7 +99,7 @@ describe('UploadVideoPage', () => {
   });
 
   it('keeps the complete upload draft and files when the picker returns focus or is cancelled', async () => {
-    client.options.mockResolvedValue({ categories: ['Music'], tags: ['rock'] });
+    client.options.mockResolvedValue({ categories: ['Music'], videoLimitBytes: 50_000_000, tags: ['rock'] });
     client.upload.mockRejectedValue(new Error('network'));
     renderWithSession();
     await fill();
@@ -223,7 +235,11 @@ describe('UploadVideoPage', () => {
   });
 
   it('offers tags in a dropdown that can be filtered by typing, keeping earlier selections', async () => {
-    client.options.mockResolvedValue({ categories: ['Music'], tags: ['rock', 'Pop', 'jazz'] });
+    client.options.mockResolvedValue({
+      categories: ['Music'],
+      videoLimitBytes: 50_000_000,
+      tags: ['rock', 'Pop', 'jazz'],
+    });
     renderPage();
     const dropdown = await screen.findByText('Seleccionar etiquetas');
     expect(dropdown.closest('details')).not.toHaveAttribute('open');
@@ -248,7 +264,7 @@ describe('UploadVideoPage', () => {
   });
 
   it('sends selected tags and thumbnail and lets the user retry after a server validation error', async () => {
-    client.options.mockResolvedValue({ categories: ['Music'], tags: ['rock'] });
+    client.options.mockResolvedValue({ categories: ['Music'], videoLimitBytes: 50_000_000, tags: ['rock'] });
     client.upload.mockRejectedValueOnce(new AuthError('Error de guardado', { title: 'Invalid title' }, 400));
     renderPage();
     await fill();

@@ -49,9 +49,7 @@ This repository change prepares connectivity; it does not itself consolidate rem
 
 ## Videos, avatars and serving the application
 
-PostgreSQL stores metadata and paths. MP4, thumbnails and avatars live in the configured media store, which this configuration still mounts exactly like the existing delivery. Sharing PostgreSQL does not copy these files between PCs. The existing recovery logic assumes one writer per media store.
-
-For a fully shared application, run one backend with its complete media store on a server accessible to all browsers, using Supabase for its database. Alternatively, implement a separately specified shared object storage integration. Do not run independent uploads on multiple PCs and claim they share media because their metadata appears in the same database. Supabase Free file storage quotas are separate from its database quota; check [current pricing](https://supabase.com/pricing) against the actual media inventory.
+PostgreSQL stores metadata and paths. Production stores newly uploaded MP4 files and thumbnails in the private Supabase Storage bucket. The bundled media, avatars and profile banners use the local media store. Follow the [shared video setup](SHARED_VIDEO_STORAGE.md) for the two Storage variables and recovery of uploads from older local volumes.
 
 Google login is separate from database hosting. Existing ProTube account/password sessions remain in use; this change does not implement Google OAuth or Supabase Auth.
 

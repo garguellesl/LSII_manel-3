@@ -25,15 +25,16 @@
 
 #### Env variables configuration
 
-For Docker delivery, copy `.env.example` to `.env` and set the private database password. Keep `.env` out of Git.
+For Docker delivery, copy `.env.example` to `.env` and fill in the database password and the two Storage settings. Keep `.env` out of Git.
 
 * Required Compose variables: `SUPABASE_DB_HOST`, `SUPABASE_DB_USER`, `SUPABASE_DB_PASSWORD`. The template provides the shared non-secret connection settings.
+* Required shared video settings: `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_STORAGE_PASSWORD`. The team prepares these values and the private Storage bucket before delivery.
 * Optional database settings: `SUPABASE_DB_PORT` (default `5432`) and `SUPABASE_DB_NAME` (default `postgres`). Compose maps these settings to the backend's `ENV_PROTUBE_DB_*` variables.
-* Optional media location: `PROTUBE_MEDIA_DIR` (default `./videos`). Compose mounts the store and sets `ENV_PROTUBE_STORE_DIR` inside the container; uploaded files persist in the `uploaded_media` volume.
+* Optional media location: `PROTUBE_MEDIA_DIR` (default `./videos`). Compose mounts the sample media locally. Supabase Storage serves uploaded videos and their thumbnails.
 * Optional HTTP port: `PROTUBE_HTTP_PORT` (default `8080`).
 * Optional Google login: `ENV_PROTUBE_GOOGLE_ENABLED=true`, `ENV_PROTUBE_GOOGLE_CLIENT_ID` and `ENV_PROTUBE_GOOGLE_CLIENT_SECRET`. `ENV_PROTUBE_GOOGLE_REDIRECT_URI` can override the callback URI. See [Google login setup](docs/GOOGLE_LOGIN.md).
 
-See [shared database setup](docs/SHARED_DATABASE.md) and [development configuration](DEVELOPMENT.md) for running the backend outside Compose.
+See the [shared video setup](docs/SHARED_VIDEO_STORAGE.md), [shared database setup](docs/SHARED_DATABASE.md) and [development configuration](DEVELOPMENT.md).
 
 #### How to run the project
 
@@ -43,7 +44,7 @@ With Docker Desktop running, complete `.env` as described above and make the ori
 docker compose up --build -d --wait
 ```
 
-Open `http://localhost:8080` (or the configured HTTP port). The application connects to the shared Supabase database; media files remain on the serving machine. See [delivery instructions](README.md#run-the-complete-application-with-docker-class-delivery).
+Open `http://localhost:8080` (or the configured HTTP port). The application connects to Supabase for the database and uploaded videos. See the [delivery instructions](README.md#run-the-complete-application-with-docker-class-delivery).
 
 ### Improvements
 

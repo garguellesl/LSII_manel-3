@@ -2,7 +2,7 @@
 
 Accede a **Subir vídeo** tras registrarte o iniciar sesión. /upload redirige a login y vuelve al formulario al autenticar. Campos: título obligatorio (trim, 255 caracteres), descripción opcional, categoría obligatoria, etiquetas existentes opcionales (máximo 40) y miniatura opcional.
 
-- MP4 no vacío: hasta 100 MiB inclusive (104.857.600 bytes). Se valida la estructura; no hay transcodificación ni garantía para cualquier codec.
+- MP4 no vacío. El máximo es de 50 MB (50.000.000 bytes) en Production y 100 MiB (104.857.600 bytes) en local. El formulario consulta el límite del backend. Se valida la estructura y la reproducción depende del códec del archivo.
 - JPG/PNG no vacío: hasta 5 MiB inclusive (5.242.880 bytes), decodificable y hasta 25 megapíxeles.
 - La petición multipart admite 110 MiB en total, para incluir vídeo, miniatura y metadatos. Un proxy frontal debe permitir al menos ese tamaño.
 - La transferencia muestra progreso y luego procesamiento; el éxito solo llega al confirmar BD y archivos. Ante errores el formulario conserva el borrador. Evitar volver a enviar una petición cuyo resultado de red sea incierto sin comprobar antes el catálogo.
