@@ -241,3 +241,36 @@
   border-radius: 6px;
   padding: 5px 7px;
 }
+
+/* A dark pastel backdrop after the collective Jordi hack; content surfaces stay light. */
+:root[data-party-hacked='true'] .party-lava {
+  background: #292839;
+  filter: none;
+}
+:root[data-party-hacked='true'] .party-lava-blob {
+  opacity: 0.95;
+}
+:root[data-party-hacked='true'] .App--party .language-selector,
+:root[data-party-hacked='true'] .App--party .catalog-heading,
+:root[data-party-hacked='true'] .App--party .App-header label {
+  background: #fffaf6;
+  color: #302e45;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+:root[data-party-hacked='true'] .App--party .empty-search-message {
+  color: #fffaf6;
+}
+
+/* Stretch the banner instead of centering its intrinsic width in the page flex column. */
+.App--party .app-banner {
+  width: 100%;
+  align-self: stretch;
+}
+.App--party .header-toolbar {
+  justify-content: space-between;
+}
+.App--party .header-brand-controls {
+  margin-right: auto;
+  justify-content: flex-start;
+}

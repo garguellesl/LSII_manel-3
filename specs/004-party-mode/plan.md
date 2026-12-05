@@ -76,3 +76,14 @@ ChristmasTree recibe side left/right. Nieve mantiene un conjunto fijo de 240 nod
 ## Corrección Rick Roll e idiomas (2026-12-02)
 
 Fallo reproducido con prueba en ruso: partyMessages solo contenía es/ca/en; Interlude accedía a messages.title sobre undefined. Completar seis idiomas ausentes y tipar el diccionario como Record<Locale, InterludeMessages> para exigir cobertura al añadir idiomas. Prueba parametrizada de dos pares en todos los idiomas. No cambios de contador, recursos, API o efectos.
+
+## Jordi bailando (2026-12-04)
+
+PartyDancers usa cuatro figuras SVG con camiseta, extremidades articuladas y las tres imágenes originales como assets locales de UI. Recorte visual de la foto mediante clip-path SVG/CSS, sin generar otra identidad. PartyEffects conserva un boolean independiente y amplía el detector existente. Trayectorias WAAPI con destinos aleatorios dentro del viewport, nuevo destino al terminar y cancelación al desmontar/cambiar movimiento reducido/redimensionar. CSS anima baile; dos muñecos en móvil. No dependencias, APIs, subida de vídeos ni cambios al modo normal. Pruebas de clave, exclusiones, coexistencia y limpieza; build, Jest, lint y navegador aislado con comprobación visual.
+
+### RF-16: portátil interactivo
+PartyDancers convierte figuras en botones, estado active/celebrating con bloqueo síncrono ref. Pausa WAAPI del seleccionado; dos timers con limpieza para cambio de paleta a 2500ms y reanudación a 3500ms. Portátil SVG, manos y líneas de código CSS; explosión decorativa acotada al muñeco. Callback estable PartyEffects cambia los cuatro colores entre paletas contrastadas sin remontar blobs ni modificar superficies de contenido. El resto de la capa sigue pointer-events none. Pruebas de exclusión mutua, cancelación, cambio de fondo/reinicio y teclado; navegador con clic real, movimiento/reanudación y reduced motion.
+
+RF-16 ampliado: pausar/reanudar el mapa completo de trayectorias; active indica secuencia global y origen de burbuja. Timers 1500/2500/3500ms con limpieza. Todos muestran portátil/enfado SVG. Burbuja fixed de diámetro 300vmax con centro en coordenadas del botón, escala hasta cubrir esquinas y fade al cambiar paleta. Paletas de baja luminosidad y base oscura; clase temporal data-party-hacked para texto sobre fondo expuesto, conservando superficies. Pruebas actualizadas para cuatro portátiles, pausa global, burbuja única, geometría viewport, paleta y reset.
+
+Alternancia palette -1/0 con callback estable; capturar intención de burbuja clara al comenzar para conservarla tras cambiar paleta. CSS cabecera limitado a .App--party y dimensiones clamp del muñeco multiplicadas por 1,30, manteniendo cálculo de límites. Verificar dos ciclos, posición de cabecera y tamaños en navegador.

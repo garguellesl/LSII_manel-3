@@ -351,4 +351,94 @@ describe('PartyEffects', () => {
     for (const key of 'navidad') fireEvent.keyDown(document.body, { key, ctrlKey: true });
     expect(document.querySelector('.party-snow')).toBeNull();
   });
+  it('toggles Jordi independently, ignores editable fields and clears on Escape and exit', () => {
+    const { unmount } = render(
+      <StrictMode>
+        <PartyEffects />
+      </StrictMode>
+    );
+    expect(document.querySelector('.party-dancers')).toBeNull();
+    for (const tag of ['input', 'textarea', 'select', 'div']) {
+      const field = document.createElement(tag);
+      if (tag === 'div') field.setAttribute('contenteditable', 'true');
+      document.body.append(field);
+      typeSecret(field, 'Jordi');
+      expect(document.querySelector('.party-dancers')).toBeNull();
+      field.remove();
+    }
+    typeSecret(document.body, 'jor');
+    act(() => jest.advanceTimersByTime(2100));
+    typeSecret(document.body, 'di');
+    expect(document.querySelector('.party-dancers')).toBeNull();
+    typeSecret(document.body, 'JoRdI');
+    expect(document.querySelectorAll('.party-dancer')).toHaveLength(4);
+    expect(document.querySelectorAll('image[href="/party/jordi/logo-one.png"]')).toHaveLength(4);
+    expect(document.querySelectorAll('image[href="/party/jordi/logo-two.png"]')).toHaveLength(4);
+    typeSecret(document.body, 'navidad');
+    typeSecret(document.body, 'protube');
+    typeSecret(document.body, 'jordi');
+    expect(document.querySelector('.party-dancers')).toBeNull();
+    expect(document.querySelector('.party-snow')).not.toBeNull();
+    expect(document.documentElement).toHaveAttribute('data-party-extreme');
+    typeSecret(document.body, 'jordi');
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(document.querySelector('.party-dancers')).toBeNull();
+    expect(document.querySelector('.party-snow')).toBeNull();
+    typeSecret(document.body, 'jordi');
+    unmount();
+    expect(document.querySelector('.party-dancers')).toBeNull();
+    expect(jest.getTimerCount()).toBe(0);
+  });
+  it('makes all Jordis code in one sequence, inflates a bubble, changes palette and resets on Escape', () => {
+    const { getByRole } = render(<PartyEffects />);
+    typeSecret(document.body, 'jordi');
+    const colors = () =>
+      [...document.querySelectorAll<HTMLElement>('.party-lava-blob')].map((el) => el.style.background);
+    const original = colors();
+    fireEvent.click(getByRole('button', { name: 'Jordi 1' }));
+    fireEvent.click(getByRole('button', { name: 'Jordi 2' }));
+    expect(document.querySelectorAll('.party-laptop')).toHaveLength(4);
+    expect(document.querySelectorAll('.party-angry')).toHaveLength(4);
+    expect(getByRole('button', { name: 'Jordi 1' })).toHaveAttribute('aria-busy', 'true');
+    act(() => jest.advanceTimersByTime(1500));
+    expect(document.querySelectorAll('.party-hack-bubble')).toHaveLength(1);
+    act(() => jest.advanceTimersByTime(999));
+    expect(colors()).toEqual(original);
+    act(() => jest.advanceTimersByTime(1));
+    expect(colors()).not.toEqual(original);
+    expect(document.querySelector('.party-hack-bubble--pop')).not.toBeNull();
+    expect(document.documentElement).toHaveAttribute('data-party-hacked', 'true');
+    act(() => jest.advanceTimersByTime(1000));
+    expect(document.querySelector('.party-laptop')).toBeNull();
+    expect(getByRole('button', { name: 'Jordi 1' })).toHaveAttribute('aria-busy', 'false');
+    fireEvent.click(getByRole('button', { name: 'Jordi 2' }));
+    act(() => jest.advanceTimersByTime(1500));
+    expect(document.querySelector('.party-hack-bubble--light')).not.toBeNull();
+    act(() => jest.advanceTimersByTime(1000));
+    expect(colors()).toEqual(original);
+    expect(document.querySelector('.party-hack-bubble--light.party-hack-bubble--pop')).not.toBeNull();
+    expect(document.documentElement).not.toHaveAttribute('data-party-hacked');
+    act(() => jest.advanceTimersByTime(1000));
+    fireEvent.click(getByRole('button', { name: 'Jordi 1' }));
+    act(() => jest.advanceTimersByTime(2500));
+    expect(colors()).not.toEqual(original);
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(colors()).toEqual(original);
+    expect(document.documentElement).not.toHaveAttribute('data-party-hacked');
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('cancels a pending Jordi hack when toggled off or unmounted', () => {
+    const { getByRole, unmount } = render(<PartyEffects />);
+    typeSecret(document.body, 'jordi');
+    fireEvent.click(getByRole('button', { name: 'Jordi 1' }));
+    typeSecret(document.body, 'jordi');
+    expect(jest.getTimerCount()).toBe(0);
+    act(() => jest.advanceTimersByTime(4000));
+    expect(document.querySelector('.party-hack-bubble')).toBeNull();
+    typeSecret(document.body, 'jordi');
+    fireEvent.click(getByRole('button', { name: 'Jordi 1' }));
+    unmount();
+    expect(jest.getTimerCount()).toBe(0);
+  });
 });

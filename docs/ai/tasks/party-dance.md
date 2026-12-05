@@ -1,0 +1,13 @@
+# Jordi bailando
+
+Responsable local Codex; rama feat/fiesta-mode-dance desde feat/upgrade-upload-videos, árbol limpio al comenzar. Usuario confirma que nadie está modificando PartyEffects. PR remotas no consultadas: gh no disponible. Estado in_progress. Alcance: PartyEffects y sus tests, PartyDancers/CSS/assets nuevos, spec 004 y trazabilidad. Sin backend, contratos API o dependencias. Requisitos y plan: specs/004-party-mode. Siguiente paso: implementar y verificar RF-15.
+
+Estado review local. Implementado RF-15 con tres assets originales proporcionados por el usuario, camiseta con ambos logos y cuatro figuras SVG (dos móvil). Rutas aleatorias WAAPI, baile CSS, cancelación por movimiento reducido/resize/desmontaje. Detector Jordi independiente y compatible con Navidad/ProTube. Validación y límites en spec 004/tasks.md: build/lint y 522 pruebas pasan, navegador aislado y capturas revisadas. No despliegue Docker ni backend real verificado; preview 4175 responde pero catálogo real devuelve 500 desde proxy. Sin commit/push. Siguiente paso: revisión del usuario y arranque de su backend local para probar con catálogo real.
+
+RF-16 autorizado 2026-12-04: portátil interactivo y cambio de paleta. Estado in_progress; mismo alcance y rama, preservar cambios anteriores. Sin cambios API/dependencias.
+
+RF-16 terminado; estado review local. Jordi es botón accesible que pausa su trayectoria al activarse; portátil SVG y tecleo, explosión y cambio de paleta tras 2,5s, reanudación a 3,5s. Bloqueo de secuencias simultáneas; temporizadores y animaciones se limpian al salir. Paletas mantienen superficies de contenido. Build/lint y 524 pruebas pasan; navegador y capturas revisados (evidencia spec 004/tasks.md). Previsualización local 4175 actualizada, backend simulado en QA, sin Docker/commit/push. Prompt 53 pendiente de revisión de equipo.
+
+Ampliación RF-16 completada (2026-12-04): clic en uno pausa/programa todos con enfado rojo y vapor; burbuja única nace a 1500ms, cubre viewport y estalla a 2500ms, todos vuelven a correr a 3500ms. Paletas pastel oscuras y base oscura; etiquetas/encabezados conservan superficies claras. Misma rama, estado review local. Build/lint, 524 pruebas y QA visual pasan; detalle spec 004/tasks.md. Prompt 54 pendiente de revisión de equipo. Preview 4175 actualizada, sin despliegue Docker/commit/push.
+
+Ajustes 2026-12-04 completados: clics alternan oscuro/claro original con burbuja clara al volver; cabecera de fiesta alineada arriba izquierda mediante banner de ancho completo; muñecos x1,30 (clamp 117px/13vw/188,5px). Build/lint/524 pruebas y navegador escritorio/móvil pasan. Preview 4175 actualizada, sin despliegue Docker/commit/push. Prompt 55, evidencia en spec 004/tasks.md. Estado review local.
