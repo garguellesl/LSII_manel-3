@@ -1,8 +1,14 @@
+import { PartyDancers } from './PartyDancers';
 import { PartyChristmas } from './PartyChristmas';
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 
 const COLORS = ['#f29c9c', '#8fbdf1', '#f3d978', '#8bceac'];
+const HACK_PALETTES = [
+  ['#715079', '#435d83', '#806456', '#426b67'],
+  ['#895b60', '#776338', '#594b78', '#4b6269'],
+  ['#3f706b', '#4b547e', '#68704c', '#765571'],
+];
 const MAX_BURSTS = 8;
 const BURST_DURATION = 900;
 
@@ -28,6 +34,16 @@ function fireworkStyle(): CSSProperties {
 
 export function PartyEffects() {
   const lava = useRef<HTMLDivElement>(null);
+  const [palette, setPalette] = useState(-1);
+  const hackPalette = useCallback(() => setPalette((current) => (current >= 0 ? -1 : 0)), []);
+  const [dancers, setDancers] = useState(false);
+  useLayoutEffect(() => {
+    if (dancers && palette >= 0) document.documentElement.dataset.partyHacked = 'true';
+    else delete document.documentElement.dataset.partyHacked;
+    return () => {
+      delete document.documentElement.dataset.partyHacked;
+    };
+  }, [dancers, palette]);
   const [christmas, setChristmas] = useState(false);
   const [level, setLevel] = useState<'off' | 'turbo' | 'extreme'>('off');
   const turbo = level !== 'off';
@@ -57,6 +73,8 @@ export function PartyEffects() {
         sequence = '';
         setLevel('off');
         setChristmas(false);
+        setDancers(false);
+        setPalette(-1);
         return;
       }
       if (event.repeat || event.key === 'Shift') return;
@@ -68,7 +86,11 @@ export function PartyEffects() {
       if (now - lastKey > 2000) sequence = '';
       lastKey = now;
       sequence = (sequence + event.key.toLowerCase()).slice(-SECRET.length);
-      if (sequence.endsWith('navidad')) {
+      if (sequence.endsWith('jordi')) {
+        setPalette(-1);
+        setDancers((value) => !value);
+        sequence = '';
+      } else if (sequence.endsWith('navidad')) {
         setChristmas((value) => !value);
         sequence = '';
       } else if (sequence.endsWith(EXTREME_SECRET)) {
@@ -256,9 +278,9 @@ export function PartyEffects() {
   return createPortal(
     <>
       <div className="party-lava" ref={lava} aria-hidden="true">
-        {COLORS.map((color, index) => (
+        {(dancers && palette >= 0 ? HACK_PALETTES[palette] : COLORS).map((color, index) => (
           <div
-            key={color}
+            key={index}
             className="party-lava-blob"
             style={{
               background: color,
@@ -296,6 +318,7 @@ export function PartyEffects() {
         ))}
       </div>
       {christmas && <PartyChristmas />}
+      {dancers && <PartyDancers onHack={hackPalette} dark={palette >= 0} />}
       <div className="party-confetti" aria-hidden="true">
         {bursts.map((item) => (
           <div key={item.id} className="party-burst" style={{ left: item.x, top: item.y }}>

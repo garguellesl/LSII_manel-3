@@ -168,3 +168,11 @@ Decoración navideña ampliada: 240 copos, árboles a izquierda/derecha y gnomos
 
 
 Rick Roll: corregida integración con los ocho idiomas de fiesta. partyMessages ahora cubre todo Locale; la versión es/ca/en anterior provocaba TypeError al segundo inicio en ru/eu/gl/es-x-andaluz/pt/es-AR. Contador sin cambios, regresión sobre dos pares en todos los idiomas. Evidencia en spec 004/tasks.md.
+
+Jordi (2026-12-04, feat/fiesta-mode-dance): clave Jordi fuera de campos editables en fiesta alterna PartyDancers, cuatro muñecos SVG con foto de perfil y dos logos originales de camiseta (dos móvil). Trayectorias aleatorias WAAPI y baile CSS; no interceptan clics. Repetir/Escape/salir eliminan; movimiento reducido estático. Evidencia y límites en spec 004/tasks.md y tasks/party-dance.md.
+
+Ampliación Jordi RF-16: figuras interactivas (solo botones capturan clics), portátil y tecleo durante 2,5s, explosión/cambio de paleta de lava y reanudación a 3,5s. Una secuencia a la vez; Escape/repetir/salir limpian y restauran paleta base. Accesible por teclado, movimiento reducido sin animación. Evidencia en spec 004/tasks.md.
+
+RF-16 ampliado: clicar un Jordi detiene y pone a todos a programar con símbolos de enfado. Burbuja global (1500–2500ms), estallido cambia lava/base a pastel oscuro; reanudación global a 3500ms. Data-party-hacked temporal preserva contraste de texto expuesto con superficies claras. Sustituye la secuencia individual anterior; evidencia en spec 004/tasks.md.
+
+Jordi: alternancia oscuro/claro original con burbuja clara de retorno; dimensiones x1,30; banner fiesta de ancho completo mantiene logo/modo/idioma arriba izquierda. Modo normal sin cambios. Ver evidencia spec 004/tasks.md.
