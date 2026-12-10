@@ -40,14 +40,8 @@ public class VideoSearchRepositoryImpl implements VideoSearchRepository {
         var title = cb.lower(video.<String>get("title"));
         var textRank = cb.<Integer>selectCase().when(cb.equal(title, query), 0)
                 .when(cb.gt(cb.locate(title, query), 0), 1).otherwise(2);
-        rows.select(video).where(filters(cb, video, query, matches, audience));
-        if (matches.isEmpty()) {
-            // PostgreSQL treats ORDER BY 0 as an invalid ordinal. Avoid emitting the
-            // literal zero relevance score when there are no tag predicates to rank.
-            rows.orderBy(cb.asc(textRank), cb.asc(video.get("id")));
-        } else {
-            rows.orderBy(cb.desc(score), cb.asc(textRank), cb.asc(video.get("id")));
-        }
+        rows.select(video).where(filters(cb, video, query, matches, audience))
+                .orderBy(cb.desc(score), cb.asc(textRank), cb.asc(video.get("id")));
         // Correlated COUNTs include zeros and cannot multiply rows through tags or reactions.
         if ("likes".equals(sort)) {
             var likes = rows.subquery(Long.class);
