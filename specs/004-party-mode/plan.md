@@ -89,3 +89,5 @@ RF-16 ampliado: pausar/reanudar el mapa completo de trayectorias; active indica 
 Alternancia palette -1/0 con callback estable; capturar intención de burbuja clara al comenzar para conservarla tras cambiar paleta. CSS cabecera limitado a .App--party y dimensiones clamp del muñeco multiplicadas por 1,30, manteniendo cálculo de límites. Verificar dos ciclos, posición de cabecera y tamaños en navegador.
 
 LanguageSelector party solo ofrece ru/gl/ca/pt/es-AR/en; partyLocales y catálogos permanecen completos internamente para no alterar mensajes de interludio aún en ruso/eu/andaluz; navegación de fiesta deja de listarlos.
+
+Corrección del sorteo: exportar availablePartyLocales con los seis idiomas visibles y usarla para el inicio aleatorio. Mantener PartyLocale para compatibilidad de traducciones. Verificar cada intervalo del sorteo y sus límites.

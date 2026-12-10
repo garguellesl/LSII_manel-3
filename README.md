@@ -182,7 +182,7 @@ En la página principal, usa **Modo fiesta** para activar la experiencia especia
 
 La búsqueda de fiesta muestra visualmente las letras en orden inverso (por ejemplo, `hola` se ve como `aloh`), pero conserva el texto original para buscar. Cambiar de modo borra el texto de búsqueda y reinicia la página; mantiene las etiquetas, el público y el orden seleccionados.
 
-El selector de fiesta ofrece ruso, gallego, catalán, portugués, argentino e inglés. Al entrar, la aplicación elige un idioma al azar. La interfaz cambia con el idioma y, cuando hay vídeos configurados, aparece primero una fila **Destacados** y debajo el catálogo recomendado. Los destacados se cargan por ID desde el backend; para cambiarlos, edita `frontend/src/partyVideos.ts`.
+El selector de fiesta ofrece ruso, gallego, catalán, portugués, argentino e inglés. Al entrar, la aplicación elige al azar únicamente entre esos seis idiomas. Euskera y andaluz quedan excluidos del sorteo y del selector. Al volver al modo normal, el idioma pasa a catalán. La interfaz cambia con el idioma y, cuando hay vídeos configurados, aparece primero una fila **Destacados** y debajo el catálogo recomendado. Los destacados se cargan por ID desde el backend; para cambiarlos, edita `frontend/src/partyVideos.ts`.
 
 | Idioma | IDs destacados configurados |
 | --- | --- |
@@ -208,7 +208,6 @@ Pulsa **Escape** para desactivar las palabras ocultas y sus efectos. Las animaci
 
 El modo fiesta también muestra un interludio de Rick Roll después de cada dos inicios de vídeo. Al terminar o saltarlo, continúa el vídeo elegido. Si el vídeo de broma no está configurado o disponible, la reproducción normal sigue adelante; si el navegador bloquea el inicio automático, aparece un botón para reproducirlo manualmente.
 
-> **Nota de idiomas:** aunque euskera y andaluz no aparecen en el selector, la lista interna usada para elegir al azar todavía los incluye. Por eso el modo puede arrancar ocasionalmente en uno de esos idiomas. Las traducciones siguen en `frontend/src/i18n/partyCatalogues.ts`.
 
 ### Improvements
 

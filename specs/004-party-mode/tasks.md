@@ -204,3 +204,7 @@ Docker actualizado 2026-12-10: imagen protube:local reconstruida y servicio 8080
 Verificación final de idiomas/centrado (2026-12-10): test del selector 18 pruebas correctas; bundle Docker sin Euskara/Andaluz, contiene los 18 IDs y party-featured-grid en JS/CSS; 18 endpoints disponibles. Docker healthy. Build producción frontend correcto.
 
 Corrección catálogo recomendado (2026-12-10): entrar/salir de fiesta vacía query, tags, audiencia, orden y página para cargar el catálogo general sin filtros heredados. Reproducción anterior confirmó endpoint con 102 vídeos y UI con fila Featured + Recommended catalogue/27 enlaces; filtros persistentes podían vaciar la segunda fila. Corrección desplegada en Docker; contenedor healthy y API devuelve 102/24. No se repitió Jest/build local por el cambio pequeño; Docker build:prod compiló TypeScript/Vite correctamente.
+
+## Sorteo de idiomas (2026-12-10)
+
+Implementado availablePartyLocales: ru/gl/ca/pt/es-AR/en. README actualizado. Build correcto; Jest: 61 suites, 523 pruebas y un snapshot pasan. Lint correcto tras ajustar formato.

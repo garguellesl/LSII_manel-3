@@ -5,6 +5,7 @@ import type { TranslationKey } from './catalogues';
 export type NormalLocale = 'es' | 'ca' | 'en';
 export const partyLocales = ['ru', 'eu', 'gl', 'es-x-andaluz', 'ca', 'pt', 'es-AR', 'en'] as const;
 export type PartyLocale = (typeof partyLocales)[number];
+export const availablePartyLocales = ['ru', 'gl', 'ca', 'pt', 'es-AR', 'en'] as const satisfies readonly PartyLocale[];
 export type Locale = NormalLocale | PartyLocale;
 let partyActive = false;
 type Parameters = Record<string, string | number>;
@@ -148,7 +149,7 @@ export function isLocale(value: unknown): value is Locale {
 export function setPartyLocaleMode(active: boolean) {
   if (active === partyActive) return;
   partyActive = active;
-  if (active) publish(partyLocales[Math.floor(Math.random() * partyLocales.length)]);
+  if (active) publish(availablePartyLocales[Math.floor(Math.random() * availablePartyLocales.length)]);
   else setLocale('ca');
 }
 
