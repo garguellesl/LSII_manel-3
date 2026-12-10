@@ -99,3 +99,5 @@ Al pulsar cualquier Jordi, todos se detienen y programan juntos con marcas rojas
 RF-16 ajuste autorizado: clics sucesivos alternan fondo oscuro y paleta original clara; al volver, burbuja clara durante toda la secuencia. Cabecera de fiesta (logo/modo/idioma) arriba a la izquierda sin alterar modo normal. Jordis 1,30 veces su tamaño anterior en escritorio/móvil.
 
 Idiomas de fiesta actualizados (2026-12-10): retirar euskera y andaluz del selector. Mantener ruso, gallego, catalán, portugués, argentino e inglés.
+
+Al entrar en fiesta, el sorteo también debe excluir euskera y andaluz y elegir únicamente uno de esos seis idiomas.

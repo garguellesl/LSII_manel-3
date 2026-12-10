@@ -3,6 +3,7 @@ import { LanguageSelector } from '../../components/LanguageSelector';
 import { catalogues, es } from '../catalogues';
 import {
   partyLocales,
+  availablePartyLocales,
   setPartyLocaleMode,
   getLocale,
   setLocale,
@@ -28,12 +29,22 @@ describe('Party language isolation', () => {
       expect(catalogues[locale][key]).not.toMatch(/ZXQ|QXZ|98765/);
     }
   });
-  it.each(partyLocales)('can start randomly in %s and formats numbers and dates', (locale) => {
-    jest.spyOn(Math, 'random').mockReturnValue((partyLocales.indexOf(locale) + 0.1) / partyLocales.length);
+  it.each(['ru', 'gl', 'ca', 'pt', 'es-AR', 'en'])(
+    'can start randomly in %s and formats numbers and dates',
+    (locale) => {
+      const index = ['ru', 'gl', 'ca', 'pt', 'es-AR', 'en'].indexOf(locale);
+      jest.spyOn(Math, 'random').mockReturnValue((index + 0.1) / 6);
+      setPartyLocaleMode(true);
+      expect(getLocale()).toBe(locale);
+      expect(formatNumber(1234)).toBeTruthy();
+      expect(formatDate('2026-11-30')).toBeTruthy();
+    }
+  );
+  it('limits the random pool to the visible languages, including its upper boundary', () => {
+    expect(availablePartyLocales).toEqual(['ru', 'gl', 'ca', 'pt', 'es-AR', 'en']);
+    jest.spyOn(Math, 'random').mockReturnValue(0.999999);
     setPartyLocaleMode(true);
-    expect(getLocale()).toBe(locale);
-    expect(formatNumber(1234)).toBeTruthy();
-    expect(formatDate('2026-11-30')).toBeTruthy();
+    expect(getLocale()).toBe('en');
   });
   it('keeps party selection through account changes and restores Catalan on exit', () => {
     setAccountLocale({ id: 99901, preferredLanguage: 'en' });
