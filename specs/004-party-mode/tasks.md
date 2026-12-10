@@ -185,3 +185,22 @@ Evidencia RF-16 ampliado: build y lint pasan; 61 suites/524 pruebas/1 snapshot c
 
 
 Evidencia alternancia/cabecera/tamaño: build y lint pasan; 61 suites/524 pruebas/1 snapshot con cobertura pasan. Regresión verifica retorno exacto a colores originales, burbuja clara conservada al estallar, tercer ciclo oscuro y Escape. Chromium aislado con build real/API simulada verifica dos ciclos, retorno de paleta, cabecera x<65px escritorio y <=20px móvil, ancho de Jordi 166,4px a viewport 1280 y 117px móvil (x1,30), sin scroll horizontal. Capturas revisadas. Sin despliegue Docker ni backend real.
+
+## Destacados configurados (2026-12-10)
+Usuario aporta los IDs y orden: gl 86/82/87; es-AR 98/99/100; ca 89/90; pt 97/96; ru 85/92/91; en 88/103/102. eu y es-x-andaluz pendientes. Configuración de frontend/src/partyVideos.ts; fixtures del test PartyFeatured aislados de estos datos. Los 16 IDs responden correctamente desde GET público localhost:8080/api/videos/{id}; 82 corresponde a «Es el alcalde...». Esto configura destacados por idioma, no exclusión del catálogo normal. Verificaciones frontend en curso.
+
+Verificación terminada: npm run build y npm run lint pasan; npm run test -- --coverage --watchAll=false --ci --maxWorkers=2: 61 suites/524 pruebas/1 snapshot pasan. git diff --check correcto. Configuración de datos contrastada con API real, sin despliegue Docker ni prueba visual del contenedor actualizado.
+
+Ampliación 2026-12-10: catalán 89/90/104 y portugués 97/96/105. Ambos nuevos IDs verificados por API local.
+
+Verificación posterior a 104/105: build, lint y Jest completo con cobertura correctos. Sin despliegue.
+
+- [x] Retirar vasco/andaluz del selector de fiesta; conservar locales internos y verificar selector/compilación.
+
+Idiomas retirados únicamente del selector visible; catálogos internos conservados. Seis idiomas disponibles: ru/gl/ca/pt/es-AR/en.
+
+Docker actualizado 2026-12-10: imagen protube:local reconstruida y servicio 8080 healthy. Bundle servido index-teqHcZ3h.js omite etiquetas Euskara/Andaluz e incluye todos los IDs; endpoint público devuelve correctamente los 18 vídeos configurados.
+
+Verificación final de idiomas/centrado (2026-12-10): test del selector 18 pruebas correctas; bundle Docker sin Euskara/Andaluz, contiene los 18 IDs y party-featured-grid en JS/CSS; 18 endpoints disponibles. Docker healthy. Build producción frontend correcto.
+
+Corrección catálogo recomendado (2026-12-10): entrar/salir de fiesta vacía query, tags, audiencia, orden y página para cargar el catálogo general sin filtros heredados. Reproducción anterior confirmó endpoint con 102 vídeos y UI con fila Featured + Recommended catalogue/27 enlaces; filtros persistentes podían vaciar la segunda fila. Corrección desplegada en Docker; contenedor healthy y API devuelve 102/24. No se repitió Jest/build local por el cambio pequeño; Docker build:prod compiló TypeScript/Vite correctamente.

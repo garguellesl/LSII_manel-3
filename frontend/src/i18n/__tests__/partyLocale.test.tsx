@@ -51,11 +51,16 @@ describe('Party language isolation', () => {
     setLocale('ru');
     expect(getLocale()).toBe('ca');
   });
-  it('offers exactly eight party languages and the original three in normal mode', () => {
+  it('offers six selected party languages and the original three in normal mode', () => {
     setPartyLocaleMode(true);
     const { rerender } = render(<LanguageSelector partyMode />);
     expect(screen.getAllByRole('option').map((option) => (option as HTMLOptionElement).value)).toEqual([
-      ...partyLocales,
+      'ru',
+      'gl',
+      'ca',
+      'pt',
+      'es-AR',
+      'en',
     ]);
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'gl' } });
     expect(t('party.recommended')).toBe('Catálogo recomendado');

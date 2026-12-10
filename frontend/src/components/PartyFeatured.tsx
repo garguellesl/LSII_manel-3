@@ -22,7 +22,7 @@ export function PartyFeatured() {
         </div>
       )}
       {result.status === 'success' && (
-        <ul className="video-grid">
+        <ul className="video-grid party-featured-grid">
           {result.data.map((video) => (
             <VideoCard key={video.id} video={video} />
           ))}

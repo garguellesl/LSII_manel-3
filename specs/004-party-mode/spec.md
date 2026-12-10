@@ -97,3 +97,5 @@ Al pulsar/tocar un Jordi en fiesta, se detiene, saca un portátil y teclea con l
 Al pulsar cualquier Jordi, todos se detienen y programan juntos con marcas rojas de enfado sobre sus cabezas. Una sola secuencia global: a 1500ms nace una burbuja en el Jordi pulsado; crece hasta cubrir todo el viewport a 2500ms y explota, dejando paletas pastel oscuras y base oscura claramente diferentes. Todos reanudan a 3500ms. Mantener controles legibles, Escape/repetir/salir limpian; movimiento reducido sin expansión. Sustituye la secuencia individual y explosión pequeña anteriores.
 
 RF-16 ajuste autorizado: clics sucesivos alternan fondo oscuro y paleta original clara; al volver, burbuja clara durante toda la secuencia. Cabecera de fiesta (logo/modo/idioma) arriba a la izquierda sin alterar modo normal. Jordis 1,30 veces su tamaño anterior en escritorio/móvil.
+
+Idiomas de fiesta actualizados (2026-12-10): retirar euskera y andaluz del selector. Mantener ruso, gallego, catalán, portugués, argentino e inglés.
