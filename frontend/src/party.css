@@ -274,3 +274,15 @@
   margin-right: auto;
   justify-content: flex-start;
 }
+
+/* Keep a short row of featured videos centered as a group. */
+.App--party .party-featured-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  margin-inline: auto;
+}
+.App--party .party-featured-grid > .video-card {
+  flex: 0 1 min(100%, 22rem);
+}

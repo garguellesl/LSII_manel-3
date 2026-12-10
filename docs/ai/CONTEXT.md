@@ -176,3 +176,15 @@ Ampliación Jordi RF-16: figuras interactivas (solo botones capturan clics), por
 RF-16 ampliado: clicar un Jordi detiene y pone a todos a programar con símbolos de enfado. Burbuja global (1500–2500ms), estallido cambia lava/base a pastel oscuro; reanudación global a 3500ms. Data-party-hacked temporal preserva contraste de texto expuesto con superficies claras. Sustituye la secuencia individual anterior; evidencia en spec 004/tasks.md.
 
 Jordi: alternancia oscuro/claro original con burbuja clara de retorno; dimensiones x1,30; banner fiesta de ancho completo mantiene logo/modo/idioma arriba izquierda. Modo normal sin cambios. Ver evidencia spec 004/tasks.md.
+
+Destacados de fiesta configurados (2026-12-10): gl 86/82/87, es-AR 98/99/100, ca 89/90, pt 97/96, ru 85/92/91, en 88/103/102. Los 16 IDs verificados por API local. eu/es-x-andaluz pendientes. Sustituye el estado histórico de arrays vacíos; no implica exclusión del catálogo normal. Ver tasks/party-featured-ids.md.
+
+Destacados completados: catalán [89,90,104] y portugués [97,96,105]; terceros IDs confirmados por API local.
+
+Docker local actualizado 2026-12-10 con destacados y selector sin vasco/andaluz; servicio 8080 saludable. Se validaron bundle y 18 IDs.
+
+Modo fiesta disponible ahora en seis idiomas: ruso, gallego, catalán, portugués, argentino e inglés. Vasco/andaluz retirados del selector. Docker local actualizado con 18 IDs y saludable (2026-12-10).
+
+Corrección desplegada: LanguageSelector party ahora contiene ru/gl/ca/pt/es-AR/en (vasco y andaluz removidos de la fuente); PartyFeatured grid centrada. Docker sirve assets index-B5HSUCzl.js/index-vXi8-9fY.css, sin Euskara/Andaluz, IDs presentes; 18 endpoints y contenedor healthy.
+
+Al alternar normal/fiesta se reinician query y filtros (tags, audiencia, orden, página) para mostrar el catálogo recomendado completo. Desplegado en Docker, healthy; backend devuelve 102 vídeos.

@@ -7,9 +7,7 @@ const normal = [
 ];
 const party = [
   ['ru', 'Русский'],
-  ['eu', 'Euskara'],
   ['gl', 'Galego'],
-  ['es-x-andaluz', 'Andaluz'],
   ['ca', 'Català'],
   ['pt', 'Português'],
   ['es-AR', 'Argentino'],

@@ -6,6 +6,10 @@ import { partyVideoIds } from '../../partyVideos';
 import { setLocale, setPartyLocaleMode } from '../../i18n/locale';
 
 jest.mock('axios');
+// Test fixtures are independent from the uploaded videos configured for the app.
+jest.mock('../../partyVideos', () => ({
+  partyVideoIds: { ru: [], eu: [], gl: [], 'es-x-andaluz': [], ca: [], pt: [], 'es-AR': [], en: [] },
+}));
 const get = axios.get as jest.Mock;
 const renderFeatured = () =>
   render(
