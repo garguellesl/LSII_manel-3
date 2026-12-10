@@ -1,5 +1,9 @@
 # Protube implementation map
 
+## Volumen de fiesta (2026-12-10)
+
+Cambio local en feature/catapulta sobre 477c76f: PlaybackProvider conserva el vídeo persistente y monta PartyPlayerControls solo en fiesta, recuperando controles nativos al salir. PartyVolumeControl añade botón 48px y catapulta SVG blanca con bola: carga 0–100% en 5s, brazo hasta 75°, volumen real durante la carga y vuelo de 650ms al soltar. Cada carga empieza de cero. Teclado, cancelaciones, cambio vídeo/modo/interludio y movimiento reducido; panel con porcentaje y frase breve traducida. El interludio mantiene controles nativos. Build/lint y 542 pruebas pasan; apariencia revisada en Chrome escritorio/móvil emulado. Sin despliegue o merge. [Handoff y límites](tasks/party-catapult.md).
+
 Last source inspection: 2026-10-14. Baseline: `d0dec434da33c0be5ffb8b7d7dca5add07ec80b8` on `feature/DBImplementation`.
 This describes that branch, not a claim that its changes are merged into `main`. Tests were read, not executed, for this snapshot.
 

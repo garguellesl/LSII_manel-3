@@ -1,5 +1,17 @@
 # Plan - Modo fiesta
 
+## Volumen catapulta (2026-12-10)
+
+RF-17/20: PlaybackProvider monta PartyPlayerControls únicamente en fiesta con vídeo y sin interludio, conserva el elemento y restaura controles nativos al salir. Play/pausa, seek con duración válida y fullscreen del shell, también en mini. Sin API/dependencias.
+
+RF-18/19: PartyVolumeControl recibe ref del medio. Un requestAnimationFrame actualiza carga, volumen real y ángulo hasta 5s/75°. Soltar calcula tiempo exacto y dibuja vuelo parabólico de 650ms hasta marca 0–100; nueva carga cancela frame anterior. SVG/CSS propios, botón 48px, puntero capturado y teclado Espacio/Enter sin cargas simultáneas.
+
+RF-20: Escape/blur/visibilitychange/pointercancel/lostpointercapture/desmontaje cancelan; listeners de medio reflejan volumen/mute externo. Movimiento reducido evita vuelo y se respeta si cambia. Flechas/Home/End ajustan sin espera. Mensajes tipados por idioma en utilidad propia siguiendo partyMessages. Pruebas React con medios/API simulados, timers para carga/cap/release/cancelación e integración normal/fiesta/interludio/cambio de vídeo, transporte/fullscreen. Build, Jest completo con cobertura, lint y navegador escritorio/móvil/movimiento reducido.
+
+Coordinación: árbol limpio sobre 477c76f, feature/catapulta creada por usuario. GitHub devuelve cero issues/PR abiertas. Codex ejecuta por petición; revisor sin asignar. Sin reserva remota ni garantía sobre cambios no publicados.
+
+Refinamiento visual autorizado: SVG blanco con chasis, ruedas, soporte, eje y cazoleta; bola con sombreado blanco y trayectoria alineada a la cazoleta. Retorno del brazo durante los primeros 117ms del vuelo. Eliminar indicadores técnicos y texto extenso, dejando porcentaje y una frase traducida corta. Botones auxiliares con iconos y nombres accesibles; atajos declarados mediante aria-keyshortcuts.
+
 Spec: [spec.md](spec.md). Plan funcional aprobado en el chat.
 
 ## Diseño
