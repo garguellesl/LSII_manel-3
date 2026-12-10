@@ -175,6 +175,41 @@ Optional Google sign-in for new accounts is implemented alongside password login
 Analytics example
 
 <img src="resources/analytics.png"  width="600" />
+
+## Modo fiesta
+
+En la página principal, usa **Modo fiesta** para activar la experiencia especial. El botón cambia a **Modo normal** para volver. El modo normal mantiene los temas claro/oscuro y los idiomas castellano, catalán e inglés. Fiesta usa un único fondo pastel animado, fuegos artificiales decorativos y confeti al hacer clic; el contenido de los vídeos conserva su legibilidad. La preferencia de tema normal se restaura al salir.
+
+La búsqueda de fiesta muestra visualmente las letras en orden inverso (por ejemplo, `hola` se ve como `aloh`), pero conserva el texto original para buscar. Cambiar de modo borra el texto de búsqueda y reinicia la página; mantiene las etiquetas, el público y el orden seleccionados.
+
+El selector de fiesta ofrece ruso, gallego, catalán, portugués, argentino e inglés. Al entrar, la aplicación elige un idioma al azar. La interfaz cambia con el idioma y, cuando hay vídeos configurados, aparece primero una fila **Destacados** y debajo el catálogo recomendado. Los destacados se cargan por ID desde el backend; para cambiarlos, edita `frontend/src/partyVideos.ts`.
+
+| Idioma | IDs destacados configurados |
+| --- | --- |
+| Ruso | 85, 92, 91 |
+| Gallego | 86, 82, 87 |
+| Catalán | 89, 90, 104 |
+| Portugués | 97, 96, 105 |
+| Argentino | 98, 99, 100 |
+| Inglés | 88, 103, 102 |
+
+### Palabras ocultas
+
+Escribe la palabra en el teclado mientras estás en modo fiesta, fuera de la barra de búsqueda y de otros campos editables. No distingue mayúsculas de minúsculas. Cada secuencia debe escribirse seguida; si pasan más de dos segundos entre teclas, se reinicia.
+
+| Palabra | Efecto |
+| --- | --- |
+| `Tecnocampus` | Activa o desactiva el nivel turbo: acelera el fondo, anima los contornos de las tarjetas y multiplica por cinco el confeti de cada clic (100 partículas, frente a 20). |
+| `ProTube` | Activa el nivel extremo: lleva el confeti a 200 partículas por clic, aumenta de 6 a 60 los fuegos artificiales y cambia los colores de las tarjetas de forma independiente, manteniendo el texto legible. Si se escribe otra vez, se desactiva. |
+| `Navidad` | Activa o desactiva nieve continua, cuatro gnomos bailarines que corretean y dos árboles de Navidad iluminados. |
+| `Jordi` | Muestra u oculta cuatro figuras bailarinas con la cara y los logos de sus camisetas. Al hacer clic en una, todas se paran a programar; una burbuja cubre la pantalla y cambia el fondo entre las paletas pastel clara y oscura. Al volver a hacer clic, la animación invierte el cambio. |
+
+Pulsa **Escape** para desactivar las palabras ocultas y sus efectos. Las animaciones respetan la preferencia del sistema para reducir movimiento.
+
+El modo fiesta también muestra un interludio de Rick Roll después de cada dos inicios de vídeo. Al terminar o saltarlo, continúa el vídeo elegido. Si el vídeo de broma no está configurado o disponible, la reproducción normal sigue adelante; si el navegador bloquea el inicio automático, aparece un botón para reproducirlo manualmente.
+
+> **Nota de idiomas:** aunque euskera y andaluz no aparecen en el selector, la lista interna usada para elegir al azar todavía los incluye. Por eso el modo puede arrancar ocasionalmente en uno de esos idiomas. Las traducciones siguen en `frontend/src/i18n/partyCatalogues.ts`.
+
 ### Improvements
 
 To increase your grade, you have to add more features to the MVP. The more features you add, the higher your grade
