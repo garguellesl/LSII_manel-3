@@ -193,6 +193,12 @@ El selector de fiesta ofrece ruso, gallego, catalán, portugués, argentino e in
 | Argentino | 98, 99, 100 |
 | Inglés | 88, 103, 102 |
 
+### Volumen catapulta
+
+En el reproductor de fiesta, abre el botón de volumen ampliado. Mantén pulsada la catapulta y suelta para lanzar la bola hasta el volumen elegido: 2,5 segundos corresponden al 50% y 5 segundos al 100%, con una inclinación máxima de 75°. Cada carga empieza en cero y cambia el volumen mientras mantienes pulsado, por lo que también permite bajarlo. El mecanismo y la bola son blancos; el panel muestra «Lanza la bola para subir el volumen» y el porcentaje.
+
+Funciona con ratón, toque o manteniendo Espacio/Enter sobre la catapulta. Las flechas ajustan 5% y Home/End llevan a 0/100%; hay un botón de silencio. Escape cancela y cierra el panel. El vuelo respeta movimiento reducido. Reproducción, avance y pantalla completa siguen disponibles, también en el minirreproductor; salir de fiesta recupera los controles nativos. El interludio Rick Roll conserva su reproductor nativo.
+
 ### Palabras ocultas
 
 Escribe la palabra en el teclado mientras estás en modo fiesta, fuera de la barra de búsqueda y de otros campos editables. No distingue mayúsculas de minúsculas. Cada secuencia debe escribirse seguida; si pasan más de dos segundos entre teclas, se reinicia.

@@ -6,6 +6,7 @@ import { useQueue } from '../queueContext';
 import { useParty } from '../partyContext';
 import { newPlayId, videoClient } from '../utils/videoClient';
 import { PlaybackContext } from '../playbackContext';
+import { PartyPlayerControls } from './PartyPlayerControls';
 import type { OpenOptions, PlaybackMode, PlaybackPip, PlaybackValue, PlaybackVideo } from '../playbackContext';
 import './playback.css';
 
@@ -266,16 +267,17 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   return (
     <PlaybackContext.Provider value={value}>
       {children}
-      <div className={shellClass} style={shellStyle}>
+      <div className={shellClass} style={shellStyle} hidden={interrupted} inert={interrupted}>
         <video
           ref={media}
           className="playback-media"
-          controls
+          controls={!party.enabled}
           playsInline
           autoPlay={!interrupted}
           src={video?.src}
           poster={video?.poster}
           aria-label={video?.title}
+          onClick={party.enabled ? togglePlay : undefined}
           onPlay={() => {
             setPlaying(true);
             if (interrupted) media.current?.pause();
@@ -293,6 +295,9 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         >
           {t('player.yourBrowserDoesNotSupportVideoPlayback')}
         </video>
+        {party.enabled && video && !interrupted && (
+          <PartyPlayerControls key={video.id} media={media} playing={playing} onTogglePlay={togglePlay} />
+        )}
         {mode === 'mini' && video && (
           <div className="playback-mini-bar" role="group" aria-label={t('player.miniPlayer')}>
             <span className="playback-mini-title">{video.title}</span>

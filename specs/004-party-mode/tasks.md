@@ -1,5 +1,31 @@
 # Tareas - Modo fiesta
 
+## Volumen catapulta (2026-12-10)
+
+- [x] T-C1 / RF-17/20: inspeccionar fuentes, aclarar interacción, preparar alcance, requisitos, plan y trazabilidad. Rama feature/catapulta limpia sobre 477c76f; consulta GitHub sin issues/PR abiertas.
+- [x] T-C2 / RF-17/19: pruebas de carga 0–5s, volumen en directo, límite, lanzamiento, recarga y controles fiesta/normal/transporte.
+- [x] T-C3 / RF-20: cancelaciones, teclado/toque, cambios de medio/modo/interludio, movimiento reducido y limpieza; mensajes tipados para todos los locales.
+- [x] T-C4 / RF-17/20: build, Jest completo con cobertura, lint, comprobación visual escritorio/móvil y documentación/evidencia.
+
+Evidencia catapulta (feature/catapulta, 2026-12-10):
+
+| RF | Evidencia | Resultado |
+| --- | --- | --- |
+| 17 | PartyPlaybackControls: control nativo normal, propio fiesta, mismo vídeo/posición/volumen al volver; PartyPlayerControls: play/seek/metadatos y fullscreen/error | Pasa |
+| 18/19 | PartyVolumeControl: cero inicial, audio real en directo sin mute, 2,5s = 50%, límite 5s/75°, vuelo y aterrizaje, nueva carga para bajar, reinicio durante vuelo, botón secundario ignorado | Pasa |
+| 20 | PartyVolumeControl: Espacio/Enter/repetición/flechas/Home/End/silencio/cambio externo, pointercancel/capture/blur/Escape/hidden/window blur, reduced-motion y unmount; integración cambio vídeo/modo/interludio | Pasa |
+| 17/20 visual | Chrome real, frontend Vite + backend local existente: dibujo blanco y frase corta revisados a 1920px y emulación 400×832; panel abierto completo, controles utilizables. Vista restituida a escritorio | Pasa para apariencia; no equivale a QA móvil físico |
+
+Comandos desde frontend:
+
+- `npm run test -- --runInBand --watchAll=false --ci --coverage=false --runTestsByPath src/components/__tests__/PartyVolumeControl.test.tsx src/components/__tests__/PartyPlayerControls.test.tsx src/components/__tests__/PartyPlaybackControls.test.tsx`: 3 suites/19 tests pasan, sin avisos act en los nuevos tests.
+- `npm run test -- --coverage --watchAll=false --ci --maxWorkers=2`: 64 suites/542 tests/1 snapshot pasan, exit 0 y umbrales globales de cobertura superados. Salen avisos ts-jest/Babel y avisos React act/key en pruebas existentes fuera del cambio; no se han corregido ni establecido mediante ejecución de baseline separada.
+- `npm run build`: TypeScript/Vite correcto; conserva aviso bundle >500kB (también documentado en verificaciones anteriores).
+- `npm run lint`: exit 0.
+- `git diff --check`: correcto.
+
+Límites: captura visual no certifica el nivel acústico del dispositivo ni la fidelidad al vídeo Reddit (primer frame inaccesible). Movimiento reducido/cancelaciones verificados con medios simulados en Jest, sin QA de movimiento reducido en navegador. La consola del entorno local muestra 401 de sesión anónima y 403 en `/plays`; no errores JS de catapulta observados, ni se afirma validar escrituras de actividad en ese entorno. Sin backend cambiado, pruebas Maven, Docker/redeploy, commit, push o PR. Servidor de desarrollo iniciado en 127.0.0.1:5174 para revisión del usuario. Prompt 58 pendiente de revisión de equipo.
+
 Spec: [spec.md](spec.md) | Plan: [plan.md](plan.md)
 Alcance autorizado: implementación local del plan y reinicio de búsqueda al cambiar de modo, solicitado posteriormente.
 

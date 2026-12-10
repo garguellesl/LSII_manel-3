@@ -101,3 +101,16 @@ RF-16 ajuste autorizado: clics sucesivos alternan fondo oscuro y paleta original
 Idiomas de fiesta actualizados (2026-12-10): retirar euskera y andaluz del selector. Mantener ruso, gallego, catalán, portugués, argentino e inglés.
 
 Al entrar en fiesta, el sorteo también debe excluir euskera y andaluz y elegir únicamente uno de esos seis idiomas.
+
+## Volumen catapulta (2026-12-10)
+
+Autorizado en chat y continuado en `feature/catapulta`, creada por usuario. US-05 y NFR-04/07 de REQUIREMENT.md. Referencia: primer fotograma de Reddit aportado, no visualizado; se usa el movimiento descrito y confirmado.
+
+- RF-17. Mientras fiesta esté activa, el reproductor persistente y mini deberán ofrecer volumen ampliado (botón 48px frente al icono nativo aproximado de 24px) con catapulta, conservando play/pausa, avance y pantalla completa. Normal conserva controles nativos.
+- RF-18. Al mantener pulsada la catapulta con ratón, toque, Espacio o Enter, cada carga deberá partir de 0%, alcanzar 100% en 5s e inclinar el brazo linealmente de 0° a 75°. Mantener más conserva el máximo. El volumen real cambia durante la carga y se quita el silencio.
+- RF-19. Al soltar, una bola deberá volar en arco hasta el porcentaje elegido: 2,5s = 50%. Cada carga puede subir o bajar volumen, cancelando el vuelo previo. El valor se conserva al aterrizar, sin cambiar reproducción o posición del vídeo.
+- RF-20. Cancelar puntero, perder foco/captura, ocultar pestaña, Escape, cambiar vídeo o salir de fiesta deberá detener carga/vuelo y limpiar frames/listeners. Cancelar conserva el último volumen aplicado sin lanzar. Movimiento reducido muestra directamente el destino. Flechas/Home/End y silencio permiten ajuste accesible sin espera. Instrucciones y porcentaje en idiomas de fiesta.
+
+Volumen local al vídeo sin persistencia/API. El interludio Rick Roll conserva controles nativos, fuera de esta ampliación. Panel abierto con botón/foco/ratón, adaptable a móvil. Fullscreen solicita el contenedor para incluir catapulta; si falla, continúa en página.
+
+Refinamiento solicitado durante implementación: catapulta y bola blancas, dibujo reconocible con base/ruedas/soporte/cazoleta. Solo porcentaje e instrucción breve «Lanza la bola para subir el volumen»; eliminar instrucciones largas y lecturas técnicas de tiempo/ángulo. Mantener nombres y atajos accesibles.
