@@ -131,7 +131,7 @@ function AppRoutes() {
                   setPartyLocaleMode(!partyMode);
                   toggleParty();
                   setPartyQuery('');
-                  changeCriteria({ query: '' });
+                  changeCriteria({ query: '', page: 0 });
                 }}
               />
               <LanguageSelector partyMode={partyMode} />
