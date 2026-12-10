@@ -68,6 +68,9 @@ class PopularitySearchTest extends PostgreSqlIntegrationTest {
         assertEquals(List.of(otherAudience), ids("views", "NOT_CHILDREN"));
         assertEquals(8, service.getVideos("", List.of(), 0, 24, "views", "ALL").totalElements());
         assertEquals(6, service.getVideos("", List.of(), 0, 24, "likes", "CHILDREN").totalElements());
+        var children = service.getVideos("", List.of(), 0, 24, "relevance", "CHILDREN");
+        assertEquals(6, children.totalElements());
+        assertEquals(6, children.content().size());
     }
 
     @Test
