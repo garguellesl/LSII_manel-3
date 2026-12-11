@@ -1,11 +1,12 @@
 # Comments, replies and likes
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Usuario aprueba el plan y solicita implementación el 2026-11-12.
-**Approved on:** Pending
-**Approved by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** RF-4, arquitectura de conversaciones, implementación y tests incluidos E2E.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

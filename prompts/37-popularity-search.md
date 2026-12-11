@@ -1,11 +1,12 @@
 # Popularity search
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** User implementation request, 2026-11-25
-**Approved on:** Pending
-**Approved by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Sprint 4 RF-08, T08.01–T08.12 implementation and tests
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

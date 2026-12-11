@@ -1,11 +1,12 @@
 # Verificación de persistencia tras reinicio (RF-8, partes de T24/T25)
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** chat 2026-11-23, auditar y cerrar huecos de verificación de persistencia (RF-8)
-**Approved on:** pending
-**Approved by:** pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** auditoría de cobertura de pruebas existente, diseño y ejecución de una suite E2E de persistencia tras recreación real de contenedores, documentación de volúmenes/backup/restauración
 **Provider:** Claude
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

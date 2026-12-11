@@ -1,11 +1,12 @@
 # Temas claro/oscuro y preparación de experiencia fiesta
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** petición del chat 2026-11-13; base de vídeos confirmada por el usuario.
-**Approved on:** pending
-**Approved by:** pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** especificación, implementación y pruebas de temas; diseño documental fiesta
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

@@ -12,3 +12,7 @@
 - Pendientes: configurar cliente/consentimiento/credenciales/URI y completar comprobación real; revisión/CI remota e integración mediante PR. Sin despliegue ni cambios a Supabase. DELIVERY del worktree indica implementación pendiente de activación real; el DELIVERY.txt modificado de main se conserva intacto.
 - Siguiente paso: configurar las variables privadas descritas en docs/GOOGLE_LOGIN.md, verificar acceso real y preparar revisión/integración cuando se autorice. Revalidar V15 y solapamientos antes de merge.
 - No se libera ni transfiere propiedad; no se publican mensajes/issues sin autorización.
+
+## Actualización de entrega (2026-12-11, Europe/Madrid)
+
+Los apartados anteriores conservan el estado histórico del trabajo local. La implementación está en main `6fcdc50`, con [CI satisfactoria](https://github.com/garguellesl/LSII_manel-3/actions/runs/48630572943). El responsable de entrega de manel-3 confirmó que realizó el acceso con Google real y la aprobación de prompts. Ver [evidencia manual de entrega](../../../specs/005-google-login/tasks.md#confirmación-de-entrega-2026-12-11) y [registro de aprobación](../../../prompts/README.md). La configuración sigue siendo opcional y desactivada por defecto. No se repitió el flujo real desde el agente ni se publicaron cambios.

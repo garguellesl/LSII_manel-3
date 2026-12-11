@@ -1,10 +1,12 @@
 # Modo fiesta
 
-Approval status: Pending team review.
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 Request authorization: plan aprobado por Ruben en el chat el 2026-11-30.
-Approved on/by: pendiente de revisión de equipo.
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 Used for: implementación y pruebas React del modo fiesta.
 Provider: Codex.
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

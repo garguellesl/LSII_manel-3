@@ -33,3 +33,5 @@ Recrear el servicio con `docker compose up -d --build --wait app` después de co
 5. Desactivar Google y recrear: login/registro locales siguen funcionando y no se ofrece Google.
 
 Las pruebas automatizadas usan PostgreSQL aislado, identidades sintéticas y fronteras mockeadas. No sustituyen esta comprobación con un cliente real. Fuentes: [Spring Security](https://docs.spring.io/spring-security/reference/servlet/oauth2/login/core.html), [Google OIDC](https://developers.google.com/identity/openid-connect/openid-connect). Evidencia ejecutada en [tasks](../specs/005-google-login/tasks.md).
+
+El responsable de entrega de manel-3 confirmó el 2026-12-11 que realizó el acceso con Google real. La [evidencia de entrega](../specs/005-google-login/tasks.md#confirmación-de-entrega-2026-12-11) distingue esta comprobación manual de las pruebas automatizadas y del estado histórico de la implementación.

@@ -1,11 +1,12 @@
 # Búsqueda OR de etiquetas y conservación de ediciones
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Conversación del usuario, 2026-11-03; ejecución local autorizada, distinta de aprobación del equipo.
-**Approved on:** pending
-**Approved by:** pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** RF-3/RF-8, correcciones, búsqueda y pruebas; verificación T15.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

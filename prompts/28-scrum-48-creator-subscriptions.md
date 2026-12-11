@@ -1,11 +1,12 @@
 # SCRUM-48 · Creator subscriptions
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Local implementation of SCRUM-48, 2026-11-22
-**Approved on:** Pending
-**Approved by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Specification, implementation and validation of RF-07
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

@@ -1,11 +1,12 @@
 # Combinar subida y reacciones sin perder campos
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** chat 2026-11-13; destino feature/sprint3-video-upload confirmado.
-**Approved on:** pending
-**Approved by:** pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** resolución de conflictos, compatibilidad DTO, tests y migraciones de integración
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

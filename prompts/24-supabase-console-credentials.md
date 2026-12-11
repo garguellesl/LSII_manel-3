@@ -1,11 +1,12 @@
 # Credenciales Supabase por consola
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Petición del usuario de 2026-11-18, que sustituye su propuesta inicial de subir credenciales al repositorio.
-**Approved on:** Pending
-**Approved by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Configuración interactiva y privada del arranque compartido.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

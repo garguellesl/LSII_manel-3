@@ -1,10 +1,11 @@
 # Alinear instrucciones de agentes con SDD
 
-**Approval status:** Pending team review
-**Approved on:** Pending
-**Approved by:** No formal team approval evidenced; local changes requested by the user on 2026-10-18.
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Aligning existing skills, reviewers, commands, provider entry points and prompt policy with SDD.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

@@ -1,11 +1,12 @@
 # Completar borrado accesible de vídeos propios (RF-11)
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** chat 2026-11-24, feature/video-edit-deletion-owner
-**Approved on:** pending
-**Approved by:** pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** reconocimiento SDD, diseño del plan y ejecución de D1 (migración/tombstone de importación) para completar el borrado de vídeos propios
 **Provider:** Claude
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

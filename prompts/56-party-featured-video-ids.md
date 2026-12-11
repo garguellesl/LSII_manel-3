@@ -1,9 +1,11 @@
 # IDs destacados fiesta
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Usuario, 2026-12-10
-**Approved on/by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Provider:** Codex
 **Used for:** Configuración de destacados y aislamiento de fixtures existentes
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 «vale emepzamos : Gallego: 86, 82,87 // argentino: 98,99,100 // catalan: 89, 90 // portuges: 97,96 // ruso: 85,92,91 // ingles: 88 , 103, 102»

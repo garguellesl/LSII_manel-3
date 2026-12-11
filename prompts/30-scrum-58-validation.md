@@ -1,10 +1,12 @@
 # SCRUM-58 · Continuación de validación y lanzador
 
-**Approval status:** Pending team review.
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Continuación local solicitada el 22/11/2026; distinta de aprobación del equipo.
-**Approved on / by:** Pendiente.
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Corrección del lanzador, comparación offline y evidencia SDD del catálogo.
 **Provider:** Codex.
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

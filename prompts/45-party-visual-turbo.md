@@ -1,11 +1,12 @@
 # Fondo fiesta y código Tecnocampus
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Petición explícita del usuario en el chat, 2026-12-01.
-**Approved on:** Pendiente de revisión de equipo.
-**Approved by:** Pendiente de revisión de equipo.
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Mejora visual de fiesta y código secreto por teclado.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

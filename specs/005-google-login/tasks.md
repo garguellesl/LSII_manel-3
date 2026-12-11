@@ -5,7 +5,7 @@ Spec: [spec.md](spec.md) | Plan: [plan.md](plan.md). Alcance: implementación lo
 - [x] T1 - Identidad, migración y separación de cuentas (RF-1/2). GoogleAccountServiceTest: 6 pruebas; PostgreSqlPersistenceTest incluye migración y reinicio dev/prod con V15. Ver ejecución conjunta inferior.
 - [x] T2 - OIDC, sesión local y configuración opcional (RF-3/4). GoogleOidcFlowTest: 3 pruebas con servidor local, JWT RSA firmado y endpoints de token/JWK/userinfo; GoogleLoginSecurityTest: 4; configuración/OIDC: 6; opciones: 1. Ver ejecución conjunta inferior.
 - [x] T3 - Interfaz e idiomas, pruebas mockeadas (RF-5). GoogleSignIn/client y regresión de Authentication en Jest; traducciones de todos los catálogos existentes y enlaces OAuth por el proxy DEV. Build/Jest/lint satisfactorios. Sin auditoría visual adicional por petición «Sin auditoria».
-- [x] T4 - Verificación conjunta y documentación/handoff (RF-1 a RF-5). Comandos/resultados siguientes; preparación local completa, activación real y entrega externa pendientes.
+- [x] T4 - Verificación conjunta y documentación/handoff (RF-1 a RF-5). Comandos/resultados siguientes; cierre local del 2026-12-02 y confirmación de acceso real registrada el 2026-12-11 al final de este documento.
 
 ## Validación
 
@@ -29,6 +29,12 @@ Spec: [spec.md](spec.md) | Plan: [plan.md](plan.md). Alcance: implementación lo
 - Los primeros comandos de compilación/descarga fallaron por permisos del sandbox y se repitieron con permisos ampliados; no se modificó código para evitarlos. Una ejecución inicial de Maven interpretó mal una propiedad sin comillas en PowerShell; corregida antes de probar.
 - Jest informa de advertencias act de actualizaciones asíncronas, incluida disponibilidad Google; las pruebas pasan. Vite avisa del tamaño de bundle; npm informa de dependencias vulnerables existentes, sin cambiar versiones ajenas al alcance. No se afirma auditoría de seguridad de dependencias.
 
-## Cierre
+## Cierre local (2026-12-02)
 
 Implementación y validación automatizada locales completadas. Google queda desactivado por defecto. Pendiente: credenciales/consentimiento/URI en Google Cloud, prueba real según docs/GOOGLE_LOGIN.md, revisión del equipo, CI remota y despliegue. DELIVERY usa ⚠️ para distinguir código implementado de disponibilidad real. No se aplicó V15 a la base compartida ni se sustituyó el contenedor existente. No hay commit/push/PR.
+
+## Confirmación de entrega (2026-12-11)
+
+El responsable de entrega de manel-3 confirmó en el chat que realizó el acceso real con Google y la aprobación de los prompts. La fecha corresponde al registro de su confirmación; no se facilitó la fecha original de la prueba. Se registra como comprobación manual comunicada por el responsable, sin atribuir al agente la ejecución del flujo real ni extender la confirmación a cada caso de la lista manual.
+
+La implementación está integrada en el commit revisado `6fcdc50`; la [CI de main del 2026-12-10](https://github.com/garguellesl/LSII_manel-3/actions/runs/48630572943) finalizó correctamente. El cierre local anterior conserva el estado histórico del 2 de diciembre. Google sigue desactivado por defecto para nuevas instalaciones y requiere las variables de [configuración](../../docs/GOOGLE_LOGIN.md).
