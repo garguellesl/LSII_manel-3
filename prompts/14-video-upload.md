@@ -1,11 +1,12 @@
 # Implementar subida autenticada de vídeos
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** petición de implementación 2026-11-12; creación de rama desde main autorizada en el chat.
-**Approved on:** pending
-**Approved by:** pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** especificación acotada, implementación y pruebas de subida de vídeos
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

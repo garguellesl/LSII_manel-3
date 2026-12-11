@@ -1,11 +1,12 @@
 ﻿# Video page accessibility and responsive controls
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** User request 2026-11-18, narrowed to accessibility/sizing/responsive video page and reactions.
-**Approved on:** Pending
-**Approved by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Scoped frontend presentation and tests
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

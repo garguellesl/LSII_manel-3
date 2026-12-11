@@ -1,11 +1,12 @@
 # Recuento de resultados y controles de página
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Petición directa del usuario en la tarea T4/RF-2
-**Approved on:** Pending
-**Approved by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Recuento filtrado y visibilidad de paginación
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

@@ -1,11 +1,12 @@
 # Llave ProTube y tarjetas multicolor
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Petición explícita del usuario en el chat, 2026-12-01.
-**Approved on:** Pendiente de revisión de equipo.
-**Approved by:** Pendiente de revisión de equipo.
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Segundo nivel secreto, confeti y explosiones multiplicados, marcos completos aleatorios.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

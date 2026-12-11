@@ -1,11 +1,12 @@
 # Diagnosticar y recuperar Production unhealthy
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** chat 2026-11-17, log pegado como petición
-**Approved on:** pending
-**Approved by:** pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** diagnóstico de arranque local y configuración del proyecto Docker
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

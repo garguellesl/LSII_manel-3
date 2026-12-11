@@ -1,7 +1,11 @@
 # Sprint 5 · Almacenamiento compartido para vídeos
 
-- Aprobación del solicitante para esta implementación. La revisión del equipo queda pendiente.
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
+- Aprobación del solicitante para esta implementación.
 - Uso en diseño, implementación y pruebas del sprint 5.
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Petición
 

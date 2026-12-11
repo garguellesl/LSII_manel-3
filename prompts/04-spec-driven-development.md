@@ -1,9 +1,11 @@
 # Adoptar y utilizar SDD en Protube
 
-**Approved on:** No consta aprobación formal del equipo.
-**Approved by:** Adaptación solicitada por el usuario en la conversación del 2026-10-18; revisión del equipo pendiente.
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Constitución, flujo SDD, plantillas e integración de instrucciones de agentes.
 **Provider:** Codex para esta adaptación; prompts reutilizables para cualquier proveedor.
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

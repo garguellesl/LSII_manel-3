@@ -1,11 +1,12 @@
 # Preparar los documentos del sprint 3
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Solicitud expresa del usuario, 2026-11-11; autoriza preparar documentos locales, no adopción formal por el equipo.
-**Approved on:** Pendiente
-**Approved by:** Pendiente
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Especificación, diseño propuesto y desglose del sprint 3; sin implementación.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

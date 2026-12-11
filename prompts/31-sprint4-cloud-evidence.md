@@ -1,10 +1,12 @@
 # Sprint 4 · Reconocer evidencia cloud anterior
 
-**Approval status:** Pending team review.
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Aclaración del usuario del 22/11/2026 durante revisión de P01.
-**Approved on / by:** Pendiente.
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Reconciliar tareas P01 con evidencia de la migración previa, sin repetirla.
 **Provider:** Codex.
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

@@ -1,10 +1,12 @@
 # SCRUM-58 · Optimización del catálogo
 
-**Approval status:** Pending team review.
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Solicitud de implementación local del 22 de noviembre de 2026.
-**Approved on / by:** Pendiente.
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Consultas agrupadas, regresión y benchmark de RF-17.
 **Provider:** Codex.
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

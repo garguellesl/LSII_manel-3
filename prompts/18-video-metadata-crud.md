@@ -1,11 +1,12 @@
 # Sprint 2 video metadata CRUD and verification
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** User approved local implementation plan in Codex on 2026-11-15; this is distinct from team approval.
-**Approved on:** Pending
-**Approved by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Implement owner-only video metadata CRUD, React editor, tests and local SDD evidence (T14/T16/T17/T19).
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

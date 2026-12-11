@@ -5,7 +5,7 @@
 The default `compose.yaml` builds Protube and connects it to the team's existing Supabase database. No second Compose file, IntelliJ, or host Java/Node installation is needed.
 
 1. Copy `.env.example` to `.env` in the repository root.
-2. Enter the database password privately in `.env`. The template already contains the shared non-secret connection details. Keep `.env` out of Git.
+2. Enter the database password, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_STORAGE_PASSWORD` privately in `.env`. The template already contains the shared non-secret database connection details. The team must prepare the private Storage bucket and technical account as described in [shared video setup](docs/SHARED_VIDEO_STORAGE.md). Keep `.env` out of Git.
 3. With Docker Desktop running in Linux containers mode, create the deployment from the repository root:
 
 ```bash
@@ -336,8 +336,14 @@ sudo apt-get remove package // (yt-dlp or ffmpeg)
 
 ### Backend
 
-Run `ProtubeBackApplication` from the menu on the top right of IntelliJ IDEA. Before that, you should add the
-ENVIRONMENT VARIABLE for the folder where the videos are located.
+For host development, start the isolated PostgreSQL service from the repository root with `docker compose -f compose.local.yaml up -d --wait db`. Then run `ProtubeBackApplication` from IntelliJ IDEA with these backend process environment variables configured:
+
+* `ENV_PROTUBE_STORE_DIR`: absolute path to the video store.
+* `ENV_PROTUBE_DB_HOST`, `ENV_PROTUBE_DB`, `ENV_PROTUBE_DB_USER`, `ENV_PROTUBE_DB_PASS`: connection settings matching that PostgreSQL instance.
+* `ENV_PROTUBE_DB_PORT`: optional; defaults to `5432`.
+* `ENV_PROTUBE_DEMO_ADMIN_PASSWORD`: required when the development importer creates or converts the demo owner.
+
+See [development configuration](DEVELOPMENT.md#2-environment-variables) and [PostgreSQL setup](DEVELOPMENT.md#using-postgresql) for the complete settings. The shared **Protube [DEV - ALL]** run configuration starts Vite, the backend and the database startup task together.
 ![img.png](resources/run%20backend.png)
 ![img.png](resources/edit_env_variable.png)
 
@@ -347,15 +353,14 @@ For environment variables (if you don't see it, select it from the Modify Option
 ENV_PROTUBE_STORE_DIR={stored-folder-absolute-path}
 ```
 
-Alternatively, the [.env files](https://plugins.jetbrains.com/plugin/9525--env-files) plugin can be used to load
-environment variables from a `.env` file. See `.env.example` for an example.
+Alternatively, the [.env files](https://plugins.jetbrains.com/plugin/9525--env-files) plugin can load a local, ignored file containing these backend variables. Java does not automatically load the repository's Compose `.env`: its `SUPABASE_*` settings are mapped to backend variables by Compose only.
 
 ### Frontend
 
 Navigate in a terminal to `frontend` folder and run the following command to install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 Once dependencies are installed properly run the following code to execute the application in `dev` mode
@@ -364,7 +369,7 @@ Once dependencies are installed properly run the following code to execute the a
 npm run dev
 ```
 
-The command above will open port 5173, which you can access from the browser.
+Open **http://localhost:5174**. Vite uses a strict port: if 5174 is occupied, it exits instead of selecting another port. API and media requests are proxied to the backend on port 8080.
 
 To run the tests
 

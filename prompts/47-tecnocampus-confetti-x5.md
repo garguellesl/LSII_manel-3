@@ -1,11 +1,12 @@
 # Confeti Tecnocampus ×5
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Petición explícita del usuario, 2026-12-01.
-**Approved on:** Pendiente.
-**Approved by:** Pendiente de equipo.
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Ajustar partículas por clic según nivel.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

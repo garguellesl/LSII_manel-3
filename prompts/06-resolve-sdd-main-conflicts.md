@@ -1,11 +1,12 @@
 # Resolve SDD branch conflicts with main
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** User reported the PR conflicts in the current session on 2026-10-18; local resolution prepared within that scope.
-**Approved on:** Pending
-**Approved by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Resolving conflicts between feature/sdd-ai-config and origin/main while preserving SDD and incoming team coordination.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

@@ -1,11 +1,12 @@
 # Aceptar el MP4 fragmentado señalado por el usuario
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** chat 2026-11-17, corregir rechazo del vídeo señalado
-**Approved on:** pending
-**Approved by:** pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** diagnóstico y validación estructural de MP4 fragmentado, regresiones y verificación local
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

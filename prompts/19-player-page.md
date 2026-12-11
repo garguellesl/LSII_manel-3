@@ -1,11 +1,12 @@
 # Página del reproductor (RF-5/T18)
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** petición de implementación 2026-11-16 en el chat, sobre la rama de trabajo ya existente; sin commit autorizado.
-**Approved on:** pending
-**Approved by:** pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** ejecución acotada de RF-5: presentación, estados y pruebas de la página del reproductor
 **Provider:** Claude
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

@@ -1,11 +1,12 @@
 # Idiomas y destacados del modo fiesta
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Usuario autoriza implementación en el chat, 2026-11-30.
-**Approved on:** Pendiente de revisión de equipo.
-**Approved by:** Pendiente de revisión de equipo.
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Idiomas exclusivos de fiesta, fondo más rápido, destacados y pruebas.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

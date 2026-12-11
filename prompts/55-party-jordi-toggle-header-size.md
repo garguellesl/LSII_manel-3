@@ -1,9 +1,11 @@
 # Alternancia Jordi, cabecera y tamaño
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Usuario, 2026-12-04
-**Approved on/by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Provider:** Codex
 **Used for:** Ajustes RF-16, estilos y pruebas
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 «si en ese modo oscuro le vuelvo a pulsar un jordi se repitra la animacion pero ahora la burbuja sea clarita y vovamos a tener los colores del inicio»

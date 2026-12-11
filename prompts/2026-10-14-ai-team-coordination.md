@@ -1,11 +1,13 @@
 # Shared AI context and task coordination
 
-**Status:** Proposed; pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
+**Status:** Approved by the delivery owner; see the delivery confirmation below
 **Request authorization:** Requested by the user in this session on 2026-10-14
-**Approved on:** Pending
-**Approved by:** Pending; no approval from the other teammates has been recorded
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Preparing repository AI guidance and a coordination workflow for three teammates
 **Provider:** Any
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

@@ -1,7 +1,4 @@
-## Delivery of {GroupName}
-
-* John Doe (john.doe@something.com)
-* Jane Doe (jane.doe@something.com)
+## Delivery of manel-3
 
 ### MVP
 
@@ -46,6 +43,10 @@ docker compose up --build -d --wait
 
 Open `http://localhost:8080` (or the configured HTTP port). The application connects to Supabase for the database and uploaded videos. See the [delivery instructions](README.md#run-the-complete-application-with-docker-class-delivery).
 
+#### Delivery verification
+
+On 2026-12-11, the delivery owner of manel-3 confirmed that they had completed the real Supabase setup, recovery of earlier uploads, and playback/upload checks from another computer, as well as a real Google sign-in. These are owner-reported manual checks, separate from the automated isolated tests. See [shared video verification](specs/sprint-5/task.md#confirmación-de-entrega-2026-12-11) and [Google verification](specs/005-google-login/tasks.md#confirmación-de-entrega-2026-12-11).
+
 ### Improvements
 
 
@@ -53,7 +54,7 @@ Open `http://localhost:8080` (or the configured HTTP port). The application conn
 
 | Feature                                           | Done | Comments |
 |---------------------------------------------------|:----:|----------|
-| Authentication with OAuth or other similar system |  ✅   | Implemented for new Google accounts; configure credentials and verify real Google login before delivery. See docs/GOOGLE_LOGIN.md. |
+| Authentication with OAuth or other similar system |  ✅   | Implemented for new Google accounts; real sign-in confirmed by the delivery owner on 2026-12-11. Enable Google with the deployment's own credentials; see [setup](docs/GOOGLE_LOGIN.md). |
 | Rating videos                                     |  ✅   |          |
 | Mobile/Responsiveness                             |  ✅   |          |
 | Favorite videos                                   |  ✅   |          |
@@ -73,8 +74,8 @@ Open `http://localhost:8080` (or the configured HTTP port). The application conn
 | Feature                                                          | Done | Comments |
 |------------------------------------------------------------------|:----:|----------|
 | Code quality toolings (SonarQube, ESLint, etc.)                  |  ✅   | ESLint, TypeScript build checks and frontend lint in CI. |
-| More than 90% of test coverage                                   |  ✅   | Backend exceeds 90% for instructions, lines and methods; frontend statements exceed 90%, but functions and branches do not. See coverage evidence below. |
-| Use a static server to save resources (Cloudinary, AWS S3, etc.) |  ❌   | Media is served from local storage; Supabase is used for PostgreSQL, without an object storage integration. |
+| More than 90% of test coverage                                   |  ✅   | Partial: the historical measurements below exceed 90% for backend instructions/lines/methods and frontend statements, but not frontend functions/branches. The configured global quality gates are 75%; current CI reports are linked below. |
+| Use a static server to save resources (Cloudinary, AWS S3, etc.) |  ✅   | Production stores uploaded MP4 files and thumbnails in private Supabase Storage and serves them through the backend. Bundled samples, avatars and profile banners remain local. See [shared video setup](docs/SHARED_VIDEO_STORAGE.md). |
 | Use of a caching system (Redis, Memcached, etc.)                 |  ❌   |          |
 | Use of design patterns                                           |  ✅   | Controller/service/repository layers, DTOs and Spring Data repositories. |
 | Documentation (Swagger, JSDocs etc.)                             |  ✅   | Setup guides, API contracts and specifications in README, docs and specs. |
@@ -90,7 +91,9 @@ Open `http://localhost:8080` (or the configured HTTP port). The application conn
 
 #### Test coverage evidence
 
-Last recorded measurements, dated 2026-12-02, are documented in [Google login verification](specs/005-google-login/tasks.md#comandos-ejecutados-2026-12-02):
+The latest successful [CI run](https://github.com/garguellesl/LSII_manel-3/actions/runs/48630572943), completed on 2026-12-10 for commit `6fcdc50ca5be30e8585a2ad01602470e06e4f4b7`, passed frontend build/lint, 64 suites with 542 frontend tests and one snapshot, 290 backend tests with no failures/errors/skips, 62 Playwright E2E tests, and the persistence seed and post-recreation checks (one test each). The configured coverage gates passed. Reports: [frontend coverage](https://github.com/garguellesl/LSII_manel-3/actions/runs/48630572943/artifacts/16448846264) and [backend coverage](https://github.com/garguellesl/LSII_manel-3/actions/runs/48630572943/artifacts/16449161049).
+
+The following percentages are a **historical snapshot from 2026-12-02**, preserved in [Google login verification](specs/005-google-login/tasks.md#comandos-ejecutados-2026-12-02). They are not measurements of the current commit:
 
 | Scope | Metric | Coverage |
 |-------|--------|---------:|
@@ -101,7 +104,11 @@ Last recorded measurements, dated 2026-12-02, are documented in [Google login ve
 | Frontend | Functions | 88.79% |
 | Frontend | Branches | 87.48% |
 
-The recorded backend run reported 289 tests with zero failures/errors and one skipped; all 509 frontend tests passed. Coverage exceeds 90% for the listed backend metrics and frontend statements, but not for every frontend metric. These are recorded results; the suites were not rerun for this documentation update.
+That historical run contained 289 backend tests (one skipped) and 509 passing frontend tests. The current CI results are listed above. Passing the 75% gates does not establish more than 90% coverage for every metric. The suites were not rerun for this documentation-only update.
+
+#### AI prompt approval
+
+On 2026-12-11, the delivery owner of manel-3 confirmed that they had approved the prompts. The [approval record](prompts/README.md) records that confirmation and preserves earlier documented approvals. This confirmation date does not assert that every historical prompt was approved before its original use.
 
 **Agile:**
 

@@ -1,11 +1,12 @@
 # Más nieve, gnomos correteando y dos árboles
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** Petición explícita del usuario en el chat, 2026-12-02.
-**Approved on:** Pendiente.
-**Approved by:** Pendiente de equipo.
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Ampliar la decoración navideña.
 **Provider:** Codex
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 

@@ -1,11 +1,12 @@
 # Repair localized E2E CI follow-up
 
-**Approval status:** Pending team review
+**Approval status:** Approved by the delivery owner; confirmation recorded on 2026-12-11
 **Request authorization:** User request in this session (2026-11-25)
-**Approved on:** Pending
-**Approved by:** Pending
+**Approved on:** 2026-12-11 (confirmation date)
+**Approved by:** Responsable de entrega de manel-3, según su confirmación en el chat
 **Used for:** Diagnose and repair a failing pull-request E2E job after UI localization changes.
 **Provider:** GitHub Copilot
+**Approval evidence:** [Delivery confirmation](README.md)
 
 ## Prompt
 
